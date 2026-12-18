@@ -1,0 +1,763 @@
+<div class="shell">
+    <nav class="sidenav" aria-label="Main navigation"><div class="m-drawer-head"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAABQCAMAAABYiNWLAAAAkFBMVEXm4uP8pQP9dAG5ubn8PADfchW0tP/3r6l/f3+0agD65avw7Or/f3//uHF/fwD/gAEAAP+/PwD/AP/Mmcz/1H8AAAD+bQD6+vv+cwD9/f3+fQD+VQD/AAD29vf+awD39/j9awD29vf9awD29vf7aQD9bAD39/j9awD39/j+bAD//wD7cwT8cgL9cgH+cgD9cgGvhhFcAAAAMHRSTlMKA60DBgUDBAIDBmYCBAL/AQQBBQYA+/v9BQUDAc7Qa24xMU0Pj5NQsLABL05wzo6kMQDOAAALS0lEQVR42s2biXajuBKGsZN0T28zdxMBSWAWATaL/f5vd2uRQGBsZxI7PZpz3ICJ+Sj9qg0mEP+oYaTQV08I/km0SvedkI/gbfVDeMX2QbwPGK2UQkadlFdt8S7eVnS3dPY+5FN0unHKu3ilOJ1uzNubhm6lUhspJdz7S9cPxyiKtj2Y+O68xwjm7QOgUkmpvBnayH7YRjy2w5XJu8Wrzy9FOot6oJbvIx1BpSz6fhiG0wB+AXaBeNttHqCHAX54s/nbqNLNtITJr7ZpGEbHLcLi8W9SdCTfVup38y79txbytD0ead6Ox2P/VhPj/PNG0Q+nY8g/cGo6M82jbLvjTyU/EC+kaCpwirND8hSN4yTlm8y6cajVIWXU9JB19gbkxq4EsO8gNh/xD1Jk4c+zo73D7d9gV8m3i6jWqiGyGvulb03g7bT8GO8hKhYGFgZkZnHNdW+q6OJt15+sVYm1oKNKfjv3L3/eNkBwNSzIMKqWEgUMvvigLhtDK57kLquIFVYWwFZsVyXlu4NNcF2+oLTlb29IELDkDpcWmxWBbHhhhQQLIvgo6y1eBXIIw2KBJcUQHTt0aWsOWLPRTTccRtYorBrDvvfDQTy4FipADmGULXnVcYtHum2/lHarFItge2RWhE2rXpLR7xDAr/IqUaDuUtEu7qLH7zZieR8EJLvKicCDVaoV9xnBNflWdNnibNo1Xn2WP7AqTV+lltXKgGHvmMpd00Obkv6GJa+a5xZWsgUnLKGlDQ+9IfXcN+8Mrpi340un+spkWthuSEMfNs3ubtmbvDqz1y8uOS6G3RTVcWQlIZyKx8DesO/BKjFb5WVY05182NDqQN/HG/wNXvZmhLASGLTaUESY1pcVQkWmfRDsNd4NBDfHIc9cF1t2Bgu0aWbQCWshPp/XeTMEafy0iWDVEhbmYouu9oGmvaFfk468h9GFcdVWzDXL7qtY+uRP5YXg5pnOkK/lBLEbMICFc1qU7WOFcIMXUnVvHfVioyk3kNlhAYu72ScI4SbvweOtKDU3zRksLrLBfBrtRV7wCD5UqsVLfwijFVp0CaoV4vfx6lZ+M6qZoTXZ8QzW0UotxO/h5bYLb1cuWKQ2NwzPaQdQweYzaUfe1mu7YNcFlpWTbnVG6myLq+xzaYG3nUwqlOkzbBF4Qo2yJlqnNb+BdrQvmTQdy26PLDMruOHwe2iBFztZ1qTRmiUzAQKOZiMc5G+iRd70AumYO2TRIeNR0UDaj/kErT+ih+wyLYwOqs5u8UdfgzjmrfgJtuLY7dKmHct9e4jjpC3t1Xy0XH+rKdVvx+9sQArAUuZwhdgIlRbWnPIZf2ziHjFnmxePcCDCj41fBr65i6vZvvATTXoBGFMdAVVuvINREobIefsP2BRxWe+TZL/LhfgC+8HOjjLHL+HrnTdyEUuhGljXaYodFC2bwh+dQaXQJrdxwZT9+CXfbEAzIEwVrrvZFAuNryJ/hZEQoShxey++IN6rG3uAgTsY91+TOoBbevXHTnwXxdF208AjQkE7VX28to1WaDrbtZslXehBpfVnMDXFdtU90B9+Oeet0Xp7n6aE34r9AwncQuIf+CHiIvSzqOLMFxlb1aRk4HmSGB2h8LX+V4OimpWYm5q2vcQ7h0HgOe9rEsxP2Yn/ckeDo3tUmRVeG04bvVnwMs2YP0BpYE6z2hF2TqyjeI1X1JZq76Biy5skiQNc2Jc7GlVDWXS6ObevNn5J4/PyHfr5jqJ1505ID9T6asUl3txaFY8xes28iXBH9sSbOHf2nS/fUIOlCgtIqHGkeDXaKjxALGnsbmGkKSgdT2Uway8KM1hg7oDauOB4n4Knp+CLXW/MmAvyq6zkgHnpCFmW9LCfWgQ02QX6XVgwrp+F8fPgVQkRhduMnpcRLzk+NnwRLDtjxeiMU2rXyYnXXjhnWyZu2QkBQYNtHTAv3sP+nPfFWs8+EpAYO56VQrpUGYWPkEghRRVx08PyGrlpDdc7C16hn4XoU6/DqBDY8r7W+31d10RSM2HOUSFmA+9G+8Z8OwHfFI39TtsaNrKmYBcr0rElQz0EcKENT4N09tVS23qnCM6b+SAKb0li88zxeqPO3RLjWLabbgL1K3a85a+3RPwcqwBOn/XImwriJ1tntOjQkzr7glRNRb3ol+BG7QY+RGqn33KXLHgDy8t8dfBq7Zms+Ie9+CplNWXWBwm+0rev0mxYqREufdGGeTEeuoCywmv/bIoYinl3uRcfrB7W7DsZdO6iwb0A3VRjE+SMl1cbNmTIBQuz9L9SBjdaD9Q9w3i8z3foWBPrXK/odxnfktIOOK0FrAK9r2vUjnpAU7MOMFtwTYQZSWrEOu9hdleN+AU5TrBnYQrnfz3/EDv/MMsf0PYz/zBlaCZzjVqPd2mn0OhRD2RdBScFK41UNcvW4D43MVlqz25/zf/yDmOTPfMArT6PF/S0HGxkDKM53sjxzrNE+Nr5M5PSdEi5wuueA0zTAA4iZsbr8W0/xTeX/87jBc5cSs9gyFHM7WudbzSWkNFBj/6h4a6NWuVdVsSFcPFiPX9wyzCPJ/9rs/XE5hM0ftC6B+eb2XZBQVWg9We2gVtB1ZVVGRvU8mqWKNzfJjh7j8Rr/Np5cbxvzM8S6zRG3jE/e/ZSKYR8lp7/1S+8waPhLNja19oelBGsPOVeyqj9tWbfQCyzxeAG7w+YVv9JR+H7M8NznmGLSYJiSYmOt+VHw15+Nj4fmZ5bjKqX39fqiyeoL+pZfeHyyYv2BRdbWe9LDW6OybzepETn655FfYNJhtFkEZVkrdIFTUsT2IcVg3u1hZ/CznAhvq3Ub0QV76B8S/Z1jl/8i+u30is0F/XbL2zKVlDAHapmfJ7bZPAffpFlWTPWlkXWNFkBnxkHbjotY14t5fYI5+izaIFR/HKz4Gp9vDq+/s9rLl78VZrGMzc79qNw80hvt7TuJQIvGOupj+D3GKZte4Xpu/m1p/FH/MRHv7dSvoznoWCV9y/PIgjkWcoWPp6n06Qi+8pu4Ped8FGxFy0wrN+37ZSXOwolV8ZTXsIJQXmpv9O2g/XRf23xBqfkLDr8ec8HPmBhXp/JLsBVUIoVDcEiRs8Y4+p8WuXV2ljgLXaLpmgRHYy+52OJGCMMV6c5JnQY3p2U+B9SDfHmyBvPtef1Uzt6Aw4TuClaRJgO3RUXjQaf+X5HXnF/fgZ9UuTJS28Rx3Neje9vkn2l95Q7lXfF5SIld+g7SPfQw7EswF3GfHRfQhTKsZFF/rKEEmwXeMABFxRR1NsXiGy0QFwlxL3tm+xsY81m/VCXJLyb26D/CoIp2ci2aKVE2udVoseWqTzhG3DFmOTcF3csmpIaQ2FZs313FOXJplCcJmVeUiZCB1DvcCDBRtHcvp2hHifat+d3sArx77v3xkG0e9dYcfr1eEuM5FQOWN6clMzGjwW/bxlMWb+kbsOJeDvxiAeWKIUca9ZSPJXsHzxe2qRSJXc3wK2BPeZSejB65LXZjoYAR3lQIx70fJW8VoLZ88SLTD5v4uzr8ULJe+zEWX1hX5F7CG7cxnVukzbmZT1gORK8Ei/pIff1kDs9iP4veksvWNZC0aX3de6y3Ooyz2uSJcg0z0m0dZ4npAHMSqk6pLWXY385ycFdvyZfe3pX7NT9Z8kLXu0xuDDVY/+idh2j2ub8xMuJ9SvJm4OyLQjAn3UIjG+5L/t91fUM8oPaLWvMljl3Lve4BbVqktTBDp2cyHE7pu2aDlB6zZFD8uvRS/2Gh8c9wY7HFWd9xTzUnqc/07mtkqcXqRb9B5DvYfPI1wNstsx5Yyzcnktq7LO8KaWOv4wZker0mX3p/7N58LsXfk3y5kmZxv8BzzrwuEryiXwAAAAASUVORK5CYII=" alt="HopeStar Studio"><span class="hs-brand" role="img" aria-label="HopeStar Studio"><svg viewBox="0 0 727 727" aria-hidden="true"><path transform="translate(39.0 67.0)" fill="currentColor" fill-rule="evenodd" d="M72 589C72 588.1 81.8 561.7 129.4 433.7C140.2 404.7 149.1 380 149.3 378.7C149.6 375.8 150.8 376.6 65 322.9C11.2 289.2 2.5 283.6 2.7 282.5C2.8 281.9 14.5 279.4 28.7 276.7C84.8 266.4 121.3 259.5 161 251.9C183.8 247.5 205.1 243.4 208.2 242.8C215.3 241.5 214.1 243.3 224.3 219.5C234.9 194.7 250.3 159.1 260.5 136C264.7 126.4 270.6 113.1 273.5 106.5C276.4 99.9 283.6 83.7 289.5 70.5C295.4 57.3 301.7 43.1 303.5 39C315.3 12 319.1 4 320.1 4C321.1 4 321.2 4.3 326.4 27C332.9 55.3 337.9 76.2 347 114.5C373.9 227.4 372.1 220.5 375.8 220.2C377.5 220.1 408.3 212.2 444.2 202.6C576.8 167.2 639.5 151.4 643.7 152.2C644.7 152.4 641.2 155 634.8 158.8C600 179.3 557.9 209.8 496.2 258.9C480.6 271.3 462.1 286 455 291.5C423.4 316.2 390.7 342.6 390.2 343.8C389.8 345.1 396.5 370.3 416.7 443C421.4 459.8 428.1 482.3 431.6 493C435.1 503.7 438 512.8 438 513.2C438 514.9 435.4 513.7 419.7 505.1C399.8 494.2 374.6 480.6 336.5 460.3C320.6 451.8 301.7 441.6 294.6 437.7C283.5 431.6 281.5 430.8 279.8 431.9C278.7 432.6 263.6 444 246.2 457.4C228.8 470.7 198.6 493.8 179.1 508.6C159.6 523.4 133.3 543.6 120.6 553.4C107.9 563.3 94.6 573.6 91 576.3C87.4 579.1 82.1 583.3 79.2 585.7C73.8 590 72 590.8 72 589ZM165.3 457.7C177.7 446.9 238.8 398.6 273.9 371.7C294.4 356.1 348.1 316.3 398 279.9C455.7 237.9 465.9 230 463 230C462.1 230 391.7 252 343.5 267.3C334.1 270.3 326 272.6 325.5 272.4C324.9 272.1 321.2 254.8 317.1 233.7C313 212.7 309.5 194.9 309.2 194.3C308.1 191.1 308.3 190.7 286.1 240C265 287 268.4 281.5 259.9 283.4C255.8 284.3 237.5 288.5 219.1 292.6C200.7 296.7 180.9 301.2 175.1 302.5C169.3 303.9 163.5 305.2 162.2 305.5C157.6 306.6 157 306.2 212.7 338.5C232.7 350 231.9 347.5 221.3 363.7C216.3 371.3 207.4 385.1 201.5 394.5C195.5 403.9 183.4 422.5 174.5 436C165.7 449.5 158.1 461.1 157.6 461.8C155.9 464.6 159.6 462.7 165.3 457.7Z"></path></svg><span><b>Hope<span>Star</span></b><small>SOVA Staff Panel</small></span></span><button type="button" aria-label="Close menu"><i class="ti ti-x" data-icon="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg></i></button></div><div class="m-drawer-user"></div>
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="nv"><button type="button" class="nv-find" id="nvFind" title="Search pages and actions (Ctrl+K)"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><span>Search…</span><kbd>Ctrl K</kbd></button><div class="nv-group nv-solo" data-g="main">
+          <button type="button" class="nv-ghead" data-gh="main"><b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item" data-view="home"><i class="ti ti-home" data-icon="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"></path></svg></i><span data-i18n="navHome">Dashboard</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group nv-pins hidden"><div class="nv-ghead nv-static">Pinned</div><div class="nv-gbody"></div></div><div class="nv-group" data-g="team">
+          <button type="button" class="nv-ghead" data-gh="team">Team<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item" data-view="announce"><i class="ti ti-speakerphone" data-icon="speakerphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6"></path><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"></path><path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"></path></svg></i><span data-i18n="navAnnounce">Announcements</span><b class="nav-badge" id="navAnnounceBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="team"><i class="ti ti-users" data-icon="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg></i><span>Staff team</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="training"><i class="ti ti-school" data-icon="school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path></svg></i><span>Training</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="contracts" id="navContracts"><i class="ti ti-file-text" data-icon="file-text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path><path d="M9 9l1 0"></path><path d="M9 13l6 0"></path><path d="M9 17l6 0"></path></svg></i><span>Contracts</span><b class="nav-badge" id="navCtBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item hidden" data-view="applications" id="navApply"><i class="ti ti-briefcase" data-icon="briefcase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"></path><path d="M12 12l0 .01"></path><path d="M3 13a20 20 0 0 0 18 0"></path></svg></i><span>Applications</span><b class="nav-badge" id="navApBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="votes" id="navVotes"><i class="ti ti-checkbox" data-icon="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3l8 -8"></path><path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"></path></svg></i><span>Votes</span><b class="nav-badge" id="navVotesBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="press"><i class="ti ti-article" data-icon="article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h10"></path></svg></i><span data-i18n="navPress">Press</span><b class="nav-badge" id="navPressBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="worklog" id="navWorklog"><i class="ti ti-clipboard-text" data-icon="clipboard-text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path><path d="M9 12h6"></path><path d="M9 16h6"></path></svg></i><span>WorkLog</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group" data-g="moderation">
+          <button type="button" class="nv-ghead" data-gh="moderation">Moderation<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item" data-view="mod" id="navMod"><i class="ti ti-gavel" data-icon="gavel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385"></path><path d="M6 9l4 4"></path><path d="M13 10l-4 -4"></path><path d="M3 21h7"></path><path d="M6.793 15.793l-3.586 -3.586a1 1 0 0 1 0 -1.414l2.293 -2.293l.5 .5l3 -3l-.5 -.5l2.293 -2.293a1 1 0 0 1 1.414 0l3.586 3.586a1 1 0 0 1 0 1.414l-2.293 2.293l-.5 -.5l-3 3l.5 .5l-2.293 2.293a1 1 0 0 1 -1.414 0z"></path></svg></i><span>Players &amp; Safety</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="appeals"><i class="ti ti-scale" data-icon="scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"></path><path d="M6 6l6 -1l6 1"></path><path d="M12 3l0 17"></path><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"></path><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"></path></svg></i><span>Appeals</span><b class="nav-badge" id="hbApBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="replies"><i class="ti ti-message-circle" data-icon="message-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"></path></svg></i><span>Saved replies</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group" data-g="finance">
+          <button type="button" class="nv-ghead" data-gh="finance">Finance<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item" data-view="finance" data-target="payoutSection" title="Payouts"><i class="ti ti-coins" data-icon="coins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z"></path><path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4"></path><path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z"></path><path d="M3 6v10c0 .888 .772 1.45 2 2"></path><path d="M3 11c0 .888 .772 1.45 2 2"></path></svg></i><span data-i18n="navPayouts">Payouts</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="finance" data-target="fileManagerSection" title="CSV files"><i class="ti ti-files" data-icon="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v4a1 1 0 0 0 1 1h4"></path><path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z"></path><path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2"></path></svg></i><span data-i18n="navFiles">CSV files</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="finance" data-target="salarySection" title="Salary log"><i class="ti ti-report-money" data-icon="report-money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path><path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"></path><path d="M12 17v1m0 -8v1"></path></svg></i><span data-i18n="navSalary">Salary log</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="revenue" id="navRevenue"><i class="ti ti-receipt" data-icon="receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"></path></svg></i><span data-i18n="navRevenue">Revenue</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="finance" data-target="reportSection" title="Report"><i class="ti ti-chart-bar" data-icon="chart-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M4 20h14"></path></svg></i><span data-i18n="navReport">Report</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group hidden" data-g="give">
+          <button type="button" class="nv-ghead" data-gh="give">Give desk<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item nv-gone" data-view="give" data-give-tab="list" title="Give tickets"><i class="ti ti-ticket" data-icon="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l0 2"></path><path d="M15 11l0 2"></path><path d="M15 17l0 2"></path><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"></path></svg></i><span data-i18n="navGiveList">Give tickets</span><b class="nav-badge" id="navGiveBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item nv-gone" data-view="give" data-give-tab="new" title="New give ticket"><i class="ti ti-gift" data-icon="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"></path><path d="M12 8l0 13"></path><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"></path></svg></i><span data-i18n="navGiveNew">New give ticket</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group" data-g="guides">
+          <button type="button" class="nv-ghead" data-gh="guides">Guides<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"><button class="nav-item" data-view="handbook"><i class="ti ti-book" data-icon="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"></path><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"></path><path d="M3 6l0 13"></path><path d="M12 6l0 13"></path><path d="M21 6l0 13"></path></svg></i><span data-i18n="navHandbook">Handbook</span><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button><button class="nav-item" data-view="rules"><i class="ti ti-scale" data-icon="scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"></path><path d="M6 6l6 -1l6 1"></path><path d="M12 3l0 17"></path><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"></path><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"></path></svg></i><span data-i18n="navRules">Rules</span><b class="nav-badge" id="navRulesBadge" data-zero=""></b><span class="nv-pinbtn" title="Pin to top"><i class="ti ti-pin" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"></path><path d="M9 15l-4.5 4.5"></path><path d="M14.5 4l5.5 5.5"></path></svg></i></span></button></div></div><div class="nv-group hidden" data-g="admin">
+          <button type="button" class="nv-ghead" data-gh="admin">Admin<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"></div></div><div class="nv-group hidden" data-g="other">
+          <button type="button" class="nv-ghead" data-gh="other">More<b class="nv-gcount"></b><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+          <div class="nv-gbody"></div></div></div><button type="button" class="nv-collapse" title="Collapse or expand the menu ([)"><i class="ti ti-layout-sidebar-left-collapse" data-icon="layout-sidebar-left-collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path><path d="M9 4v16"></path><path d="M15 10l-2 2l2 2"></path></svg></i><span>Collapse menu</span></button><button type="button" class="nv-collapse" title="Keyboard shortcuts (?)"><i class="ti ti-keyboard" data-icon="keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z"></path><path d="M6 10l0 .01"></path><path d="M10 10l0 .01"></path><path d="M14 10l0 .01"></path><path d="M18 10l0 .01"></path><path d="M6 14l0 .01"></path><path d="M18 14l0 .01"></path><path d="M10 14l4 .01"></path></svg></i><span>Shortcuts</span></button><div class="sidenav-foot"><span class="hs-foot-text">SYSTEM SOVA 2.0 · HopeStar Studio</span><div style="margin-top:4px;font-size:11px;opacity:.7">Menu v2026-11-05.1</div></div>
+    <div class="nv-legacy"><div class="nav-group" data-i18n="navGroupFinance">Finance</div><div class="nav-group" data-i18n="navGroupOps">Operations</div><div class="nav-group" data-i18n="navGroupComms">Communication</div></div></nav>
+
+    <div class="shell-main"><div class="pagebar"><div class="crumb" id="pbCrumb"><b>SYSTEM SOVA</b></div><div class="pb-right"><span class="pb-chip hidden" id="pbFile"><i class="ti ti-file" data-icon="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path></svg></i><span></span></span>
+        <button type="button" class="pb-btn pb-new" title="Create something (N)"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>New</span><kbd>N</kbd></button><button type="button" class="pb-btn" id="pbFind" title="Search (Ctrl+K)"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><span>Search</span><kbd>Ctrl K</kbd></button></div></div><main class="page hidden" id="homeView"><div class="ds" id="dsBox"></div>
+        <div class="hm-hero">
+          <div><div class="hm-date" id="hmDate"></div><h1 id="hmHello"></h1><p data-i18n="hmSub">Here is what the team has been up to.</p></div>
+          <div class="hm-quick" id="hmQuick"></div>
+        </div><section class="ov hidden" id="ovBox"></section>
+        <div id="hmTop"></div>
+        <div class="hm-grid">
+          <div class="gd-stack" style="min-width:0">
+            <div class="hm-compose" id="hmCompose">
+              <div class="hm-c-row"><span id="hmMeAv"></span><button type="button" class="hm-c-fake" id="hmOpen">Share an update with the team...</button>
+                <button type="button" class="primary-button" id="hmOpen2" style="padding:10px 14px"><i class="ti ti-pencil" data-icon="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path><path d="M13.5 6.5l4 4"></path></svg></i><span>Write</span></button></div>
+              <div class="hm-c-full">
+                <input id="hmTitle" maxlength="120" data-i18n-placeholder="hmTitlePh" placeholder="Headline (optional)">
+                <textarea id="hmBody" maxlength="2000" data-i18n-placeholder="hmBodyPh" placeholder="What should the team know? Line breaks are kept."></textarea>
+                <div class="hm-c-foot">
+                  <label class="hm-switch"><input type="checkbox" id="hmToDiscord" checked=""><span><span data-i18n="hmToDiscord">Also post to Discord</span><small id="hmHooksHint"></small></span></label>
+                  <div class="r"><span class="hm-count" id="hmCount">0 / 2000</span>
+                    <button type="button" class="secondary-button" id="hmCancel">Cancel</button>
+                    <button type="button" class="primary-button" id="hmPostBtn" disabled=""><i class="ti ti-send" data-icon="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l11 -11"></path><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path></svg></i><span data-i18n="hmPost">Post</span></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="gd-hint hidden" id="hmReadOnly" style="gap:8px;align-items:center"><i class="ti ti-info-circle" data-icon="info-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 9h.01"></path><path d="M11 12h1v4h1"></path></svg></i><span data-i18n="hmNoPostPerm">You can read the Newsroom. Posting needs the Post in the Newsroom permission.</span></div>
+            <div id="hmPress"></div>
+            <div class="hm-sec"><h2><i class="ti ti-news" data-icon="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11"></path><path d="M8 8l4 0"></path><path d="M8 12l4 0"></path><path d="M8 16l4 0"></path></svg></i><span data-i18n="hmLatest">Latest from the team</span></h2><button type="button" id="hmAllAnn">All announcements</button></div>
+            <div class="fd-feed" id="hmFeed"></div>
+          </div>
+          <aside class="hm-side">
+            <div class="gd-card"><div class="hm-side-title"><span>Projects</span><button type="button" id="hmPjAll">Open board</button></div><div id="hmProjects"><div class="gd-hint">Loading...</div></div></div>
+            <div class="gd-card hm-rank" id="hmRank"><div class="hm-side-title"><span>Staff of the week</span><span class="hm-rank-week" id="hmRankWeek"></span></div><div id="hmRankList"><div class="gd-hint">Loading...</div></div></div>
+            <div class="hm-stats" id="hmStats"></div>
+            <div id="hmPassword"></div>
+          </aside>
+        </div></main>
+
+  <main class="page" id="financeView">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="panel">
+        <div class="panel-body hero-copy">
+          <p class="muted" data-i18n="heroMuted">Internal Workspace</p>
+          <h1 data-i18n="heroTitle">Finance Engine</h1>
+          <p class="muted" data-i18n="heroDesc">Create daily Robux payout CSV files by rank or external expense category.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2 data-i18n="dateFile">Date File</h2></div>
+        <div class="panel-body">
+          <div class="stat-card">
+            <span class="muted" data-i18n="currentOutput">Current output</span>
+            <strong id="todayLabel"></strong>
+          </div>
+        </div>
+      </div>
+    </section><div class="wc-tabs pr-tabs" id="payTabsBar">
+        <button type="button" class="active" data-pt="staff"><i class="ti ti-coins" data-icon="coins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z"></path><path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4"></path><path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z"></path><path d="M3 6v10c0 .888 .772 1.45 2 2"></path><path d="M3 11c0 .888 .772 1.45 2 2"></path></svg></i><span>Staff</span></button>
+        <button type="button" data-pt="runs"><i class="ti ti-circle-check" data-icon="circle-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M9 12l2 2l4 -4"></path></svg></i><span>Runs</span></button>
+        <button type="button" data-pt="dev"><i class="ti ti-code" data-icon="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"></path><path d="M17 8l4 4l-4 4"></path><path d="M14 4l-4 16"></path></svg></i><span>Developers</span></button>
+        <button type="button" data-pt="rates"><i class="ti ti-receipt" data-icon="receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"></path></svg></i><span>Pay rates</span></button>
+        <button type="button" data-pt="files"><i class="ti ti-files" data-icon="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v4a1 1 0 0 0 1 1h4"></path><path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z"></path><path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2"></path></svg></i><span>History</span></button>
+        <button type="button" data-pt="sug"><i class="ti ti-sparkles" data-icon="sparkles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"></path></svg></i><span>Suggestions</span></button></div>
+
+    <!-- Payout -->
+    <section class="app-grid" id="payoutSection">
+      <aside class="panel">
+        <div class="panel-header"><h2 data-i18n="destinations">Destinations</h2></div>
+        <div class="panel-body">
+          <p class="muted" data-i18n="destinationsDesc">Select the rank or external expense folder.</p>
+          <div id="rankList" class="rank-list"></div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="activeRankTitle"></h2>
+            <p class="muted" data-i18n="csvFormat">Required CSV format: userId, payoutInRobux</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div id="clearConfirm" class="confirm-bar">
+              <span data-i18n="confirmClear">Clear all?</span>
+              <button id="clearYes" class="confirm-yes" data-i18n="yes">Yes</button>
+              <button id="clearNo" class="confirm-no" data-i18n="no">No</button>
+            </div>
+            <button id="clearButton" type="button" class="secondary-button" data-i18n="clearDraft">Clear Draft</button>
+          </div>
+        </div>
+
+        <div class="panel-body panel-body-collapsible">
+          <!-- Edit mode banner -->
+          <div id="editBanner" class="edit-banner hidden">
+            <span id="editBannerText"></span>
+            <button id="editCancelBtn" class="secondary-button" style="padding:6px 10px;font-size:.85rem" data-i18n="cancelEdit">Cancel Edit</button>
+          </div>
+
+          <form id="entryForm" class="form-row">
+            <label>
+              <span data-i18n="userIdLabel">User ID or Roblox Username</span>
+              <input id="userInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="userIdPlaceholder" placeholder="ID or username">
+            </label>
+            <label>
+              <span data-i18n="payoutLabel">Robux (gross)</span>
+              <input id="payoutInput" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="payoutPlaceholder" placeholder="1000">
+            </label>
+            <label class="hidden">
+              <span data-i18n="rateLabel">Salary deduction (%)</span>
+              <input id="rateInput" type="text" inputmode="decimal" autocomplete="off" data-i18n-placeholder="ratePlaceholder" placeholder="Leave empty for none">
+            </label>
+            <label id="noteLabel" class="hidden">
+              <span data-i18n="expenseNoteLabel">Expense Note</span>
+              <input id="noteInput" type="text" autocomplete="off" data-i18n-placeholder="expenseNotePlaceholder" placeholder="Ad spend, contractor...">
+            </label>
+            <button id="addButton" type="submit" class="primary-button" data-i18n="addRow">Add Row</button>
+          </form>
+          <div class="adj-box" id="adjBox">
+            <div class="adj-head">
+              <span><b>Deductions and bonuses</b> <span class="muted">Each line needs a reason. The person sees every line in their DM.</span></span>
+              <span class="adj-btns">
+                <button type="button" class="secondary-button" id="adjAddMinus"><i class="ti ti-minus" data-icon="minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"></path></svg></i><span>Deduction</span></button>
+                <button type="button" class="secondary-button" id="adjAddPlus"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>Bonus</span></button>
+              </span>
+            </div>
+            <div id="adjList"></div>
+          </div>
+          <div class="calc-preview hidden" id="calcPreview"></div>
+
+          <div class="summary-4">
+            <div class="stat-card">
+              <span class="muted" data-i18n="rowsStat">Rows</span>
+              <strong id="rowCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="muted" data-i18n="totalDeducted">Total deducted</span>
+              <strong id="totalDeducted" style="color:var(--bad)">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="muted" data-i18n="totalRobux">Total net</span>
+              <strong id="totalRobux">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="muted" data-i18n="targetFile">Target File</span>
+              <strong id="targetFile">-</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="payoutTable" class="hide-note m-cards">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>userId</th>
+                  <th data-i18n="thRobloxName">Roblox name</th>
+                  <th data-i18n="thDisplayName">Display name</th>
+                  <th data-i18n="thVerified">Verified</th>
+                  <th>Discord DM</th>
+                  <th data-i18n="thHopestarRole">HopeStar role</th>
+                  <th data-i18n="thGross">Gross</th>
+                  <th data-i18n="thDeduct">Deducted</th>
+                  <th data-i18n="thPayout">Net (CSV)</th>
+                  <th data-i18n="thCalcBy">Calculated by</th>
+                  <th class="col-note" data-i18n="thNote">note</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entriesTable"></tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <button id="saveButton" type="button" class="primary-button" disabled=""><i class="ti ti-device-floppy" data-icon="device-floppy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"></path><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M14 4l0 4l-6 0l0 -4"></path></svg></i><span data-i18n="saveCSV">Save CSV to Destination Folder</span></button>
+            <button id="downloadButton" type="button" class="secondary-button" disabled=""><i class="ti ti-download" data-icon="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><path d="M7 11l5 5l5 -5"></path><path d="M12 4l0 12"></path></svg></i><span data-i18n="downloadCSV">Download CSV</span></button>
+            <button id="resolveBtn" type="button" class="secondary-button" disabled="" title="R"><i class="ti ti-user-search" data-icon="user-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h1.5"></path><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path><path d="M20.2 20.2l1.8 1.8"></path></svg></i><span data-i18n="resolveBtn">Load Info</span></button>
+            <label class="dm-opt" title="Each person gets a private DM from the Discord bot with their amount (verified staff only)"><input type="checkbox" id="payDm"><i class="ti ti-brand-discord" data-icon="brand-discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path></svg></i><span>DM each person</span></label><span id="payDmInfo" class="pay-dm-info"></span>
+            <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>S</kbd> <span data-i18n="kbdSave">quick save</span> &nbsp; <kbd>R</kbd> <span data-i18n="kbdResolve">load info</span></span>
+          </div>
+          <div id="saveStatus" aria-live="polite"></div>
+        </div>
+      </section>
+    </section><section class="pr-sec fin-off" id="prRunsSection"><div class="pr-sec" id="prRunsBody"></div></section><section class="pr-sec fin-off" id="prDevSection"><div class="pr-sec" id="prDevBody"></div></section><section class="pr-sec fin-off" id="prRatesSection"><div class="pr-sec" id="prRatesBody"></div></section><section class="pr-sec fin-off" id="prHistSection"><div class="pr-sec" id="prHistBody"></div></section><section class="pr-sec fin-off" id="prSugSection"><div class="pr-sec" id="prSugBody"></div></section>
+
+    <!-- Salary / Log -->
+    <section class="panel" id="salarySection">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="salaryTitle">Salary Adjustment Log</h2>
+          <p class="muted" data-i18n="salaryDesc">Track salary increases/decreases — export as .txt for records.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div id="salaryClearConfirm" class="confirm-bar">
+            <span data-i18n="confirmClear">Clear all?</span>
+            <button id="salaryClearYes" class="confirm-yes" data-i18n="yes">Yes</button>
+            <button id="salaryClearNo" class="confirm-no" data-i18n="no">No</button>
+          </div>
+          <button id="salaryClearButton" type="button" class="secondary-button" data-i18n="salaryClearDraft">Clear</button>
+          <button class="collapse-btn" data-target="salarySection" title="Thu gọn"><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+        </div>
+      </div>
+      <div class="panel-body panel-body-collapsible">
+        <form id="salaryForm" class="salary-form-row">
+          <label>
+            <span data-i18n="salaryUserLabel">User ID or Roblox Username</span>
+            <input id="salaryUserInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="salaryUserPlaceholder" placeholder="ID or username">
+          </label>
+          <div class="type-group">
+            <span data-i18n="salaryTypeLabel">Type</span>
+            <div class="type-toggle">
+              <button type="button" id="typeBtnIncrease" class="type-btn active-increase" data-i18n="increaseBtn">▲ Increase</button>
+              <button type="button" id="typeBtnDecrease" class="type-btn" data-i18n="decreaseBtn">▼ Decrease</button>
+            </div>
+          </div>
+          <label>
+            <span data-i18n="salaryAmountLabel">Robux Amount</span>
+            <input id="salaryAmountInput" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="salaryAmountPlaceholder" placeholder="500">
+          </label>
+          <label>
+            <span data-i18n="salaryReasonLabel">Reason / Note</span>
+            <input id="salaryReasonInput" type="text" autocomplete="off" data-i18n-placeholder="salaryReasonPlaceholder" placeholder="Completed project, rule violation...">
+          </label>
+          <button type="submit" class="primary-button" data-i18n="salaryAddBtn">Add</button>
+        </form>
+
+        <div class="summary-4">
+          <div class="stat-card"><span class="muted" data-i18n="salaryCountStat">Entries</span><strong id="salaryRowCount">0</strong></div>
+          <div class="stat-card"><span class="muted" data-i18n="salaryTotalIncreaseStat">Total Increase</span><strong id="salaryTotalIncrease" style="color:var(--good)">+0</strong></div>
+          <div class="stat-card"><span class="muted" data-i18n="salaryTotalDecreaseStat">Total Decrease</span><strong id="salaryTotalDecrease" style="color:var(--bad)">−0</strong></div>
+          <div class="stat-card"><span class="muted" data-i18n="salaryNetStat">Net</span><strong id="salaryNet">0</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table style="min-width:600px" class="m-cards">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>userId</th>
+                <th data-i18n="thRobloxName">Roblox name</th>
+                <th data-i18n="thHopestarRole">HopeStar role</th>
+                <th data-i18n="thType">Type</th>
+                <th data-i18n="thRobux">Robux</th>
+                <th data-i18n="thReason">Reason / Note</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="salaryTable"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button id="salaryExportNotesButton" type="button" class="primary-button" data-i18n="salaryExportBtn" disabled="">Export Log (.txt)</button>
+          <button id="salaryDmButton" type="button" class="secondary-button" disabled="" title="Each person gets a private DM from the Discord bot (verified staff only)"><i class="ti ti-brand-discord" data-icon="brand-discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path></svg></i><span>Send by DM</span></button>
+          <span class="kbd-hint" data-i18n="salaryTxtHint">The .txt file contains full user info and reasons</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSV File Manager -->
+    <section class="panel" id="fileManagerSection">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="fileManagerTitle">CSV File Manager</h2>
+          <p class="muted" data-i18n="fileManagerDesc">Open saved CSV files to edit or copy as a new draft.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="importLocalCsvBtn" class="primary-button"><i class="ti ti-upload" data-icon="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><path d="M7 9l5 -5l5 5"></path><path d="M12 4l0 12"></path></svg></i><span data-i18n="importLocalCsv">Choose CSV file...</span></button>
+          <button id="refreshFilesBtn" class="secondary-button"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span data-i18n="refreshFiles">Refresh</span></button>
+          <button class="collapse-btn" data-target="fileManagerSection" title="Thu gọn"><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+        </div>
+      </div>
+      <div class="panel-body panel-body-collapsible">
+        <div class="file-filter">
+          <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:.9rem">
+            <span data-i18n="filterDest">Filter by destination:</span>
+            <select id="fileFilterDest">
+              <option value="" data-i18n="allDest">All</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:560px">
+            <thead>
+              <tr>
+                <th data-i18n="thDestination">Destination</th>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thRows">Rows</th>
+                <th style="text-align:right" data-i18n="thTotalRobux">Total Robux</th>
+                <th data-i18n="thStatus">Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="fileTable">
+              <tr><td colspan="6" class="muted" data-i18n="loadingFiles">Loading file list...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Financial Report -->
+    
+  </main>
+
+  <!-- Give Desk -->
+  <main class="page hidden" id="giveView">
+    <div class="gd-head">
+      <div>
+        <h1 data-i18n="gTitle">Give Desk</h1>
+        <p data-i18n="gDesc">Create item give tickets for players and track their review status.</p>
+      </div>
+      <div class="gd-tabs" role="tablist">
+        <button class="gd-tab active" data-gtab="new"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span data-i18n="gTabNew">New ticket</span></button>
+        <button class="gd-tab" data-gtab="list"><i class="ti ti-ticket" data-icon="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l0 2"></path><path d="M15 11l0 2"></path><path d="M15 17l0 2"></path><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"></path></svg></i><span data-i18n="gTabList">Tickets</span><b class="gd-count" id="gdTabCount" data-zero="">0</b></button>
+      </div>
+    </div>
+
+    <!-- New ticket -->
+    <section class="gd-grid" id="gdNew">
+      <form class="gd-stack" id="gdForm" autocomplete="off" novalidate="">
+        <div class="gd-card">
+          <div class="gd-card-head">
+            <div class="gd-step" id="gdStep1">1</div>
+            <div><div class="gd-card-title" data-i18n="gStep1">Recipient</div><div class="gd-card-desc" data-i18n="gStep1Desc">The Roblox player who will receive the items.</div></div>
+          </div>
+          <div class="gd-field">
+            <span class="gd-label"><span><span data-i18n="gRecipientLabel">Roblox username or user ID</span> <span class="gd-req">*</span></span></span>
+            <div class="gd-input-group" id="gdRecipientGroup">
+              <div class="gd-icon-input">
+                <i class="ti ti-at" data-icon="at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28"></path></svg></i>
+                <input id="gdRecipient" maxlength="20" spellcheck="false" data-i18n-placeholder="gRecipientPh" placeholder="e.g. Builderman">
+              </div>
+              <button type="button" class="secondary-button" id="gdVerifyBtn"><i class="ti ti-user-search" data-icon="user-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h1.5"></path><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path><path d="M20.2 20.2l1.8 1.8"></path></svg></i><span data-i18n="gVerify">Verify</span></button>
+            </div>
+            <div class="gd-error hidden" id="gdRecipientError"><i class="ti ti-alert-circle" data-icon="alert-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg></i><span></span></div>
+            <div class="gd-player hidden" id="gdPlayer"></div>
+            <p class="gd-hint" id="gdRecipientHint" data-i18n="gRecipientHint">Press Enter to verify. The player's HopeStar rank is shown when it is public.</p>
+          </div>
+        </div>
+
+        <div class="gd-card">
+          <div class="gd-card-head">
+            <div class="gd-step" id="gdStep2">2</div>
+            <div><div class="gd-card-title" data-i18n="gStep2">Details</div><div class="gd-card-desc" data-i18n="gStep2Desc">Which game and why the items are being given.</div></div>
+          </div>
+          <div class="gd-field">
+            <span class="gd-label"><span><span data-i18n="gGame">Game</span> <span class="gd-req">*</span></span></span>
+            <select id="gdGame"></select>
+          </div>
+          <div class="gd-field">
+            <span class="gd-label"><span><span data-i18n="gCategory">Category</span> <span class="gd-req">*</span></span></span>
+            <div class="gd-pills" id="gdCategory"></div>
+          </div>
+          <div class="gd-field">
+            <span class="gd-label"><span data-i18n="gPriority">Priority</span></span>
+            <div class="gd-seg" id="gdPriority"></div>
+          </div>
+        </div>
+
+        <div class="gd-card">
+          <div class="gd-card-head">
+            <div class="gd-step" id="gdStep3">3</div>
+            <div><div class="gd-card-title" data-i18n="gStep3">Items</div><div class="gd-card-desc" data-i18n="gStep3Desc">What the player receives and how many.</div></div>
+          </div>
+          <datalist id="gdItemPresets"></datalist>
+          <div class="gd-items" id="gdItems"></div>
+          <div class="gd-items-foot">
+            <div class="gd-quick" id="gdQuick"></div>
+            <button type="button" class="secondary-button" id="gdAddItem"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span data-i18n="gAddItem">Add item</span></button>
+          </div>
+        </div>
+
+        <div class="gd-card">
+          <div class="gd-card-head">
+            <div class="gd-step" id="gdStep4">4</div>
+            <div><div class="gd-card-title" data-i18n="gStep4">Reason and proof</div><div class="gd-card-desc" data-i18n="gStep4Desc">Help reviewers approve the ticket faster.</div></div>
+          </div>
+          <div class="gd-field">
+            <span class="gd-label"><span><span data-i18n="gReason">Reason</span> <span class="gd-req">*</span></span><span id="gdReasonCount">0 / 1000</span></span>
+            <textarea id="gdReason" maxlength="1000" data-i18n-placeholder="gReasonPh" placeholder="Describe what happened and why this give is needed."></textarea>
+          </div>
+          <div class="gd-row2">
+            <div class="gd-field">
+              <span class="gd-label"><span data-i18n="gEvidence">Evidence link</span></span>
+              <div class="gd-icon-input"><i class="ti ti-link" data-icon="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6 -6"></path><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"></path><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"></path></svg></i><input id="gdEvidence" maxlength="500" placeholder="https://"></div>
+            </div>
+            <div class="gd-field">
+              <span class="gd-label"><span><span data-i18n="gStaff">Your staff name</span> <span class="gd-req">*</span></span></span>
+              <div class="gd-icon-input"><i class="ti ti-id-badge-2" data-icon="id-badge-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h3v4h-3z"></path><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"></path><path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"></path><path d="M14 16h2"></path><path d="M14 12h4"></path></svg></i><input id="gdStaff" maxlength="40" data-i18n-placeholder="gStaffPh" placeholder="Your Roblox or staff name"></div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="gd-summary">
+        <div class="gd-sum-hero">
+          <div class="gd-avatar lg" id="gdSumAvatar"><i class="ti ti-user" data-icon="user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path></svg></i></div>
+          <div class="gd-sum-name" id="gdSumName"></div>
+          <span class="gd-prio" id="gdSumPriority"></span>
+        </div>
+        <div class="gd-sum-body">
+          <div class="gd-kv-grid">
+            <div class="gd-kv"><div class="k" data-i18n="gGame">Game</div><div class="v" id="gdSumGame">-</div></div>
+            <div class="gd-kv"><div class="k" data-i18n="gCategory">Category</div><div class="v" id="gdSumCategory">-</div></div>
+          </div>
+          <div class="gd-sum-items" id="gdSumItems"></div>
+          <ul class="gd-checklist" id="gdChecklist"></ul>
+        </div>
+        <div class="gd-sum-foot">
+          <button type="button" class="primary-button gd-submit" id="gdSubmit" disabled=""><i class="ti ti-send" data-icon="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l11 -11"></path><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path></svg></i><span data-i18n="gSubmit">Submit ticket</span></button>
+          <button type="button" class="gd-ghost" id="gdReset"><span data-i18n="gClear">Clear form</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Ticket list -->
+    <section class="gd-stack hidden" id="gdList">
+      <div class="gd-stats" id="gdStats"></div>
+      <div class="gd-toolbar">
+        <div class="gd-icon-input" style="flex:1">
+          <i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i>
+          <input id="gdSearch" data-i18n-placeholder="gSearchPh" placeholder="Search by ticket ID, player, staff or item">
+        </div>
+        <button type="button" class="secondary-button" id="gdMineBtn"><i class="ti ti-user" data-icon="user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path></svg></i><span data-i18n="gMine">Mine</span></button>
+        <button type="button" class="secondary-button" id="gdVerifyReceiptBtn"><i class="ti ti-shield-check" data-icon="shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"></path><path d="M15 19l2 2l4 -4"></path></svg></i><span data-i18n="vfButton">Verify ticket</span></button><button type="button" class="secondary-button" id="gdRefreshBtn"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span data-i18n="gRefresh">Refresh</span></button>
+        <button type="button" class="secondary-button" id="gdAdminBtn"></button>
+      </div>
+      <div class="gd-list" id="gdTickets"></div>
+    </section>
+  </main>
+
+    <main class="page hidden" id="announceView">
+        <div class="gd-head">
+          <div><h1 data-i18n="anTitle">Announcements</h1><p data-i18n="anDesc">Internal notices and project progress for HopeStar Studio, delivered to Discord through webhooks.</p></div>
+          <div class="gd-tabs" id="anTabs" style="max-width:100%;overflow-x:auto;scrollbar-width:none">
+            <button class="gd-tab active" data-tab="feed"><i class="ti ti-list-details" data-icon="list-details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 9h5"></path><path d="M13 15h8"></path><path d="M13 19h5"></path><path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path></svg></i><span>Announcements</span></button>
+            <button class="gd-tab" data-tab="projects"><i class="ti ti-layout-kanban" data-icon="layout-kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6 0"></path><path d="M14 4l6 0"></path><path d="M4 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path><path d="M14 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path></svg></i><span>Projects &amp; Status</span><b class="nav-badge" id="stBadge" data-zero=""></b></button>
+            <button class="gd-tab" data-tab="status" style="display:none"><i class="ti ti-activity" data-icon="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8l4 -16l3 8h4"></path></svg></i><span>Status</span></button>
+            <button class="gd-tab" data-tab="updates"><i class="ti ti-list-check" data-icon="list-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"></path><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"></path><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"></path><path d="M11 6l9 0"></path><path d="M11 12l9 0"></path><path d="M11 18l9 0"></path></svg></i><span>Update log</span></button>
+            <button class="gd-tab an-high" data-tab="new" style="display:none"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span data-i18n="anTabNew">New announcement</span></button>
+            <button class="gd-tab an-high" data-tab="hooks"><i class="ti ti-webhook" data-icon="webhook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.876 13.61a4 4 0 1 0 6.124 3.39h6"></path><path d="M15.066 20.502a4 4 0 1 0 1.934 -7.502c-.706 0 -1.424 .179 -2 .5l-3 -5.5"></path><path d="M16 8a4 4 0 1 0 -8 0c0 1.506 .77 2.818 2 3.5l-3 5.5"></path></svg></i><span>Channels &amp; roles</span></button>
+          </div>
+        </div>
+
+        <section id="anFeedTab" class="an-layout">
+          <div style="min-width:0">
+            <div class="an-filter" id="anFilter"></div>
+            <div class="an-tools">
+              <div class="gd-icon-input" style="flex:1;min-width:200px"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="anSearch" data-i18n-placeholder="anSearchPh" placeholder="Search announcements"></div>
+              <button type="button" class="secondary-button" id="anRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span data-i18n="gRefresh">Refresh</span></button>
+              <button type="button" class="primary-button hidden" id="anNewBtn"><i class="ti ti-message-plus" data-icon="message-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8"></path><path d="M8 13h6"></path><path d="M12.01 18.594l-4.01 2.406v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v5.5"></path><path d="M16 19h6"></path><path d="M19 16v6"></path></svg></i><span>New announcement</span></button>
+            </div>
+            <div class="gd-hint hidden" id="anReadOnly" style="gap:8px;align-items:center;margin-bottom:12px"><i class="ti ti-info-circle" data-icon="info-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 9h.01"></path><path d="M11 12h1v4h1"></path></svg></i><span data-i18n="anReadOnly">You can read everything here. Posting announcements needs the Post announcements permission.</span></div>
+            <div class="fd-feed" id="anFeed"></div>
+          </div>
+          <aside class="an-side">
+            <div class="gd-card an-lock hidden" id="anLockBox"></div>
+            <div class="gd-card"><div class="an-side-title"><span>Projects</span><button type="button" id="anSideProjects">Open board</button></div><div id="anSidePj"></div></div>
+            <div class="gd-card"><div class="an-side-title"><span>Last 7 days</span></div><div class="an-week" id="anWeek"></div></div>
+          </aside>
+        </section>
+
+        <section id="anProjectsTab" class="gd-stack hidden">
+          <div class="an-seg" data-seg="" data-on="projects"><button type="button" data-seg-to="projects">Projects</button><button type="button" data-seg-to="status">Status</button></div>
+          <div class="pj-summary" id="pjSummary"></div>
+          <div class="pj-tools">
+            <div class="gd-hint" id="pjHint">Progress of every studio project. Updates can be posted to Discord with a progress bar.</div>
+            <button type="button" class="primary-button hidden" id="pjNewBtn"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>New project</span></button>
+          </div>
+          <div class="pj-grid" id="pjGrid"></div>
+        </section>
+
+        <section id="anStatusTab" class="gd-stack hidden">
+          <div class="an-seg" data-seg="" data-on="status"><button type="button" data-seg-to="projects">Projects</button><button type="button" data-seg-to="status">Status</button></div>
+          <div class="pj-tools">
+            <div class="gd-hint">Live health of every project. Report a problem when something breaks and add updates to the same incident until it is fixed.</div>
+            <button type="button" class="primary-button hidden" id="stNewBtn"><i class="ti ti-activity" data-icon="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8l4 -16l3 8h4"></path></svg></i><span>Report status</span></button>
+          </div>
+          <div class="st-grid" id="stGrid"></div>
+          <section class="gd-card hidden" id="monCard">
+            <div class="gd-card-head"><div class="gd-step" style="background:rgba(255,122,26,.15);color:#ff9a4d"><i class="ti ti-bug" data-icon="bug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9v-1a3 3 0 0 1 6 0v1"></path><path d="M8 9h8a6 6 0 0 1 1 3v3a5 5 0 0 1 -10 0v-3a6 6 0 0 1 1 -3"></path><path d="M3 13l4 0"></path><path d="M17 13l4 0"></path><path d="M12 20l0 -6"></path><path d="M4 19l3.35 -2"></path><path d="M20 19l-3.35 -2"></path><path d="M4 7l3.75 2.4"></path><path d="M20 7l-3.75 2.4"></path></svg></i></div>
+              <div><div class="gd-card-title">Game error monitor</div><div class="gd-card-desc">Game servers send their script errors here. When one error repeats too often, SOVA opens an Error incident and posts it to Discord by itself.</div></div></div>
+            <div class="mon-proj" id="monProjects"></div>
+            <div class="fd-day" style="margin-top:16px">Recent game errors</div>
+            <div class="mon-errs" id="monErrors"></div>
+          </section>
+          <div class="fd-day" id="stOpenHead">Ongoing</div>
+          <div class="fd-feed" id="stOpen"></div>
+          <div class="fd-day">Recent</div>
+          <div class="fd-feed" id="stDone"></div>
+        </section>
+
+        <section id="anUpdatesTab" class="gd-stack hidden">
+          <div class="ul-tools">
+            <div class="an-filter" id="ulGames" style="flex:1;min-width:0"></div>
+            <div class="gd-icon-input" style="width:min(260px,100%)"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="ulSearch" placeholder="Search changes"></div>
+            <button type="button" class="primary-button hidden" id="ulNewBtn"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>New update log</span></button>
+          </div>
+          <div class="ul-list" id="ulList"></div>
+        </section>
+
+        <section id="anNewTab" class="an-grid hidden">
+          <div class="gd-card">
+            <div class="gd-field"><span class="gd-label"><span data-i18n="anTypeLabel">Type</span></span><div class="an-types" id="anTypes"></div></div>
+            <div class="gd-field"><span class="gd-label"><span data-i18n="anTitleLabel">Title</span><span id="anTitleCount">0 / 120</span></span><input id="anTitleIn" maxlength="120" data-i18n-placeholder="anTitlePh" placeholder="Short headline"></div>
+            <div class="gd-field"><span class="gd-label"><span data-i18n="anBodyLabel">Message</span><span id="anBodyCount">0 / 2000</span></span><textarea id="anBodyIn" maxlength="2000" style="min-height:160px" data-i18n-placeholder="anBodyPh" placeholder="Write the announcement. Line breaks are kept."></textarea></div>
+            <div class="gd-field"><span class="gd-label"><span data-i18n="anTagsLabel">Tag ranks</span></span><div class="an-tags" id="anTagsIn"></div><p class="gd-hint" data-i18n="anTagsHint">Tagged ranks are pinged on Discord when a role ID is set for them.</p></div>
+            <div class="gd-field"><span class="gd-label"><span data-i18n="anHooksLabel">Send to channels</span></span><div class="an-hooks" id="anHooksIn"></div></div>
+            <div class="gd-field"><span class="gd-label"><span>Options</span></span><div class="an-opts">
+              <label class="dm-opt"><input type="checkbox" id="anAnon"><i class="ti ti-user-off" data-icon="user-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.18 8.189a4.01 4.01 0 0 0 2.616 2.627m3.507 -.545a4 4 0 1 0 -5.59 -5.552"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h4c.412 0 .81 .062 1.183 .178m2.633 2.618c.12 .38 .184 .785 .184 1.204v2"></path><path d="M3 3l18 18"></path></svg></i><span>Hide my name on Discord</span></label>
+              <label class="dm-opt an-high-only"><input type="checkbox" id="anDm"><i class="ti ti-brand-discord" data-icon="brand-discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path></svg></i><span>Also DM every verified staff member</span></label>
+              <label class="dm-opt an-high-only hidden" id="anDmSignWrap"><input type="checkbox" id="anDmSign"><i class="ti ti-signature" data-icon="signature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.500 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2"></path></svg></i><span>Sign the DM with my name</span></label>
+            </div></div>
+            <button type="button" class="primary-button gd-submit" id="anPostBtn" disabled=""><i class="ti ti-send" data-icon="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l11 -11"></path><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path></svg></i><span data-i18n="anPost">Post announcement</span></button>
+          </div>
+          <aside class="gd-card" style="position:sticky;top:calc(var(--topbar-h) + 18px)">
+            <div class="gd-section-title" data-i18n="anPreview">Discord preview</div>
+            <div id="anPreview"></div>
+          </aside>
+        </section>
+
+
+        <section id="anHooksTab" class="gd-stack hidden">
+          <div class="gd-card hidden" id="whVerifyCard">
+            <div class="gd-card-head"><div class="gd-step" style="background:rgba(88,101,242,.16);color:#8b95ff"><i class="ti ti-shield-check" data-icon="shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"></path><path d="M15 19l2 2l4 -4"></path></svg></i></div>
+              <div><div class="gd-card-title">Staff verification for the Discord bot</div><div class="gd-card-desc">Staff must verify once so the bot can DM them and let them use commands. Post a Verify button in a channel of your choice; staff press it and they are done.</div></div></div>
+            <div class="whv-row"><div class="whv-meter"><div class="sk-bar"><span id="whvBar" style="width:0%;background:#5865f2"></span></div><small id="whvText">Loading…</small></div>
+              <span style="flex:1"></span>
+              <button type="button" class="secondary-button" id="whvOpen"><i class="ti ti-robot" data-icon="robot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path><path d="M12 2v2"></path><path d="M9 12v9"></path><path d="M15 12v9"></path><path d="M5 16l4 -2"></path><path d="M15 14l4 2"></path><path d="M9 18h6"></path><path d="M10 8v.01"></path><path d="M14 8v.01"></path></svg></i><span>Open Discord bot</span></button>
+              <button type="button" class="primary-button" id="whvPost"><i class="ti ti-send" data-icon="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l11 -11"></path><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path></svg></i><span>Post verify panel</span></button></div>
+          </div>
+          <div class="gd-card">
+            <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-webhook" data-icon="webhook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.876 13.61a4 4 0 1 0 6.124 3.39h6"></path><path d="M15.066 20.502a4 4 0 1 0 1.934 -7.502c-.706 0 -1.424 .179 -2 .5l-3 -5.5"></path><path d="M16 8a4 4 0 1 0 -8 0c0 1.506 .77 2.818 2 3.5l-3 5.5"></path></svg></i></div>
+              <div><div class="gd-card-title" data-i18n="whTitle">Where announcements go</div><div class="gd-card-desc" data-i18n="whDesc">The SOVA bot posts in these Discord channels. Add as many as you need and choose which types each one receives. Old webhook channels keep working until you move them to the bot.</div></div>
+              <button type="button" class="primary-button" id="whAddBtn" style="margin-left:auto"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span data-i18n="whAdd">Add channel</span></button></div>
+            <div class="wh-list" id="whList"></div>
+            <div class="wh-form hidden" id="whForm">
+              <div class="gd-row2">
+                <div class="gd-field"><span class="gd-label"><span data-i18n="whName">Name</span></span><input id="whName" maxlength="60" data-i18n-placeholder="whNamePh" placeholder="e.g. Staff announcements"></div>
+                <div class="gd-field"><span class="gd-label"><span data-i18n="whUrl">Discord channel (the bot posts here)</span></span><select id="whUrl"></select></div>
+              </div>
+              <div class="gd-field"><span class="gd-label"><span data-i18n="whTypes">Receives</span></span><div class="wh-types" id="whTypes"></div></div>
+              <label class="an-hook" style="width:max-content"><input type="checkbox" id="whEnabled" checked=""><span data-i18n="whEnabled">Enabled</span></label>
+              <div class="actions"><button type="button" class="primary-button" id="whSaveBtn"><i class="ti ti-device-floppy" data-icon="device-floppy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"></path><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M14 4l0 4l-6 0l0 -4"></path></svg></i><span data-i18n="whSave">Save</span></button>
+                <button type="button" class="secondary-button" id="whCancelBtn"><span data-i18n="whCancel">Cancel</span></button></div>
+            </div>
+          </div>
+          <div class="gd-card">
+            <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-at" data-icon="at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28"></path></svg></i></div>
+              <div><div class="gd-card-title" data-i18n="roTitle">Discord roles</div><div class="gd-card-desc">Add, rename, reorder or remove the roles staff can tag. Give each role its Discord role ID so tags really ping it; without an ID the tag shows as plain text.</div></div>
+              <button type="button" class="primary-button" id="roAddBtn" style="margin-left:auto;white-space:nowrap;flex:none"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>Add role</span></button></div>
+            <div class="ro-tools">
+              <label class="ro-test">Test pings with<select id="roTestHook"></select></label>
+              <button type="button" class="secondary-button" id="roAddPos"><i class="ti ti-briefcase" data-icon="briefcase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"></path><path d="M12 12l0 .01"></path><path d="M3 13a20 20 0 0 0 18 0"></path></svg></i><span>Add missing positions</span></button>
+              <span class="ro-help"><i class="ti ti-info-circle" data-icon="info-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 9h.01"></path><path d="M11 12h1v4h1"></path></svg></i>Discord: Server Settings, Roles, right-click a role, Copy Role ID (turn on Developer Mode first). Pasting <code>&lt;@&amp;id&gt;</code> also works.</span>
+            </div>
+            <div class="ro-list" id="roList"></div>
+            <div class="ro-foot"><span class="ro-dirty hidden" id="roDirty"><i class="ti ti-alert-circle" data-icon="alert-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg></i>Unsaved changes</span>
+              <span style="flex:1"></span>
+              <button type="button" class="secondary-button hidden" id="roUndo"><i class="ti ti-arrow-back-up" data-icon="arrow-back-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4 -4l4 -4"></path><path d="M5 10h11a4 4 0 1 1 0 8h-1"></path></svg></i><span>Undo changes</span></button>
+              <button type="button" class="primary-button" id="roSaveBtn" disabled=""><i class="ti ti-device-floppy" data-icon="device-floppy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"></path><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M14 4l0 4l-6 0l0 -4"></path></svg></i><span data-i18n="roSave">Save roles</span></button></div>
+          </div>
+        </section></main><main class="page hidden" id="reportsView">
+        <div class="gd-head">
+          <div><h1>Anonymous reports</h1><p>Reports staff send with /anonymous in Discord. Nobody in SOVA can see who sent them. Only people the owner chooses can open this page.</p></div>
+          <button type="button" class="secondary-button" id="rpRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span>Refresh</span></button>
+        </div>
+        <div id="rpBody"></div></main><main class="page hidden" id="botView">
+        <div class="gd-head">
+          <div><h1>Settings</h1><p>Discord bot, staff verification, log channels, games and the dashboard notice.</p></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="bt-pill" id="btHeadPill"></span>
+            <button type="button" class="secondary-button" id="btRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span>Refresh</span></button></div>
+        </div>
+        <div class="gd-tabs" id="btTabs" style="max-width:100%;overflow-x:auto;scrollbar-width:none">
+          <button class="gd-tab active" data-bt="overview"><i class="ti ti-layout-dashboard" data-icon="layout-dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"></path><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"></path><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"></path><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"></path></svg></i><span>Overview</span></button>
+          <button class="gd-tab" data-bt="verify"><i class="ti ti-shield-check" data-icon="shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"></path><path d="M15 19l2 2l4 -4"></path></svg></i><span>Verify</span></button>
+          <button class="gd-tab" data-bt="messages"><i class="ti ti-send" data-icon="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l11 -11"></path><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path></svg></i><span>Messages</span></button>
+          <button class="gd-tab" data-bt="groups"><i class="ti ti-users-plus" data-icon="users-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4c.96 0 1.84 .338 2.53 .901"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M16 19h6"></path><path d="M19 16v6"></path></svg></i><span>Group requests</span></button>
+          <button class="gd-tab" data-bt="log"><i class="ti ti-list" data-icon="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l11 0"></path><path d="M9 12l11 0"></path><path d="M9 18l11 0"></path><path d="M5 6l0 .01"></path><path d="M5 12l0 .01"></path><path d="M5 18l0 .01"></path></svg></i><span>DM log</span></button>
+          <button class="gd-tab" data-bt="setup"><i class="ti ti-settings" data-icon="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg></i><span>Setup</span></button>
+        <button class="gd-tab" data-bx="dash"><i class="ti ti-speakerphone" data-icon="speakerphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6"></path><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"></path><path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"></path></svg></i><span>Dashboard</span></button><button class="gd-tab" data-bx="mod"><i class="ti ti-gavel" data-icon="gavel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385"></path><path d="M6 9l4 4"></path><path d="M13 10l-4 -4"></path><path d="M3 21h7"></path><path d="M6.793 15.793l-3.586 -3.586a1 1 0 0 1 0 -1.414l2.293 -2.293l.5 .5l3 -3l-.5 -.5l2.293 -2.293a1 1 0 0 1 1.414 0l3.586 3.586a1 1 0 0 1 0 1.414l-2.293 2.293l-.5 -.5l-3 3l.5 .5l-2.293 2.293a1 1 0 0 1 -1.414 0z"></path></svg></i><span>Ban &amp; leave logs</span></button></div>
+        <div id="botBody"></div></main><main class="page hidden" id="pressView">
+        <section id="prListPanel" class="gd-stack">
+          <div class="gd-head">
+            <div><h1 data-i18n="prTitle">HopeStar Press</h1><p data-i18n="prDesc">Stories, updates and spotlights from across the studio.</p></div>
+            <div class="pr-head-actions">
+              <div class="gd-tabs" id="prTabs">
+                <button class="gd-tab" data-tab="board"><i class="ti ti-layout-kanban" data-icon="layout-kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6 0"></path><path d="M14 4l6 0"></path><path d="M4 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path><path d="M14 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path></svg></i><span>Board</span></button>
+                <button class="gd-tab hidden" data-tab="editor"><i class="ti ti-edit" data-icon="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"></path><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"></path><path d="M16 5l3 3"></path></svg></i><span>Editor</span></button>
+                <button class="gd-tab" data-tab="calendar"><i class="ti ti-calendar-event" data-icon="calendar-event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path><path d="M16 3l0 4"></path><path d="M8 3l0 4"></path><path d="M4 11l16 0"></path><path d="M8 15h2v2h-2z"></path></svg></i><span>Calendar</span></button>
+                <button class="gd-tab" data-tab="assets"><i class="ti ti-photo" data-icon="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01"></path><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"></path><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"></path><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"></path></svg></i><span>Assets &amp; brand</span></button>
+                <button class="gd-tab active" data-tab="stories"><i class="ti ti-layout-grid" data-icon="layout-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path></svg></i><span data-i18n="prTabStories">Stories</span></button>
+                <button class="gd-tab" data-tab="mine"><i class="ti ti-writing" data-icon="writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2z"></path><path d="M16 7h4"></path><path d="M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3"></path></svg></i><span data-i18n="prTabMine">My stories</span></button>
+                <button class="gd-tab hidden" data-tab="review"><i class="ti ti-hourglass-high" data-icon="hourglass-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11"></path><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"></path><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"></path></svg></i><span data-i18n="prTabReview">Review queue</span><b class="nav-badge" id="prReviewBadge" data-zero=""></b></button>
+              </div>
+              <button type="button" class="primary-button hidden" id="prWriteBtn"><i class="ti ti-pencil" data-icon="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path><path d="M13.5 6.5l4 4"></path></svg></i><span data-i18n="prWrite">Write a story</span></button>
+            </div>
+          </div>
+          <div class="gd-toolbar" id="prToolbar">
+            <div class="pr-chips" id="prCats"></div>
+            <div class="gd-icon-input" style="flex:1;min-width:200px"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="prSearch" data-i18n-placeholder="prSearchPh" placeholder="Search stories"></div>
+            <button type="button" class="secondary-button" id="prRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span data-i18n="gRefresh">Refresh</span></button>
+          </div>
+          <div id="prListBody" class="gd-stack"></div>
+        </section>
+        <section id="prReaderPanel" class="hidden"></section>
+        <section id="prEditorPanel" class="hidden"></section></main><main class="page hidden" id="handbookView">
+        <div class="gd-head">
+          <div><h1 data-i18n="hbTitle">Handbook</h1><p data-i18n="hbDesc">Rules, processes and everything a HopeStar staff member needs to know.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="secondary-button hidden" id="hbStarterBtn"><i class="ti ti-file-plus" data-icon="file-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path><path d="M12 11l0 6"></path><path d="M9 14l6 0"></path></svg></i><span>Add starter chapters</span></button>
+            <button type="button" class="secondary-button hidden" id="hbArrangeBtn"><i class="ti ti-menu-2" data-icon="menu-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"></path><path d="M4 12l16 0"></path><path d="M4 18l16 0"></path></svg></i><span data-i18n="hbArrange">Arrange</span></button>
+            <button type="button" class="primary-button hidden" id="hbNewBtn"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span data-i18n="hbNew">New chapter</span></button>
+          </div>
+        </div>
+        <div class="hb-layout">
+          <aside class="hb-toc">
+            <div class="gd-icon-input"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="hbSearch" data-i18n-placeholder="hbSearchPh" placeholder="Search the handbook"></div>
+            <div class="gd-hint" id="hbCount" style="padding:0 4px"></div>
+            <nav class="hb-toc-list" id="hbToc"></nav>
+          </aside>
+          <section id="hbMain"></section>
+        </div></main><main class="page hidden" id="rulesView">
+        <div class="gd-head">
+          <div><h1>Rules</h1><p>The rules every HopeStar staff member follows. New editions unlock when they take effect.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary-button hidden" id="ruNewBtn"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>New version</span></button></div>
+        </div>
+        <div class="ru-layout"><aside class="ru-side" id="ruSide"></aside><section id="ruMain"></section></div><div class="ru-shade" id="ruShade"></div></main><main class="page hidden" id="revenueView">
+        <div class="gd-head">
+          <div><h1 data-i18n="rvTitle">Revenue</h1><p data-i18n="rvDesc">Every Robux payout saved in the system, by person and team. Export a verifiable payment bill.</p></div>
+          <button type="button" class="secondary-button" id="rvRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span data-i18n="gRefresh">Refresh</span></button>
+        </div>
+        <div class="gd-tabs rv-main" id="rvMain"><button class="gd-tab active" data-main="weekly"><i class="ti ti-chart-line" data-icon="chart-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l16 0"></path><path d="M4 15l4 -6l4 2l4 -5l4 4"></path></svg></i><span>Weekly</span></button>
+          <button class="gd-tab" data-main="overview"><i class="ti ti-chart-bar" data-icon="chart-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"></path><path d="M4 20h14"></path></svg></i><span>Overview</span></button>
+          <button class="gd-tab" data-main="bills"><i class="ti ti-file-invoice" data-icon="file-invoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path><path d="M9 7l1 0"></path><path d="M9 13l6 0"></path><path d="M13 17l2 0"></path></svg></i><span>Bills</span><b class="nav-badge" id="rvBillCount" data-zero=""></b></button>
+          <button class="gd-tab" data-main="verify"><i class="ti ti-shield-check" data-icon="shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"></path><path d="M15 19l2 2l4 -4"></path></svg></i><span>Verify</span></button>
+        </div>
+
+        <div class="rv-sec" data-sec="weekly" id="rwSec"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div><div class="rv-sec hidden" data-sec="overview">
+          <div class="gd-toolbar">
+            <div class="rv-period" id="rvPresets">
+              <button type="button" class="pr-chip" data-p="7" style="--pc:#3fc679">7 days</button><button type="button" class="pr-chip" data-p="30" style="--pc:#3fc679">30 days</button><button type="button" class="pr-chip" data-p="90" style="--pc:#3fc679">90 days</button><button type="button" class="pr-chip" data-p="month" style="--pc:#3fc679">This month</button><button type="button" class="pr-chip" data-p="all" style="--pc:#3fc679">All time</button>
+            </div>
+            <div class="rv-period"><span class="gd-label" style="margin:0">From</span><input type="date" id="rvFrom"><span class="gd-label" style="margin:0">To</span><input type="date" id="rvTo"></div>
+          </div>
+          <div class="rv-tiles" id="rvTiles"></div>
+          <section class="gd-card" style="padding:0;overflow:hidden">
+            <div class="rv-cardbar">
+              <div class="pr-chips" id="rvTabs">
+                <button type="button" class="pr-chip active" data-tab="people"><i class="ti ti-users" data-icon="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg></i><span data-i18n="rvTabPeople">People</span></button>
+                <button type="button" class="pr-chip" data-tab="teams"><i class="ti ti-users-group" data-icon="users-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path><path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1"></path><path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path><path d="M17 10h2a2 2 0 0 1 2 2v1"></path><path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path><path d="M3 13v-1a2 2 0 0 1 2 -2h2"></path></svg></i><span data-i18n="rvTabTeams">Teams</span></button>
+              </div>
+              <div class="gd-icon-input" style="flex:1;min-width:200px;max-width:360px" id="rvSearchWrap"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="rvSearch" data-i18n-placeholder="rvSearchPh" placeholder="Search name or Roblox ID"></div>
+              <span class="gd-hint" style="margin-left:auto">Press <b>Bill</b> to issue a payment bill for a person or team.</span>
+            </div>
+            <div class="table-wrap" id="rvTable"></div>
+          </section>
+        <section class="panel" id="reportSection">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="reportTitle">Smart Financial Report</h2>
+          <p class="muted" data-i18n="reportDesc">Reads all CSV files, compares last 7 days vs previous 7 days.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="reportButton" type="button" class="primary-button"><i class="ti ti-sparkles" data-icon="sparkles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"></path></svg></i><span data-i18n="generateReport">Generate Report</span></button>
+          <button class="collapse-btn" data-target="reportSection" title="Thu gọn"><i class="ti ti-chevron-down" data-icon="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg></i></button>
+        </div>
+      </div>
+      <div class="panel-body panel-body-collapsible">
+        <div id="reportStatus" class="status muted" data-i18n="noReportYet">No report generated yet.</div>
+        <div id="reportOutput" class="report-list"></div>
+      </div>
+    </section></div>
+
+        <div class="rv-sec hidden" data-sec="bills">
+          <section class="gd-card" style="padding:0;overflow:hidden">
+            <div class="rv-cardbar">
+              <div class="gd-icon-input" style="flex:1;min-width:200px;max-width:360px"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><input id="rvBillSearch" placeholder="Search bill ID, person or team"></div>
+              <span class="gd-hint" style="margin-left:auto">Open a bill to save the image, or send it by private DM.</span>
+            </div>
+            <div class="table-wrap" id="rvBills"></div>
+          </section>
+        </div>
+
+        <div class="rv-sec hidden" data-sec="verify">
+          <section class="gd-card rv-verify" id="rvVerifyBox">
+            <div class="gd-card-head"><div class="gd-step" style="background:rgba(63,198,121,.14);color:#5fdc94"><i class="ti ti-shield-check" data-icon="shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"></path><path d="M15 19l2 2l4 -4"></path></svg></i></div>
+              <div><div class="gd-card-title">Verify a bill or give ticket</div><div class="gd-card-desc">Enter the ID and the verification code printed on the image. Any edit to the image will not match.</div></div></div>
+            <div class="gd-row2">
+              <div class="gd-field"><span class="gd-label">ID</span><input id="rvVfId" data-vf="id" class="gd-mono" placeholder="BL-261015-001 / GV-261015-0001" maxlength="16"></div>
+              <div class="gd-field"><span class="gd-label">Verification code</span><input id="rvVfCode" data-vf="code" class="gd-mono" placeholder="XXXXX-XXXXX" maxlength="11"></div>
+            </div>
+            <div class="gd-modal-actions" style="justify-content:flex-end"><button class="primary-button" data-act="check"><i class="ti ti-search" data-icon="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></i><span>Check</span></button></div>
+            <div id="rvVfResult" data-vf="result" style="margin-top:12px"></div>
+          </section>
+        </div></main><main class="page hidden" id="mediaView">
+        <div class="pm-switch" data-pm-wrap=""><button type="button" data-pm="press" class=""><i class="ti ti-article" data-icon="article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h10"></path></svg></i><span>Press stories</span></button><button type="button" data-pm="media" class="active"><i class="ti ti-photo-video" data-icon="photo-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15h-3a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3v3"></path><path d="M9 9m0 3a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3z"></path><path d="M3 12l2.296 -2.296a2.41 2.41 0 0 1 3.408 0l.296 .296"></path><path d="M14 13.5v3l2.5 -1.5z"></path><path d="M7 6v.01"></path></svg></i><span>Media</span><b class="nav-badge" data-pm-badge="" data-zero=""></b></button></div>
+        <div class="gd-head">
+          <div><h1>Media</h1><p>Repost news from X (RTC), YouTube, TikTok, Facebook or any site with a preview, upload your own images and videos, and follow sources automatically.</p></div>
+          <button type="button" class="secondary-button" id="mdRefresh"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i><span>Refresh</span></button>
+        </div>
+        <div class="gd-tabs" id="mdTabs" style="max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:14px">
+          <button class="gd-tab active" data-md="compose"><i class="ti ti-pencil" data-icon="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path><path d="M13.5 6.5l4 4"></path></svg></i><span>Compose</span></button>
+          <button class="gd-tab" data-md="queue"><i class="ti ti-inbox" data-icon="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path><path d="M4 13h3l3 3h4l3 -3h3"></path></svg></i><span>Queue</span><b class="nav-badge" id="mdQueueBadge" data-zero=""></b></button>
+          <button class="gd-tab" data-md="sources"><i class="ti ti-rss" data-icon="rss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M4 4a16 16 0 0 1 16 16"></path><path d="M4 11a9 9 0 0 1 9 9"></path></svg></i><span>Sources</span></button>
+          <button class="gd-tab" data-md="posted"><i class="ti ti-history" data-icon="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8l0 4l2 2"></path><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg></i><span>Posted</span></button>
+        </div>
+        <div id="mdBody"></div></main><main class="page hidden" id="worklogView">
+        <div class="gd-head">
+          <div><h1>WorkLog Center</h1><p>Staff log their work with <b>/worklog</b> in Discord. Here you see how many each person logged, never what they wrote.</p></div>
+        </div>
+        <div class="wc-tabs hidden" id="wcSide">
+          <button type="button" class="active" data-s="staff"><i class="ti ti-users" data-icon="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg></i><span>Staff</span></button>
+          <button type="button" data-s="dev"><i class="ti ti-code" data-icon="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"></path><path d="M17 8l4 4l-4 4"></path><path d="M14 4l-4 16"></path></svg></i><span>Developers</span></button>
+        </div>
+        <div class="wc-tabs" id="wcTabs">
+          <button type="button" class="active" data-t="board"><i class="ti ti-trophy" data-icon="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"></path><path d="M12 17l0 4"></path><path d="M7 4l10 0"></path><path d="M17 4v8a5 5 0 0 1 -10 0v-8"></path><path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path></svg></i><span>Leaderboard</span></button>
+          <button type="button" data-t="me"><i class="ti ti-user-circle" data-icon="user-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"></path></svg></i><span>My stats</span></button>
+          <button type="button" class="hidden" data-t="mypay"><i class="ti ti-receipt" data-icon="receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"></path></svg></i><span>My pay</span></button>
+        </div>
+        <div class="wc-sec" id="wcBody"></div></main><main class="page hidden" id="votesView">
+        <div class="gd-head">
+          <div><h1>Votes</h1><p>Anonymous staff votes. Vote here or in Discord. Nobody can see who picked what.</p></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="gd-tabs" id="vtTabs"><button class="gd-tab active" data-t="open"><i class="ti ti-checkbox" data-icon="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3l8 -8"></path><path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"></path></svg></i><span>Open</span></button><button class="gd-tab" data-t="closed"><i class="ti ti-trophy" data-icon="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"></path><path d="M12 17l0 4"></path><path d="M7 4l10 0"></path><path d="M17 4v8a5 5 0 0 1 -10 0v-8"></path><path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path></svg></i><span>Results</span></button></div>
+            <button type="button" class="primary-button hidden" id="vtNew"><i class="ti ti-plus" data-icon="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg></i><span>New vote</span></button>
+          </div>
+        </div>
+        <div id="vtBody"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="modView">
+        <div class="gd-head">
+          <div><h1>Players &amp; Safety</h1><p>Ban, unban and check players. Every action is logged and posted by the bot. Leave requests are here too.</p></div>
+          <div class="gd-tabs" id="bcTabs"></div>
+        </div>
+        <div id="bcBody"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="contractsView"><div class="gd-head"><div><h1>Contracts</h1><p>Staff agreements: read, sign, renew. Pay is never written here.</p></div><div class="gd-tabs" id="ctTabs"></div></div>
+        <div id="ctBody"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="applicationsView"><div class="gd-head"><div><h1>Applications</h1><p>Sent from the Member website. Both accounts were checked by code before the form was sent.</p></div><div class="gd-tabs" id="apTabs"></div></div>
+        <div id="apBody"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="teamView"><div class="gd-head"><div><h1>Staff team</h1><p>Everyone with a SOVA account, with their real role in the HopeStar Roblox group.</p></div><div class="hb-row" id="hbTop-team"></div></div><div id="hbBody-team"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="trainingView"><div class="gd-head"><div><h1>Training</h1><p>The onboarding track for new staff, and what every staff member should read.</p></div><div class="hb-row" id="hbTop-training"></div></div><div id="hbBody-training"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="repliesView"><div class="gd-head"><div><h1>Saved replies</h1><p>Ready answers for tickets and chat. Press Copy, then paste.</p></div><div class="hb-row" id="hbTop-replies"></div></div><div id="hbBody-replies"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main><main class="page hidden" id="appealsView"><div class="gd-head"><div><h1>Appeals</h1><p>Ban appeals from players. A different staff member than the one who banned decides.</p></div><div class="hb-row" id="hbTop-appeals"></div></div><div id="hbBody-appeals"><div class="gd-empty"><i class="ti ti-refresh" data-icon="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg></i>Loading...</div></div></main></div>
+  </div>
