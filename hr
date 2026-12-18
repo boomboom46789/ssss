@@ -1,0 +1,2085 @@
+<script type="text/plain" id="sova-src-auth">
+    /* ══ AUTH: login screen, session, HighRank security page ══════════════ */
+    (function () {
+      Object.assign(i18n.vi, {
+        authSubtitle: "Đăng nhập dành cho Staff HopeStar Studio", gContinue: "Tiếp tục",
+        authRbxLabel: "Tên Roblox", authRbxPh: "Username Roblox của bạn",
+        authRbxHint: "Hệ thống kiểm tra bạn có phải staff trong nhóm HopeStar Studio.",
+        authNotStaff: "Tài khoản này không phải staff HopeStar Studio.",
+        authDiscordLabel: "Discord ID", authDiscordPh: "VD: 123456789012345678",
+        authDiscordHint: "Bật Developer Mode trong Discord, chuột phải vào tên bạn và chọn Copy User ID.",
+        authDiscordBad: "Discord ID phải gồm 17 đến 20 chữ số.",
+        authRankLabel: "Rank", authPassLabel: "Mật khẩu", authPassPh: "Nhập mật khẩu theo rank",
+        authLogin: "Đăng nhập", authNeedVerify: "Hãy kiểm tra tên Roblox trước.",
+        authNote: "Mật khẩu Staff không tự hết hạn. Nó chỉ đổi khi HighRank cấp mật khẩu mới.",
+        authLogout: "Đăng xuất", authWelcome: "Xin chào {name}",
+        authExpiring: "Mật khẩu Staff sẽ hết hạn sau {n} ngày.",
+        navGroupAdmin: "Quản trị", navSecurity: "Bảo mật",
+        secTitle: "Bảo mật", secDesc: "Quản lý mật khẩu đăng nhập, tài khoản đã liên kết và nhật ký truy cập.",
+        secStaffTitle: "Mật khẩu Staff", secStaffDesc: "Dùng chung cho Staff. Hết hạn tối đa sau 30 ngày và tự tạo mới khi hết hạn.",
+        secShow: "Hiện", secHide: "Ẩn", secSetBy: "Cấp bởi", secSetAt: "Cấp lúc", secExpires: "Hết hạn",
+        secDaysLeft: "Còn {n} ngày", secAuto: "Hệ thống (tự động)", secSetup: "Khởi tạo",
+        secModeAuto: "Tự động tạo", secModeCustom: "Tự đặt", secCustomPh: "Mật khẩu mới (8 đến 64 ký tự)",
+        secValidity: "Thời hạn (ngày, tối đa 30)", secIssue: "Cấp mật khẩu mới", secConfirm: "Bấm lần nữa để xác nhận",
+        secIssued: "Đã cấp mật khẩu Staff mới.",
+        secHighTitle: "Mật khẩu HighRank", secHighDesc: "Đổi mật khẩu dành cho HighRank.",
+        secCurrent: "Mật khẩu hiện tại", secNew: "Mật khẩu mới (từ 10 ký tự)", secConfirmNew: "Nhập lại mật khẩu mới",
+        secChange: "Đổi mật khẩu", secMismatch: "Mật khẩu nhập lại không khớp.", secChanged: "Đã đổi mật khẩu HighRank.",
+        secAccounts: "Tài khoản đã liên kết", secAccountsDesc: "Mỗi tài khoản Roblox gắn với một Discord ID ở lần đăng nhập đầu tiên.",
+        secLog: "Nhật ký truy cập", secLogDesc: "50 lượt gần nhất.",
+        secUnlink: "Gỡ liên kết", secUnlinked: "Đã gỡ liên kết.", secNoData: "Chưa có dữ liệu.",
+        secColRoblox: "Roblox", secColDiscord: "Discord", secColLast: "Lần cuối", secColRank: "Rank",
+        secColTime: "Thời gian", secColResult: "Kết quả", secColDetail: "Chi tiết",
+        secDiscordOn: "Discord ID được xác minh qua Discord API.",
+        secDiscordOff: "Discord ID chỉ kiểm tra định dạng. Thêm DISCORD_BOT_TOKEN vào Script Properties để xác minh thật."
+      });
+      Object.assign(i18n.en, {
+        authSubtitle: "Sign in for HopeStar Studio staff", gContinue: "Continue",
+        authRbxLabel: "Roblox username", authRbxPh: "Roblox username",
+        authRbxHint: "We check it against the HopeStar Studio group.",
+        authNotStaff: "Not on the staff list", authNotStaffLong: "We could not find this account on the HopeStar staff list. Check the spelling, or ask a HighRank if you joined recently.",
+        authDiscordLabel: "Discord ID", authDiscordPh: "e.g. 123456789012345678",
+        authDiscordHint: "In Discord, turn on Settings > Advanced > Developer Mode, then right-click your name and choose Copy User ID.",
+        authDiscordBad: "A Discord ID is 17 to 20 digits. Copy it from Discord to be sure.",
+        authRankLabel: "Sign in as", authPassLabel: "Password", authPassPh: "Your password",
+        authLogin: "Sign in", authNeedVerify: "Enter your Roblox username first.",
+        authNote: "The Staff password does not expire on its own. It changes only when a HighRank issues a new one.",
+        authLogout: "Sign out", authWelcome: "Welcome {name}",
+        authExpiring: "The Staff password expires in {n} day(s).",
+        navGroupAdmin: "Admin", navSecurity: "Security",
+        secTitle: "Security", secDesc: "Manage sign-in passwords, linked accounts and the access log.",
+        secStaffTitle: "Staff password", secStaffDesc: "Shared by Staff. Expires after at most 30 days and is regenerated automatically.",
+        secShow: "Show", secHide: "Hide", secSetBy: "Issued by", secSetAt: "Issued at", secExpires: "Expires",
+        secDaysLeft: "{n} day(s) left", secAuto: "System (automatic)", secSetup: "Initial setup",
+        secModeAuto: "Generate", secModeCustom: "Set my own", secCustomPh: "New password (8 to 64 characters)",
+        secValidity: "Valid for (days, max 30)", secIssue: "Issue new password", secConfirm: "Click again to confirm",
+        secIssued: "New Staff password issued.",
+        secHighTitle: "HighRank password", secHighDesc: "Change the HighRank password.",
+        secCurrent: "Current password", secNew: "New password (10+ characters)", secConfirmNew: "Repeat new password",
+        secChange: "Change password", secMismatch: "The new passwords do not match.", secChanged: "HighRank password changed.",
+        secAccounts: "Linked accounts", secAccountsDesc: "Each Roblox account is bound to one Discord ID on its first sign-in.",
+        secLog: "Access log", secLogDesc: "Every sign-in and admin action. Search and filter below.",
+        secLogSearch: "Search name, ID, Discord or detail", secLogAll: "All results", secLogShowing: "Showing {a}-{b} of {n}",
+        secLogFiltered: "(filtered from {n})", secPrev: "Previous", secNext: "Next",
+        secPosTitle: "Positions", secPosDesc: "Job titles such as Media or Admin. Give each position a permission set; everyone in that position gets it, unless they have personal permissions.",
+        secPosAddPh: "New position name", secPosAdd: "Add", secPosNone: "No position", secColPos: "Position",
+        secPosPerms: "Permissions for position", secPosInherit: "Uses the default Staff permissions", secPosCustom: "Custom set",
+        secPosSave: "Save position permissions", secPosClear: "Use defaults", secPosSaved: "Position saved.",
+        secPosRemoveConfirm: "Remove the position {name}? People holding it lose the title and its permissions.",
+        secPersonTitle: "Edit {name}", secPersonDesc: "Set the position and, if needed, personal permissions that override it.",
+        secPersonalOverride: "Personal permissions (override)", secUsePosition: "Follow position", secPersonSaved: "Saved.",
+        secLayers: "Order: default Staff permissions, then the position, then personal permissions.",
+        secUnlink: "Unlink", secUnlinked: "Account unlinked.", secNoData: "No data yet.",
+        secColRoblox: "Roblox", secColDiscord: "Discord", secColLast: "Last seen", secColRank: "Rank",
+        secColTime: "Time", secColResult: "Result", secColDetail: "Detail",
+        secDiscordOn: "Discord IDs are verified with the Discord API.",
+        secPermTitle: "Staff permissions", secPermDesc: "Default permissions for every Staff account. HighRank always has every permission. Use Edit in Linked accounts to give one person different permissions.",
+        secPermSave: "Save default permissions", secPermSaved: "Permissions saved.", secColPerm: "Permissions",
+        secPermDefault: "Default", secPermCustom: "Custom", secPermEdit: "Edit", secPermFor: "Permissions for {name}",
+        secPermForDesc: "These replace the default permissions for this person only.", secPermReset: "Reset to default", secPermApply: "Save",
+        secPermHigh: "HighRank always has every permission.",
+        "perm_home.post": "Post in the Newsroom", "perm_give.create": "Create give tickets", "perm_give.review": "Review give tickets (no PIN)",
+        "perm_finance.payouts": "Payouts", "perm_finance.salary": "Salary log", "perm_finance.files": "CSV files", "perm_finance.report": "Financial report",
+        "perm_announce.post": "Post announcements", "perm_projects.manage": "Set project progress and status", "perm_updatelog.write": "Write and publish game update logs", "perm_status.post": "Report project status (down, error, fixed)", "perm_webhooks.manage": "Manage webhooks and role IDs", "perm_handbook.edit": "Edit the Staff Handbook", "perm_revenue.view": "Revenue and payment bills", "perm_press.write": "Write Press stories", "perm_press.publish": "Publish and manage Press",
+        secDiscordOff: "Discord IDs are only format-checked. Add DISCORD_BOT_TOKEN to Script Properties to verify them for real."
+      });
+
+      // Always English, even if an older App file or a saved preference says otherwise.
+      currentLang = "en";
+
+      const css = `
+        .lang-toggle { display: none !important; }
+        /* Login: quiet split layout on wide screens, single column below 1000px. Sizes follow the viewport (width and height). */
+        .auth-wrap { position: fixed; inset: 0; z-index: 200; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bg);
+          font-size: clamp(13px, .18vw + 11px, 15px); }
+        .auth-side { display: none; }
+        .auth-main { min-height: 100%; display: grid; place-items: center; padding: clamp(20px, calc(5vh / var(--z, 1)), 56px) 16px; }
+        .auth-card { --ag: clamp(14px, calc(2.2vh / var(--z, 1)), 20px); width: min(392px, 100%); display: grid; gap: var(--ag); animation: authIn .35s ease both; }
+        @keyframes authIn { from { opacity: 0; transform: translateY(6px); } }
+        .auth-mhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .auth-mhead img { height: 34px; width: auto; }
+        .auth-mhead span { color: var(--faint); font-size: 12px; }
+        .auth-head h2 { margin: 0 0 6px; font-size: clamp(22px, calc(1.1vw / var(--z, 1)) + 14px, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+        .auth-head p { margin: 0; color: var(--muted); line-height: 1.5; }
+        .auth-card .gd-field { margin: 0; gap: 7px; }
+        .auth-card .gd-label { font-size: 12.5px; font-weight: 600; color: #c4c7ce; }
+        .auth-card input { padding-top: 10px; padding-bottom: 10px; background: #17181d; }
+        .auth-card input:focus { background: #1a1b21; }
+        .auth-card .gd-hint { margin: 0; font-size: 12px; line-height: 1.45; }
+        .auth-card .gd-input-group .secondary-button { padding: 0 14px; }
+        .auth-card .gd-player { padding: 10px 12px; gap: 12px; background: #17181d; border-color: var(--line-dark); }
+        .auth-card .gd-player:not(.bad) { border-color: rgba(63, 198, 121, .3); }
+        .auth-card .gd-avatar { width: 44px; height: 44px; border-radius: 10px; }
+        .auth-more { display: grid; grid-template-rows: 0fr; opacity: 0; margin-bottom: calc(-1 * var(--ag)); transition: grid-template-rows .32s ease, opacity .25s ease, margin .32s ease; }
+        .auth-more.open { grid-template-rows: 1fr; opacity: 1; margin-bottom: 0; }
+        .auth-more-in { min-height: 0; overflow: hidden; display: grid; gap: var(--ag); padding: 3px; margin: -3px; }
+        .auth-seg { grid-template-columns: 1fr 1fr; background: #17181d; }
+        .auth-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 4px; font-weight: 600; }
+        .auth-seg button.active[data-v="HighRank"] { background: rgba(255, 122, 26, .14); color: #ffad70; }
+        .auth-pass { position: relative; }
+        .auth-pass input { padding-right: 44px; }
+        .auth-pass button .ti { position: static; transform: none; color: inherit; }
+        .auth-pass button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px; font-size: 18px; display: grid; }
+        .auth-card .gd-submit { padding: 12px 16px; font-size: 14.5px; font-weight: 700; }
+        .auth-card .gd-submit:disabled { background: #22242b; color: #6f727a; border-color: var(--line); cursor: not-allowed; }
+        .auth-error { padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(247, 75, 82, .08); border: 1px solid rgba(247, 75, 82, .3); color: #ffb0b3; font-size: 13px; line-height: 1.45; display: flex; gap: 8px; align-items: flex-start; }
+        .auth-error .ti, .auth-ok .ti { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+        .auth-ok { padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(63, 198, 121, .08); border: 1px solid rgba(63, 198, 121, .3); color: #a6e9c3; font-size: 13px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+        .auth-foot { display: grid; gap: 10px; justify-items: center; text-align: center; padding-top: 2px; }
+        .auth-note { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.5; max-width: 34em; }
+        .auth-switch { background: none; border: 0; padding: 4px; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+        .auth-switch b { color: #9fb5ff; font-weight: 600; }
+        .auth-switch:hover b { text-decoration: underline; }
+        @media (min-width: 1000px) {
+          .auth-wrap { grid-template-columns: minmax(380px, 44%) minmax(0, 1fr); }
+          .auth-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: sticky; top: 0; height: calc(100vh / var(--z, 1)); min-height: 520px;
+            padding: clamp(28px, calc(5vh / var(--z, 1)), 56px) clamp(32px, calc(4vw / var(--z, 1)), 72px); background: #15161a; border-right: 1px solid var(--line); overflow: hidden; }
+          .auth-side::after { content: ""; position: absolute; left: -20%; bottom: -35%; width: 90%; aspect-ratio: 1; border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(255, 122, 26, .07), transparent); pointer-events: none; }
+          .auth-side img { height: clamp(34px, calc(2.4vw / var(--z, 1)), 46px); width: auto; align-self: flex-start; }
+          .auth-date { margin: 0 0 14px; color: var(--faint); font-size: 13px; }
+          .auth-hello { margin: 0 0 18px; font-size: clamp(34px, calc(3.3vw / var(--z, 1)), 60px); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; color: #fff; }
+          .auth-lede { margin: 0; max-width: 28em; color: var(--muted); font-size: clamp(14px, .5vw + 8px, 17px); line-height: 1.6; }
+          .auth-side-foot { position: relative; z-index: 1; display: flex; gap: 8px; align-items: center; color: var(--faint); font-size: 12px; }
+          .auth-side-foot i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-dark); }
+          .auth-mhead { display: none; }
+        }
+        @media (max-height: 720px) and (min-width: 1000px) {
+          .auth-card { --ag: 12px; } .auth-card .gd-hint { font-size: 11.5px; }
+        }
+        #authRegBox { display: grid; gap: 16px; }
+        #authRegBox.hidden { display: none; }
+        .gd-player.bad { border-color: rgba(247, 75, 82, .45); }
+        .user-chip { display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 4px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); }
+        .user-chip .gd-avatar { width: 30px; height: 30px; border-radius: 50%; font-size: 11px; }
+        .user-chip .uc-name { font-weight: 700; color: var(--text); font-size: 13px; line-height: 1.1; }
+        .user-chip .uc-rank { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #9fb5ff; }
+        .user-chip .uc-rank.HighRank { color: #ffad70; }
+        .user-chip button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--panel-3); color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 16px; }
+        .user-chip button:hover { color: var(--bad); }
+        .sec-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+        .sec-pass { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 14px; }
+        .sec-pass .gd-mono { flex: 1; font-size: 18px; font-weight: 700; letter-spacing: .06em; word-break: break-all; }
+        .sec-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-bottom: 14px; }
+        .sec-bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--panel-3); overflow: hidden; }
+        .sec-bar span { display: block; height: 100%; background: var(--good); border-radius: 999px; }
+        .sec-bar span.warn { background: var(--warn); }
+        .sec-bar span.bad { background: var(--bad); }
+        .sec-result { font-weight: 700; font-size: 12px; }
+        .sec-result.SUCCESS { color: var(--good); }
+        .sec-result.FAILED { color: var(--bad); }
+        .sec-result.PASSWORD, .sec-result.UNLINK, .sec-result.PERMISSION { color: #ffad70; }
+        .sec-hint { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+        .perm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .perm-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13px; }
+        .perm-item input { width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+        .perm-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--panel-3); color: var(--muted); }
+        .perm-badge.custom { background: rgba(255, 122, 26, .14); color: #ffad70; }
+        .sec-result.POSITION, .sec-result.HANDBOOK, .sec-result.BILL { color: #f5c542; }
+        .sec-tabs { justify-self: start; align-self: flex-start; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .sec-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+        .sec-panel > * { min-width: 0; }
+        #sdFilter { min-width: 0; max-width: 100%; }
+        .sd-person small { overflow-wrap: anywhere; }
+        .rq-list { display: grid; gap: 10px; }
+        .rq-item { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px 14px; align-items: start; padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+        .rq-item.pending { border-color: rgba(255, 176, 32, .45); background: linear-gradient(0deg, rgba(255, 176, 32, .04), rgba(255, 176, 32, .04)), var(--panel-2); }
+        .rq-item .gd-avatar { width: 46px; height: 46px; border-radius: 50%; }
+        .rq-main b { color: #fff; font-size: 15px; }
+        .rq-main small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; overflow-wrap: anywhere; }
+        .rq-note { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--panel-3); color: #d6d9e0; font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .rq-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+        .rq-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--panel-3); color: #c9ccd4; font-size: 11.5px; font-weight: 700; }
+        .rq-tag .ti { width: 12px; height: 12px; }
+        .rq-acts { display: grid; gap: 8px; min-width: 210px; }
+        .rq-acts select { padding: 8px 10px; font-size: 13px; }
+        .rq-acts .row { display: flex; gap: 8px; }
+        .rq-acts .row > * { flex: 1; }
+        .rq-approve { background: #2f9e5f !important; border-color: #2f9e5f !important; }
+        .rq-reject { grid-column: 2 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+        .rq-reject input { flex: 1; min-width: 180px; }
+        .rq-done { opacity: .8; }
+        .rq-sub { margin: 14px 0 8px; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+        @media (max-width: 760px) { .rq-item { grid-template-columns: 40px minmax(0, 1fr); } .rq-item .gd-avatar { width: 40px; height: 40px; } .rq-acts { grid-column: 1 / -1; min-width: 0; } .rq-reject { grid-column: 1 / -1; } }
+        .sd-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .sd-stat { padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; text-align: left; color: inherit; font: inherit; }
+        .sd-stat:hover { border-color: #3a3f4d; }
+        .sd-stat b { display: block; font-size: 22px; font-weight: 900; }
+        .sd-stat span { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .sd-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .sd-bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; background: rgba(255, 138, 31, .1); border: 1px solid rgba(143, 168, 255, .4); color: #c9d5ff; font-weight: 700; font-size: 13.5px; }
+        .sd-bulk span { flex: 1; }
+        .sd-table td { vertical-align: middle; }
+        .sd-table th { white-space: nowrap; }
+        .sd-acts .secondary-button { white-space: nowrap; }
+        .sd-table input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); }
+        .sd-person { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+        .sd-person .gd-avatar { width: 36px; height: 36px; border-radius: 50%; font-size: 12px; flex: none; }
+        .sd-person b { color: #fff; display: block; }
+        .sd-person small { display: block; color: var(--muted); font-size: 12px; }
+        .sd-pw { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+        .sd-pw small { color: var(--muted); font-size: 11.5px; }
+        .mt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .mt-stat { padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+        .mt-stat b { display: block; font-size: 20px; font-weight: 900; color: #fff; }
+        .mt-stat span { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .mt-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        @media (max-width: 760px) { .mt-grid { grid-template-columns: 1fr 1fr; } }
+        .sk-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+        .sk-limit { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted, #a0a6b4); }
+        .sk-limit input { width: 64px; }
+        .sk-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; max-height: 420px; overflow: auto; }
+        .sk-person { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid transparent; cursor: pointer; }
+        .sk-person:hover { background: rgba(255,255,255,.05); }
+        .sk-person.on { border-color: rgba(247,75,82,.45); }
+        .sk-pn { display: flex; flex-direction: column; min-width: 0; }
+        .sk-pn b, .sk-pn small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sk-pn small { color: #8d93a1; font-size: 12px; }
+        .sk-give { grid-row: 1 / span 2; grid-column: 2; padding: 6px 10px; font-size: 12.5px; }
+        .sk-meter { display: flex; flex-direction: column; gap: 4px; }
+        .sk-meter small { color: #8d93a1; font-size: 12px; }
+        .sk-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+        .sk-bar span { display: block; height: 100%; background: #ff7a1a; border-radius: 99px; }
+        .sk-bar span.full { background: #f74b52; }
+        .sk-list { display: flex; flex-direction: column; gap: 8px; }
+        .sk-item { display: grid; grid-template-columns: 82px 1fr auto; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.03); }
+        .sk-tag { font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; text-align: center; background: rgba(255,255,255,.07); color: #a0a6b4; }
+        .sk-tag.bad { background: rgba(247,75,82,.15); color: #f74b52; } .sk-tag.warn { background: rgba(255,176,32,.15); color: #ffb020; }
+        .sk-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+        .sk-reason { white-space: pre-wrap; word-break: break-word; }
+        .sk-rm { padding: 6px 10px; font-size: 12.5px; }
+        @media (max-width: 640px) { .sk-item { grid-template-columns: 1fr; } .sk-rm { justify-self: start; } }
+        .sd-role { position: relative; display: inline-flex; align-items: center; max-width: 220px; }
+        .sd-role .ti { position: absolute; left: 9px; width: 13px; height: 13px; color: var(--muted); pointer-events: none; }
+        .sd-role select { padding: 5px 26px 5px 28px; font-size: 12.5px; font-weight: 700; border-radius: 999px; min-height: 0; height: 30px; background-color: var(--panel-3); border-color: transparent; color: #b5bccb; cursor: pointer; }
+        .sd-role.set select { color: #c9d5ff; background-color: rgba(91, 124, 255, .16); border-color: rgba(143, 168, 255, .3); }
+        .sd-role.set .ti { color: #9fb5ff; }
+        .sd-role select:disabled { opacity: .6; }
+        .bl-list { display: grid; gap: 8px; }
+        .bl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid rgba(247, 75, 82, .3); }
+        .bl-row b { color: #fff; }
+        .bl-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+        .rm-list { margin: 4px 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+        .rm-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #d4d7de; }
+        .rm-list .ti { width: 15px; height: 15px; color: #ff8a8f; flex: none; margin-top: 2px; }
+        .sd-acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+        .sd-ico { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: #c9ccd4; display: grid; place-items: center; cursor: pointer; flex: none; }
+        .sd-ico:hover { color: #fff; border-color: #3a3f4d; }
+        .sd-ico .ti { width: 17px; height: 17px; }
+        .sd-row-new td { background: rgba(255, 176, 32, .04); }
+        .pw-meter { height: 6px; border-radius: 999px; background: var(--panel-3); overflow: hidden; margin-top: 6px; }
+        .pw-meter i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .2s, background .2s; }
+        .pw-hint { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin-top: 4px; color: var(--muted); }
+        .pw-hint b { font-weight: 800; }
+        .pw-result { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(63, 198, 121, .08); border: 1px solid rgba(63, 198, 121, .4); margin: 6px 0 4px; }
+        .pw-result code { flex: 1; font-family: "JetBrains Mono", Consolas, monospace; font-size: 18px; font-weight: 800; color: #9be8bd; letter-spacing: .02em; word-break: break-all; }
+        .pw-who { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 12px; }
+        .pw-who .gd-avatar { width: 42px; height: 42px; border-radius: 50%; }
+        .pw-who b { display: block; color: #fff; }
+        .pw-who small { color: var(--muted); font-size: 12px; }
+        @media (max-width: 980px) { .sd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 760px) {
+          .sd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+          .sd-stat { padding: 9px 10px; }
+          .sd-stat b { font-size: 18px; }
+          .sd-stat span { font-size: 11px; }
+          .sd-tools > * { flex: 1 1 100%; }
+          #sdFilter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+          .sd-table table { min-width: 0 !important; }
+          .sd-table thead { display: none; }
+          .sd-table tbody { display: grid; gap: 10px; }
+          .sd-table tr { display: grid; grid-template-columns: 28px 1fr; gap: 8px 10px; padding: 12px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+          .sd-table td { padding: 0 !important; border: 0 !important; }
+          .sd-table td:nth-child(n+3) { grid-column: 2; }
+          .sd-table td[colspan] { grid-column: 1 / -1; }
+          .sd-acts { justify-content: flex-start; flex-wrap: wrap; }
+        }
+        .pp-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+        .pp-mode button { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); color: #c9ccd4; font: inherit; cursor: pointer; }
+        .pp-mode button b { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
+        .pp-mode button span { font-size: 12.5px; color: var(--muted); }
+        .pp-mode button.active { border-color: #3fc679; background: rgba(63, 198, 121, .08); }
+        .pp-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+        .pp-grid textarea { width: 100%; min-height: 120px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; }
+        .pp-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .pp-chips button { border: 1px dashed #3a3f4d; background: transparent; color: #c9ccd4; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .pp-chips button:hover { border-color: #3fc679; color: #fff; }
+        .pp-opts { display: grid; gap: 10px; align-content: start; }
+        .pp-list { display: grid; gap: 6px; margin-top: 14px; }
+        .pp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+        .pp-row b { color: #fff; }
+        .pp-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+        .pp-st { font-size: 11px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+        .pp-st.ok { background: rgba(63, 198, 121, .15); color: #5fdc94; }
+        .pp-st.wait { background: rgba(255, 176, 32, .15); color: #ffc154; }
+        .pp-st.bad { background: rgba(247, 75, 82, .15); color: #ff8a8f; }
+        .pp-out { display: grid; gap: 6px; max-height: calc(50vh / var(--z, 1)); overflow: auto; margin: 10px 0; }
+        .pp-out > div { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+        .pp-out code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 15px; font-weight: 800; color: #9be8bd; letter-spacing: .02em; }
+        .pp-warn { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: rgba(255, 176, 32, .1); border: 1px solid rgba(255, 176, 32, .35); color: #ffd28a; font-size: 13px; }
+        .pass-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+        .pass-badge.personal { background: rgba(63, 198, 121, .14); color: #5fdc94; }
+        .pass-badge.shared { background: var(--panel-3); color: var(--muted); }
+        @media (max-width: 860px) { .pp-grid, .pp-mode { grid-template-columns: 1fr; } .pp-row { grid-template-columns: 1fr auto; } .pp-row > :last-child { grid-column: 1 / -1; } }
+        .pos-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(245, 179, 1, .13); color: #f5c542; }
+        .pos-badge.none { background: var(--panel-3); color: var(--faint); font-weight: 700; }
+        .pos-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .pos-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 700; font-size: 13px; cursor: pointer; color: #c9ccd4; }
+        .pos-chip.active { border-color: #f5b301; color: #ffd36b; background: rgba(245, 179, 1, .1); }
+        .pos-chip .cnt { font-size: 11px; color: var(--faint); }
+        .pos-chip .x { width: 22px; height: 22px; border-radius: 50%; border: 0; background: transparent; color: var(--faint); display: grid; place-items: center; cursor: pointer; }
+        .pos-chip .x:hover { background: rgba(247, 75, 82, .15); color: var(--bad); }
+        .pos-chip .x .ti { width: 13px; height: 13px; }
+        .pos-tag { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(255, 122, 26, .14); color: #ffad70; }
+        .log-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .log-tools select { width: auto; min-width: 160px; }
+        .log-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .log-pages { display: flex; gap: 4px; flex-wrap: wrap; }
+        .log-pages button { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); color: #c9ccd4; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+        .log-pages button:hover:not(:disabled) { color: #fff; border-color: #3a3f4d; }
+        .log-pages button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .log-pages button:disabled { opacity: .4; cursor: default; }
+        .log-pages .gap { color: var(--faint); padding: 0 4px; align-self: center; }
+        .log-pages .ti { width: 15px; height: 15px; }
+        .log-tbody mark { background: rgba(245, 197, 66, .35); color: inherit; border-radius: 3px; }
+        @media (max-width: 980px) { .sec-grid { grid-template-columns: 1fr; } .perm-grid { grid-template-columns: 1fr; } }`;
+      const styleEl = document.createElement("style");
+      styleEl.textContent = css;
+      document.head.appendChild(styleEl);
+
+      const auth = { user: null, isStaff: false, rank: "Staff", booted: false, session: null, verifying: false };
+      const store = {
+        get(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } },
+        set(k, v) { try { sessionStorage.setItem(k, v); } catch (_) { /* storage unavailable */ } },
+        del(k) { try { sessionStorage.removeItem(k); } catch (_) { /* storage unavailable */ } }
+      };
+      const local = {
+        get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* storage unavailable */ } }
+      };
+
+      /* ── Login screen ── */
+      const wrap = document.createElement("div");
+      wrap.className = "auth-wrap";
+      wrap.id = "authWrap";
+      wrap.innerHTML = `
+        <aside class="auth-side">
+          <img id="authLogo" alt="HopeStar Studio">
+          <div>
+            <p class="auth-date" id="authDate"></p>
+            <h1 class="auth-hello" id="authHello"></h1>
+            <p class="auth-lede">SOVA is where the HopeStar team handles payouts, work logs, rules and announcements.</p>
+          </div>
+          <div class="auth-side-foot"><span>SYSTEM SOVA 2.0</span><i></i><span>HopeStar Studio</span><i></i><span>Staff only</span></div>
+        </aside>
+        <div class="auth-main">
+        <form class="auth-card" id="authForm" autocomplete="off" novalidate>
+          <div class="auth-mhead"><img id="authLogoM" alt="HopeStar Studio"><span id="authHelloM"></span></div>
+          <div class="auth-head"><h2 id="authHeading">Sign in to SOVA</h2><p id="authLead"></p></div>
+          <div class="gd-field">
+            <span class="gd-label"><span data-i18n="authRbxLabel"></span></span>
+            <div class="gd-input-group" id="authRbxGroup">
+              <div class="gd-icon-input"><i class="ti ti-at"></i><input id="authRbx" maxlength="20" spellcheck="false" data-i18n-placeholder="authRbxPh"></div>
+              <button type="button" class="secondary-button" id="authVerify"><span data-i18n="gContinue">Continue</span></button>
+            </div>
+            <div class="gd-player hidden" id="authPlayer"></div>
+            <p class="gd-hint" id="authRbxHint" data-i18n="authRbxHint"></p>
+          </div>
+          <div class="auth-more" id="authMore" inert>
+            <div class="auth-more-in">
+              <div class="gd-field">
+                <span class="gd-label"><span data-i18n="authDiscordLabel"></span></span>
+                <div class="gd-icon-input"><i class="ti ti-brand-discord"></i><input id="authDiscord" inputmode="numeric" maxlength="20" spellcheck="false" data-i18n-placeholder="authDiscordPh"></div>
+                <p class="gd-hint" data-i18n="authDiscordHint"></p>
+              </div>
+              <div id="authRegBox" class="hidden">
+                <div class="gd-field">
+                  <span class="gd-label">Choose a password</span>
+                  <div class="auth-pass gd-icon-input"><i class="ti ti-lock"></i><input id="regPass" type="password" maxlength="64" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" id="regPassToggle" aria-label="Show password"><i class="ti ti-eye"></i></button></div>
+                  ${meterHtml("regm")}
+                </div>
+                <div class="gd-field">
+                  <span class="gd-label">Type it again</span>
+                  <div class="gd-icon-input"><i class="ti ti-lock"></i><input id="regPass2" type="password" maxlength="64" autocomplete="new-password"></div>
+                </div>
+                <div class="gd-field">
+                  <span class="gd-label">Your team or role <span class="muted" style="font-weight:500">(optional)</span></span>
+                  <textarea id="regNote" maxlength="300" style="min-height:64px" placeholder="For example: Moderator, Media, Builder. Who invited you?"></textarea>
+                </div>
+              </div>
+              <div class="gd-field" id="authRankField">
+                <span class="gd-label"><span data-i18n="authRankLabel"></span></span>
+                <div class="gd-seg auth-seg" id="authRank">
+                  <button type="button" class="active" data-v="Staff"><i class="ti ti-user-shield"></i>Staff</button>
+                  <button type="button" data-v="HighRank"><i class="ti ti-crown"></i>HighRank</button>
+                </div>
+              </div>
+              <div class="gd-field" id="authPassField">
+                <span class="gd-label"><span data-i18n="authPassLabel"></span></span>
+                <div class="auth-pass gd-icon-input"><i class="ti ti-lock"></i>
+                  <input id="authPass" type="password" maxlength="64" data-i18n-placeholder="authPassPh">
+                  <button type="button" id="authPassToggle" aria-label="Show password"><i class="ti ti-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="auth-ok hidden" id="authOk"><i class="ti ti-circle-check"></i><span></span></div>
+          <div class="auth-error hidden" id="authErr"><i class="ti ti-alert-circle"></i><span></span></div>
+          <button type="submit" class="primary-button gd-submit" id="authSubmit" disabled><span data-i18n="authLogin"></span></button>
+          <button type="submit" class="primary-button gd-submit hidden" id="regSubmit" disabled><span>Send request</span></button>
+          <div class="auth-foot">
+            <button type="button" class="auth-switch" id="authModeBtn"></button>
+            <p class="auth-note" id="authNoteP" data-i18n="authNote"></p>
+          </div>
+        </form>
+        </div>`;
+      document.body.appendChild(wrap);
+      $g("authLogo").src = $g("authLogoM").src = HOPESTAR_LOGO;
+      function authGreeting() {
+        const h = new Date().getHours();
+        return h < 5 ? "Working late?" : h < 12 ? "Good morning." : h < 18 ? "Good afternoon." : "Good evening.";
+      }
+      function authHeadline() {
+        const reg = auth.mode === "register", u = auth.user, ok = !!(u && auth.isStaff);
+        const first = u ? String(u.displayName || u.name) : "";
+        const back = ok && (local.get("sova_rbx") || "").toLowerCase() === String(u.name).toLowerCase();
+        $g("authHello").textContent = authGreeting();
+        $g("authHelloM").textContent = authGreeting().replace(/\.$/, "");
+        $g("authDate").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+        $g("authHeading").textContent = reg ? (ok ? `Nice to meet you, ${first}` : "Join SOVA") : ok ? (back ? `Welcome back, ${first}` : `Hi, ${first}`) : "Sign in to SOVA";
+        $g("authLead").textContent = reg
+          ? (ok ? "Pick a password. A HighRank approves new staff before the first sign-in." : "Start with your Roblox username. A HighRank approves every request.")
+          : ok ? "Add your Discord ID and password to continue." : "For HopeStar Studio staff. Start with your Roblox username.";
+      }
+      $g("authRbx").value = local.get("sova_rbx") || "";
+      $g("authDiscord").value = local.get("sova_discord") || "";
+      applyTranslations();
+
+      function authError(msg) {
+        const el = $g("authErr");
+        if (!msg) { el.classList.add("hidden"); return; }
+        el.querySelector("span").textContent = msg;
+        el.classList.remove("hidden");
+      }
+
+      function renderAuthPlayer() {
+        const u = auth.user;
+        $g("authRbxGroup").classList.toggle("hidden", !!u);
+        $g("authRbxHint").classList.toggle("hidden", !!u);
+        $g("authPlayer").classList.toggle("hidden", !u);
+        const open = !!(u && auth.isStaff);
+        $g("authMore").classList.toggle("open", open);
+        $g("authMore").inert = !open;
+        authHeadline();
+        if (!u) return;
+        const role = u.communityRole || {};
+        $g("authPlayer").classList.toggle("bad", !auth.isStaff);
+        $g("authPlayer").innerHTML = `
+          ${gAvatar(u.avatarUrl, u.name, "", u.robloxId || u.id)}
+          <div class="gd-player-meta">
+            <div class="gd-player-name">${gEsc(u.displayName)}${auth.isStaff ? '<i class="ti ti-circle-check-filled" style="color:var(--good)"></i>' : ""}</div>
+            <div class="gd-player-sub">@${gEsc(u.name)} &middot; ID <span class="gd-mono">${gEsc(u.id)}</span></div>
+            ${auth.isStaff
+              ? `<span class="gd-role"><i class="ti ti-shield"></i>${gEsc(role.roleName || "")}</span>`
+              : `<span class="gd-role" style="background:rgba(247,75,82,.14);color:#ff9ca0">${gEsc(t("authNotStaff"))}</span>`}
+          </div>
+          <button type="button" class="gd-ghost" data-act="change">${gEsc(t("gChange"))}</button>`;
+      }
+
+      function validate() {
+        const discordOk = /^\d{17,20}$/.test($g("authDiscord").value.trim());
+        $g("authSubmit").disabled = !(auth.user && auth.isStaff && discordOk && $g("authPass").value.length > 0);
+        const p1 = $g("regPass").value, p2 = $g("regPass2").value;
+        $g("regSubmit").disabled = !(auth.user && auth.isStaff && discordOk && p1 && !pwCheck(p1, auth.user && auth.user.name).problem && p1 === p2);
+      }
+      function setAuthMode(mode) {
+        auth.mode = mode;
+        const reg = mode === "register";
+        $g("authRegBox").classList.toggle("hidden", !reg);
+        $g("authRankField").classList.toggle("hidden", reg);
+        $g("authPassField").classList.toggle("hidden", reg);
+        $g("authSubmit").classList.toggle("hidden", reg);
+        $g("regSubmit").classList.toggle("hidden", !reg);
+        $g("authNoteP").classList.toggle("hidden", reg);
+        $g("authModeBtn").innerHTML = reg ? `Already approved? <b>Sign in</b>` : `New to the team? <b>Request access</b>`;
+        authError("");
+        if (reg) $g("authOk").classList.add("hidden");
+        authHeadline();
+        validate();
+      }
+      function authOk(msg) { const el = $g("authOk"); el.querySelector("span").textContent = msg; el.classList.toggle("hidden", !msg); }
+
+      async function verifyRoblox() {
+        const value = $g("authRbx").value.trim();
+        if (!value || auth.verifying) return;
+        auth.verifying = true;
+        authError("");
+        gLoading($g("authVerify"), true);
+        try {
+          const res = await apiFetch("/api/auth/lookup", { method: "POST", body: JSON.stringify({ input: value }) });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Lookup failed");
+          auth.user = data.user;
+          auth.isStaff = data.isStaff;
+          $g("authRbx").value = data.user.name;
+          renderAuthPlayer();
+          if (!data.isStaff) authError(t("authNotStaffLong"));
+          else setTimeout(() => { const d = $g("authDiscord"); (d.value.trim() ? (auth.mode === "register" ? $g("regPass") : $g("authPass")) : d).focus(); }, 60);
+        } catch (err) {
+          authError(err.message);
+        } finally {
+          auth.verifying = false;
+          gLoading($g("authVerify"), false);
+          validate();
+        }
+      }
+
+      $g("authVerify").addEventListener("click", verifyRoblox);
+      $g("authRbx").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); verifyRoblox(); } });
+      $g("authRbx").addEventListener("blur", () => { if ($g("authRbx").value.trim().length >= 3 && !auth.user) verifyRoblox(); });
+      $g("authPlayer").addEventListener("click", e => {
+        if (!e.target.closest("[data-act='change']")) return;
+        auth.user = null; auth.isStaff = false;
+        renderAuthPlayer(); authError(""); validate();
+        $g("authRbx").focus();
+      });
+      $g("authDiscord").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "");
+        validate();
+      });
+      $g("authDiscord").addEventListener("blur", e => {
+        const v = e.target.value.trim();
+        if (v && !/^\d{17,20}$/.test(v)) authError(t("authDiscordBad")); else if ($g("authErr").textContent === t("authDiscordBad")) authError("");
+      });
+      $g("authPass").addEventListener("input", validate);
+      bindMeter($g("regPass"), "regm", "");
+      ["regPass", "regPass2"].forEach(id => $g(id).addEventListener("input", () => {
+        const p1 = $g("regPass").value, p2 = $g("regPass2").value;
+        if (auth.user) { const c = pwCheck(p1, auth.user.name); if (p1 && c.problem) { $g("regmMsg").textContent = c.problem; $g("regmMsg").style.color = "#ff9ca0"; } }
+        if (p2 && p1 !== p2) authError("The two passwords are not the same."); else if ($g("authErr").textContent === "The two passwords are not the same.") authError("");
+        validate();
+      }));
+      $g("regPassToggle").addEventListener("click", () => {
+        const show = $g("regPass").type === "password";
+        $g("regPass").type = $g("regPass2").type = show ? "text" : "password";
+        $g("regPassToggle").innerHTML = `<i class="ti ${show ? "ti-eye-off" : "ti-eye"}"></i>`;
+      });
+      $g("authModeBtn").addEventListener("click", () => setAuthMode(auth.mode === "register" ? "login" : "register"));
+      setAuthMode("login");
+      $g("authPassToggle").addEventListener("click", () => {
+        const input = $g("authPass");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        $g("authPassToggle").innerHTML = `<i class="ti ${show ? "ti-eye-off" : "ti-eye"}"></i>`;
+      });
+      $g("authRank").addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        auth.rank = b.dataset.v;
+        $g("authRank").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+        $g("authPass").focus();
+      });
+
+      $g("authForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!auth.user) { authError(t("authNeedVerify")); return; }
+        if (auth.mode === "register") {
+          if ($g("regSubmit").disabled) return;
+          authError("");
+          gLoading($g("regSubmit"), true);
+          try {
+            const res = await apiFetch("/api/auth/register", { method: "POST", body: JSON.stringify({ roblox: auth.user.name, discordId: $g("authDiscord").value.trim(), password: $g("regPass").value, note: $g("regNote").value.trim() }) });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Registration failed");
+            local.set("sova_rbx", auth.user.name);
+            local.set("sova_discord", $g("authDiscord").value.trim());
+            $g("regPass").value = $g("regPass2").value = $g("regNote").value = "";
+            $g("regPass").dispatchEvent(new Event("input"));
+            setAuthMode("login");
+            authOk(data.updated ? "Your registration was updated. A HighRank will check it. Once approved, sign in here with your new password." : "Registration sent. A HighRank will check it. Once approved, sign in here with the password you chose.");
+          } catch (err) { authError(err.message); }
+          finally { gLoading($g("regSubmit"), false); validate(); }
+          return;
+        }
+        if ($g("authSubmit").disabled) return;
+        authError("");
+        gLoading($g("authSubmit"), true);
+        try {
+          const res = await apiFetch("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ roblox: auth.user.name, discordId: $g("authDiscord").value.trim(), rank: auth.rank, password: $g("authPass").value })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Sign-in failed");
+          local.set("sova_rbx", auth.user.name);
+          local.set("sova_discord", $g("authDiscord").value.trim());
+          $g("authPass").value = "";
+          if (data.letter) await showRankLetter(data.letter, data.session);
+          startSession(data.token, data.session, data.staffPassword, data.perms);
+        } catch (err) {
+          authError(err.message);
+          $g("authPass").select();
+        } finally {
+          gLoading($g("authSubmit"), false);
+          validate();
+        }
+      });
+
+      /* ── Rank letter: shown once at sign-in after a promotion or demotion ── */
+      if (typeof ICONS !== "undefined") {
+        if (!ICONS["mail"]) ICONS["mail"] = ["o", "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z\"/><path d=\"M3 7l9 6l9 -6\"/>"];
+        if (!ICONS["arrow-right"]) ICONS["arrow-right"] = ["o", "<path d=\"M5 12l14 0\"/><path d=\"M13 18l6 -6\"/><path d=\"M13 6l6 6\"/>"];
+      }
+      const letterCss = document.createElement("style");
+      letterCss.textContent = `
+        .rl { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: rgba(8, 7, 6, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .rl-box { width: min(480px, 100%); text-align: center; position: relative; }
+        .rl-top { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity .35s, transform .45s; }
+        .rl-k { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb15c; }
+        .rl-top h2 { font-size: 30px; font-weight: 800; margin: 2px 0 0; color: #fff; }
+        .rl-top p { font-size: 16px; color: #d5d8dd; margin: 0 0 18px; }
+        .rl-env { position: relative; display: block; width: 280px; height: 176px; margin: 0 auto; padding: 0; border-radius: 14px; cursor: pointer; background: linear-gradient(180deg, #241c16, #17120e); border: 1px solid rgba(255, 138, 31, .45); box-shadow: 0 24px 50px -24px rgba(255, 138, 31, .55), inset 0 1px 0 rgba(255, 255, 255, .06); overflow: hidden; transition: transform .25s; }
+        .rl-env:hover { transform: translateY(-4px); }
+        .rl-env span { position: absolute; display: block; }
+        .rl-v { inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255, 138, 31, .28) 50%, transparent calc(50% + 1px)), linear-gradient(to top left, transparent calc(50% - 1px), rgba(255, 138, 31, .28) 50%, transparent calc(50% + 1px)); }
+        .rl-flap { left: 0; right: 0; top: 0; height: 58%; background: linear-gradient(180deg, #33271e, #241c16); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .5s cubic-bezier(.6, 0, .3, 1), opacity .3s .25s; filter: drop-shadow(0 2px 0 rgba(255, 138, 31, .5)); }
+        .rl-seal { left: 50%; top: 54%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; display: grid !important; place-items: center; font-size: 30px; font-weight: 800; color: #1a0d00; background: radial-gradient(circle at 35% 30%, #ffc27a, #f57a0d 70%); box-shadow: 0 6px 16px rgba(0, 0, 0, .5), 0 0 0 4px rgba(255, 138, 31, .18); transition: transform .35s, opacity .3s; }
+        .rl-to { left: 16px; bottom: 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #a9aeb6; text-align: left; }
+        .rl-to b { display: block; font-family: var(--rl-script); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; color: #ffd9a8; }
+        .rl-open { margin-top: 20px; width: 280px; justify-content: center; }
+        .rl.open .rl-flap { transform: rotateX(180deg); opacity: 0; } .rl.open .rl-seal { transform: scale(0); opacity: 0; }
+        .rl.open .rl-top { opacity: 0; transform: translateY(-16px) scale(.96); pointer-events: none; position: absolute; left: 0; right: 0; }
+        .rl-letter { display: none; text-align: left; border-radius: 16px; background: #15110e; border: 1px solid rgba(255, 255, 255, .1); overflow: hidden; box-shadow: 0 30px 60px -30px #000; }
+        .rl.open .rl-letter { display: block; animation: rlIn .55s cubic-bezier(.2, .9, .3, 1) .35s both; }
+        @keyframes rlIn { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+        .rl-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(90deg, rgba(255, 138, 31, .14), transparent); }
+        .rl-letter.down .rl-head { background: linear-gradient(90deg, rgba(255, 255, 255, .06), transparent); }
+        .rl-head b { display: block; font-size: 16px; color: #fff; } .rl-head small { display: block; font-size: 13.5px; color: #a9aeb6; } .rl-head em { margin-left: auto; font-style: normal; font-size: 13.5px; color: #a9aeb6; white-space: nowrap; }
+        .rl-body { padding: 26px 24px 22px; }
+        .rl-dear { font-family: var(--rl-script); font-size: 34px; font-weight: 700; line-height: 1.1; color: #ffd9a8; margin: 0 0 14px; }
+        .rl-body h3 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 18px; color: #fff; }
+        .rl-body h3 span { color: #ff8a1f; } .rl-letter.down .rl-body h3 span { color: #fff; }
+        .rl-rank { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 16px 18px; border-radius: 12px; background: #0f0c0a; border: 1px solid rgba(255, 255, 255, .08); }
+        .rl-rank small { display: block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #7d828c; } .rl-rank b { font-size: 20px; color: #a9aeb6; overflow-wrap: anywhere; }
+        .rl-rank .new { text-align: right; } .rl-rank .new b { color: #fff; } .rl-rank .ti { font-size: 26px; color: #ff8a1f; }
+        .rl-text { font-size: 17px; line-height: 1.65; color: #eef0f2; margin: 18px 0 0; white-space: pre-wrap; }
+        .rl-pw { margin-top: 18px; } .rl-pw label { display: block; font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+        .rl-pwrow { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 10px; background: #0f0c0a; border: 1px solid rgba(255, 138, 31, .45); }
+        .rl-pwrow code { flex: 1; min-width: 0; font: 700 18px ui-monospace, Consolas, monospace; letter-spacing: .05em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rl-pwrow button { height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .1); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .rl-pw small { display: block; font-size: 13.5px; color: #a9aeb6; margin-top: 8px; line-height: 1.5; }
+        .rl-sig { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; flex-direction: column; align-items: flex-start; }
+        .rl-sig span { font-size: 16px; color: #d5d8dd; }
+        .rl-sig i { font-family: var(--rl-script); font-style: normal; font-weight: 700; font-size: 52px; line-height: 1.05; color: #ffb15c; margin: 2px 0 4px; padding: 0 26px 6px 2px; background: linear-gradient(#ffb15c, #ffb15c) left bottom / 100% 2px no-repeat; transform: rotate(-3deg); transform-origin: left bottom; }
+        .rl-letter.down .rl-sig i { color: #e9ebee; background-image: linear-gradient(#e9ebee, #e9ebee); }
+        .rl.open .rl-sig i { animation: rlSig .9s ease 1s both; }
+        @keyframes rlSig { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        .rl-sig b { font-size: 16px; margin-top: 8px; color: #fff; } .rl-sig small { font-size: 13.5px; color: #a9aeb6; }
+        .rl-next { margin-top: 20px; width: 100%; justify-content: center; height: 50px; font-size: 16px; }
+        @media (max-width: 560px) { .rl-body { padding: 20px 16px; } .rl-dear { font-size: 30px; } .rl-body h3 { font-size: 25px; } .rl-text { font-size: 16px; } .rl-pwrow code { font-size: 15px; letter-spacing: 0; } .rl-sig i { font-size: 44px; } .rl-head em { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .rl-letter, .rl-sig i { animation: none !important; } .rl-env, .rl-env * { transition: none !important; } }
+      `;
+      document.head.appendChild(letterCss);
+      document.documentElement.style.setProperty("--rl-script", '"Dancing Script", "Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive');
+      /** Shows the envelope, then the letter. Resolves when the person presses the button at the end. */
+      function showRankLetter(L, session) {
+        return new Promise(resolve => {
+          if (!document.getElementById("rlFont")) { const f = document.createElement("link"); f.id = "rlFont"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap"; document.head.appendChild(f); }
+          const name = session.displayName || session.name, signer = L.by || "HighRank team";
+          const text = L.message || (L.up ? "Your work for HopeStar has been noticed. Thank you for what you do for the team and the players." : "Your rank has changed. Talk to a HighRank if you want to discuss it or make a plan to move back up.");
+          const el = document.createElement("div");
+          el.className = "rl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "A letter about your rank");
+          el.innerHTML = `<div class="rl-box">
+            <div class="rl-top"><span class="rl-k">1 new letter</span><h2>You have a letter</h2><p>${L.by ? "From " + gEsc(L.by) + (L.byRole ? " (" + gEsc(L.byRole) + ")" : "") + ", about your rank." : "From the HopeStar HighRank team, about your rank."}</p>
+              <button type="button" class="rl-env" data-rl="open" aria-label="Open your letter"><span class="rl-v"></span><span class="rl-to">To<b>${gEsc(name)}</b></span><span class="rl-flap"></span><span class="rl-seal">★</span></button>
+              <button type="button" class="primary-button rl-open" data-rl="open"><i class="ti ti-arrow-right"></i><span>Open letter</span></button></div>
+            <div class="rl-letter ${L.up ? "" : "down"}">
+              <div class="rl-head"><div><b>HopeStar Studio</b><small>${L.up ? "Promotion letter" : "Rank change letter"}</small></div><em>${gEsc(gFullDate(L.date))}</em></div>
+              <div class="rl-body"><p class="rl-dear">Dear ${gEsc(name)},</p>
+                <h3>${L.up ? "You have been promoted to" : "Your rank is now"} <span>${gEsc(L.to)}</span>.</h3>
+                <div class="rl-rank"><div><small>Before</small><b>${gEsc(L.from)}</b></div><i class="ti ti-arrow-right"></i><div class="new"><small>Now</small><b>${gEsc(L.to)}</b></div></div>
+                <p class="rl-text">${gEsc(text)}</p>
+                ${L.password ? `<div class="rl-pw"><label>Your new account password</label><div class="rl-pwrow"><code data-rl-code>••••••••••</code><button type="button" data-rl="show">Show</button><button type="button" data-rl="copy">Copy</button></div>
+                  <small>Shown only in this letter. On the next step you set your own password, and the old one stops working.</small></div>` : ""}
+                <div class="rl-sig"><span>${L.up ? "Congratulations," : "Sincerely,"}</span><i>${gEsc(signer)}</i><b>${gEsc(signer)}</b><small>${gEsc(L.byRole || "HighRank")} · HopeStar Studio</small></div>
+                <button type="button" class="primary-button rl-next" data-rl="next"><i class="ti ti-arrow-right"></i><span>${L.password ? "Set my own password" : "Continue to SOVA"}</span></button></div></div></div>`;
+          document.body.appendChild(el);
+          let shown = false;
+          el.addEventListener("click", e => {
+            const b = e.target.closest("[data-rl]"); if (!b) return;
+            const a = b.dataset.rl, code = el.querySelector("[data-rl-code]");
+            if (a === "open") el.classList.add("open");
+            else if (a === "show") { shown = !shown; code.textContent = shown ? L.password : "••••••••••"; b.textContent = shown ? "Hide" : "Show"; }
+            else if (a === "copy") { try { navigator.clipboard.writeText(L.password).catch(() => {}); } catch (_) { /* no clipboard */ } b.textContent = "Copied"; }
+            else if (a === "next") { el.remove(); resolve(); }
+          });
+        });
+      }
+      window.sovaShowRankLetter = showRankLetter;
+      /* HighRank: write the message for someone's next rank letter (Security, staff list). */
+      document.addEventListener("click", async e => {
+        const b = e.target.closest("[data-sd-letter]"); if (!b) return;
+        const who = b.dataset.name || b.dataset.sdLetter;
+        const m = gOpenModal(`<h3>Rank letter for ${gEsc(who)}</h3>
+          <p class="muted" style="margin:6px 0 14px">After you change their role in the Roblox group, they see a letter the next time they sign in. Write the message here. It is shown once, signed with your name. Leave it empty to remove your message.</p>
+          <textarea id="rlMsg" rows="5" maxlength="600" style="width:100%" placeholder="e.g. For fair calls and steady activity, you have been promoted. You now handle escalated reports and appeals."></textarea>
+          <div class="actions" style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end"><button type="button" class="secondary-button" data-rlm="cancel">Cancel</button><button type="button" class="primary-button" data-rlm="save"><i class="ti ti-send"></i><span>Save message</span></button></div>`);
+        m.querySelector('[data-rlm="cancel"]').onclick = () => gCloseModal();
+        m.querySelector('[data-rlm="save"]').onclick = async ev => {
+          const btn = ev.currentTarget; gLoading(btn, true);
+          try {
+            const res = await apiFetch("/api/security/rank-note", { method: "POST", body: JSON.stringify({ target: b.dataset.sdLetter, message: m.querySelector("#rlMsg").value }) });
+            const out = await res.json(); if (!res.ok) throw new Error(out.error || "Could not save");
+            gCloseModal(); gToast(out.cleared ? "Message removed." : "Saved. They see it in their next rank letter.", "ok");
+          } catch (err) { gToast(err.message, "error"); gLoading(btn, false); }
+        };
+      });
+
+      /* ── Session ── */
+      /* ── Loading screen shown after sign-in until the workspace data is ready ── */
+      const loaderCss = document.createElement("style");
+      loaderCss.textContent = `
+        .sova-loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px;
+          background: radial-gradient(60% 50% at 50% 38%, rgba(255, 122, 26, .16), transparent 70%), radial-gradient(50% 40% at 50% 80%, rgba(255, 138, 31, .12), transparent 70%), #0e0f13;
+          transition: opacity .45s ease, visibility .45s ease; }
+        .sova-loader.out { opacity: 0; visibility: hidden; }
+        .sova-loader.out .sl-card { transform: scale(1.04); }
+        .sl-card { width: min(420px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; transition: transform .45s ease; }
+        .sl-orb { position: relative; width: 148px; height: 148px; display: grid; place-items: center; }
+        .sl-orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+          background: conic-gradient(from 0deg, transparent 0 55%, #ff7a1a 80%, #ffd06b 92%, transparent 100%);
+          -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          animation: slSpin 1.1s linear infinite; }
+        .sl-orb::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .08); background: radial-gradient(circle, rgba(255, 122, 26, .12), transparent 70%); animation: slPulse 2s ease-in-out infinite; }
+        .sl-orb img { width: 92px; height: auto; position: relative; z-index: 1; filter: drop-shadow(0 6px 18px rgba(255, 122, 26, .35)); animation: slFloat 2.4s ease-in-out infinite; }
+        .sl-title { font-size: 20px; font-weight: 800; letter-spacing: .06em; color: #f7f7f8; }
+        .sl-title b { color: #ff7a1a; }
+        .sl-user { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); animation: slIn .5s .1s both; }
+        .sl-user .gd-avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 12px; }
+        .sl-user b { display: block; font-size: 14px; color: #fff; text-align: left; }
+        .sl-user span { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: #9fb5ff; text-align: left; }
+        .sl-user span.HighRank { color: #ffad70; }
+        .sl-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+        .sl-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ff7a1a, #ffc15e); box-shadow: 0 0 14px rgba(255, 122, 26, .6); transition: width .35s ease; }
+        .sl-steps { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .sl-step { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #6f7480; transition: color .2s; }
+        .sl-step .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #343846; display: grid; place-items: center; flex: none; transition: all .2s; }
+        .sl-step.run { color: #e6e8ee; }
+        .sl-step.run .dot { border-color: #ff7a1a; border-right-color: transparent; animation: slSpin .8s linear infinite; }
+        .sl-step.done { color: #b9f0cf; }
+        .sl-step.done .dot { border-color: #3fc679; background: #3fc679; color: #0e0f13; }
+        .sl-step.done .dot::after { content: ""; width: 5px; height: 9px; border: solid #0e0f13; border-width: 0 2.5px 2.5px 0; transform: translate(0, -1px) rotate(45deg); }
+        .sl-step.warn { color: #ffc154; }
+        .sl-step.warn .dot { border-color: #ffc154; }
+        .sl-pct { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; color: #8b909c; margin-top: -10px; }
+        @keyframes slSpin { to { transform: rotate(360deg); } }
+        @keyframes slPulse { 50% { transform: scale(.94); opacity: .6; } }
+        @keyframes slFloat { 50% { transform: translateY(-5px); } }
+        @keyframes slIn { from { opacity: 0; transform: translateY(8px); } }
+        @media (prefers-reduced-motion: reduce) { .sl-orb::before, .sl-orb::after, .sl-orb img, .sl-step.run .dot { animation: none; } }`;
+      document.head.appendChild(loaderCss);
+
+      function showLoader(session, steps) {
+        let el = $g("sovaLoader");
+        if (el) el.remove();
+        el = document.createElement("div");
+        el.className = "sova-loader";
+        el.id = "sovaLoader";
+        el.setAttribute("role", "status");
+        el.setAttribute("aria-live", "polite");
+        el.innerHTML = `
+          <div class="sl-card">
+            <div class="sl-orb"><img src="${HOPESTAR_LOGO}" alt="HopeStar Studio"></div>
+            <div class="sl-title">SYSTEM SOVA <b>2.0</b></div>
+            <div class="sl-user">${gAvatar(session.avatarUrl, session.name, "", session.robloxId)}<div><b>${gEsc(gt("authWelcome", { name: session.displayName || session.name }))}</b><span class="${gEsc(session.rank)}" title="SOVA access: ${gEsc(session.rank)}">${gEsc(session.groupRole || session.rank)}${session.position ? " · " + gEsc(session.position) : ""}</span></div></div>
+            <div class="sl-bar"><i id="slBar"></i></div>
+            <div class="sl-pct" id="slPct">0%</div>
+            <div class="sl-steps">${steps.map((s, i) => `<div class="sl-step" data-i="${i}"><span class="dot"></span><span>${gEsc(s)}</span></div>`).join("")}</div>
+          </div>`;
+        document.body.appendChild(el);
+        let shown = 0;
+        const setPct = p => {
+          shown = Math.max(shown, Math.min(100, Math.round(p)));
+          $g("slBar").style.width = shown + "%";
+          $g("slPct").textContent = shown + "%";
+        };
+        return {
+          step(i, state) { const row = el.querySelector(`.sl-step[data-i="${i}"]`); if (row) row.className = "sl-step " + state; },
+          pct: setPct,
+          get: () => shown,
+          close() { setPct(100); setTimeout(() => el.classList.add("out"), 250); setTimeout(() => el.remove(), 800); }
+        };
+      }
+
+      // First sign-in with a password from a HighRank, or the key button in the top bar.
+      function askNewPassword(forced) {
+        return new Promise(resolve => {
+          const m = gOpenModal(`
+            <div class="gd-modal-icon" style="background:rgba(63,198,121,.14);color:#5fdc94"><i class="ti ti-key"></i></div>
+            <h3>${forced ? "Choose your own password" : "Change my password"}</h3>
+            <p>${forced ? "You signed in with a password a HighRank created for you. Pick your own before you continue. Only you will know it." : "Your personal password is only for you. Never share it."}</p>
+            ${forced ? "" : `<div class="gd-field"><span class="gd-label">Current password</span><input id="npCur" type="password" maxlength="64" autocomplete="current-password"></div>`}
+            <div class="gd-field"><span class="gd-label">New password</span><input id="npNew" type="password" maxlength="64" autocomplete="new-password">${meterHtml("npm")}</div>
+            <div class="gd-field"><span class="gd-label">Repeat new password</span><input id="npNew2" type="password" maxlength="64" autocomplete="new-password"></div>
+            <div class="auth-error hidden" id="npErr"></div>
+            <div class="gd-modal-actions" style="margin-top:14px">
+              <button type="button" class="secondary-button" data-np="cancel">${forced ? "Sign out" : "Cancel"}</button>
+              <button type="button" class="primary-button" data-np="ok"><i class="ti ti-device-floppy"></i><span>Save password</span></button>
+            </div>`);
+          m.querySelector(".gd-modal").style.width = "min(440px, 100%)";
+          m.style.zIndex = "260";
+          if (forced) m.addEventListener("click", e => { if (e.target === m) e.stopImmediatePropagation(); }, true);
+          setTimeout(() => ($g("npCur") || $g("npNew")).focus(), 50);
+          bindMeter($g("npNew"), "npm", (window.__sovaSession || {}).name);
+          const err = msg => { const el = $g("npErr"); el.textContent = msg; el.classList.toggle("hidden", !msg); };
+          const save = async btn => {
+            const next = $g("npNew").value;
+            const chk = pwCheck(next, (window.__sovaSession || {}).name);
+            if (chk.problem) return err(chk.problem);
+            if (next !== $g("npNew2").value) return err("The two passwords do not match.");
+            gLoading(btn, true);
+            try {
+              const res = await apiFetch("/api/auth/change-password", { method: "POST", body: JSON.stringify({ current: $g("npCur") ? $g("npCur").value : "", next }) });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error || "Request failed");
+              gCloseModal(); gToast("Your new password is saved."); resolve(data.session);
+            } catch (e) { err(e.message); gLoading(btn, false); }
+          };
+          m.addEventListener("keydown", e => { if (e.key === "Enter") save(m.querySelector('[data-np="ok"]')); });
+          m.querySelector('[data-np="ok"]').onclick = e => save(e.currentTarget);
+          m.querySelector('[data-np="cancel"]').onclick = () => { gCloseModal(); resolve(null); if (forced) logout(); };
+        });
+      }
+
+      async function startSession(token, session, staffPassword, perms) {
+        window.__sovaToken = token;
+        store.set("sova_token", token);
+        auth.session = session;
+        window.__sovaSession = session;
+        window.__sovaPerms = perms || {};
+        window.__sovaStaffPassword = staffPassword || null;
+
+        if (session.mustChange) {
+          // Stay on the sign-in screen: nothing of the app is shown until the new password is saved.
+          const fresh = await askNewPassword(true);
+          if (!fresh) return;
+          Object.assign(session, fresh);
+          auth.session = session; window.__sovaSession = session;
+        }
+
+        const steps = ["Verifying your account", "Loading your permissions", "Loading the Give Desk", "Loading the Newsroom", "Preparing the workspace"];
+        const ui = showLoader(session, steps);
+        wrap.classList.add("hidden");
+        const started = Date.now();
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const capped = (p, ms) => Promise.race([Promise.resolve(p).then(() => true, () => false), sleep(ms).then(() => false)]);
+
+        // 1-2: session and permissions are already in hand; show them as done.
+        ui.step(0, "run"); ui.pct(8); await sleep(250); ui.step(0, "done");
+        ui.step(1, "run"); applySessionUi(session); ui.pct(22); await sleep(200); ui.step(1, "done");
+
+        // 3-4: load the real data in parallel, behind the loading screen.
+        ui.step(2, "run"); ui.step(3, "run");
+        let target = 22;
+        let boot = null;
+        if (!auth.booted) { auth.booted = true; try { boot = sovaBoot(); } catch (_) { boot = null; } }
+        applySessionUi(session);
+        let home = null;
+        try { home = showAppView("home"); } catch (_) { home = null; }
+        const giveOk = capped(boot, 12000).then(ok => { ui.step(2, ok || !boot ? "done" : "warn"); ui.pct(target += 30); });
+        const homeOk = capped(home, 12000).then(ok => { ui.step(3, ok || !home ? "done" : "warn"); ui.pct(target += 30); });
+        // Creep the bar forward while waiting so it never looks frozen.
+        const creep = setInterval(() => ui.pct(Math.min(target + 26, ui.get() + 2)), 300);
+        await Promise.all([giveOk, homeOk]);
+        clearInterval(creep);
+
+        // 5: fonts and images, then a short minimum so the animation reads as intentional.
+        ui.step(4, "run");
+        try { if (document.fonts && document.fonts.ready) await capped(document.fonts.ready, 1500); } catch (_) { /* fallback fonts */ }
+        ui.pct(96);
+        const minShow = 1600 - (Date.now() - started);
+        if (minShow > 0) await sleep(minShow);
+        ui.step(4, "done");
+        ui.close();
+
+        setTimeout(() => {
+          gToast(gt("authWelcome", { name: session.displayName || session.name }));
+          if (staffPassword && !staffPassword.noExpiry && staffPassword.daysLeft <= 3) gToast(gt("authExpiring", { n: staffPassword.daysLeft }), "info");
+        }, 500);
+      }
+
+      function applySessionUi(session) {
+        // Topbar user chip
+        let chip = $g("userChip");
+        if (!chip) {
+          chip = document.createElement("div");
+          chip.className = "user-chip";
+          chip.id = "userChip";
+          document.querySelector(".topbar-right").insertBefore(chip, document.querySelector(".lang-toggle"));
+        }
+        chip.innerHTML = `${gAvatar(session.avatarUrl, session.name, "", session.robloxId)}
+          <div><div class="uc-name">${gEsc(session.displayName || session.name)}</div><div class="uc-rank ${gEsc(session.rank)}" title="SOVA access: ${gEsc(session.rank)}">${gEsc(session.groupRole || session.rank)}${session.position ? ` · <span style="color:#f5c542">${gEsc(session.position)}</span>` : ""}</div></div>
+          <button type="button" id="logoutBtn" title="${gEsc(t("authLogout"))}" aria-label="${gEsc(t("authLogout"))}"><i class="ti ti-logout"></i></button>`;
+        $g("logoutBtn").addEventListener("click", logout);
+        if (session.personal && !$g("ucPwBtn")) {
+          const kb = document.createElement("button");
+          kb.type = "button"; kb.id = "ucPwBtn"; kb.title = "Change my password"; kb.setAttribute("aria-label", "Change my password");
+          kb.innerHTML = `<i class="ti ti-key"></i>`;
+          kb.style.marginRight = "2px";
+          kb.addEventListener("click", () => askNewPassword(false));
+          $g("logoutBtn").parentNode.insertBefore(kb, $g("logoutBtn"));
+        }
+
+        // Give Desk: the creator is always the signed-in account
+        gStore("gd_staff", session.name);
+        const staffInput = $g("gdStaff");
+        staffInput.value = session.name;
+        staffInput.readOnly = true;
+        const perms = window.__sovaPerms || {};
+        applyPermissions(perms);
+        if (perms["give.review"]) {
+          giveState.admin = { pin: "", name: session.name };
+          try { sessionStorage.setItem("gd_admin", JSON.stringify(giveState.admin)); } catch (_) { /* storage unavailable */ }
+        } else if (giveState.admin && !giveState.admin.pin) {
+          giveState.admin = null;
+          try { sessionStorage.removeItem("gd_admin"); } catch (_) { /* storage unavailable */ }
+        }
+        gRenderAdminBtn();
+        $g("gdAdminBtn").classList.toggle("hidden", !!perms["give.review"]);
+        if (typeof window.sovaAnnounceSession === "function") window.sovaAnnounceSession(session);
+        if (typeof gUpdateSummary === "function") gUpdateSummary();
+
+        // HighRank-only Security page
+        const isHigh = session.rank === "HighRank";
+        let navGroup = $g("navGroupAdmin");
+        if (isHigh && !navGroup) {
+          const foot = document.querySelector(".sidenav-foot");
+          navGroup = document.createElement("div");
+          navGroup.className = "nav-group";
+          navGroup.id = "navGroupAdmin";
+          navGroup.setAttribute("data-i18n", "navGroupAdmin");
+          const item = document.createElement("button");
+          item.className = "nav-item";
+          item.id = "navSecurity";
+          item.dataset.view = "security";
+          item.innerHTML = `<i class="ti ti-shield-lock"></i><span data-i18n="navSecurity"></span>`;
+          item.addEventListener("click", () => showAppView("security"));
+          foot.parentNode.insertBefore(navGroup, foot);
+          foot.parentNode.insertBefore(item, foot);
+          buildSecurityView();
+          applyTranslations();
+          apiFetch("/api/sync").then(r => r.json()).then(d => setRequestBadge(d.requests || 0)).catch(() => { /* badge updates on next check */ });
+        }
+        if (window.sovaMountBotNav) window.sovaMountBotNav(isHigh);
+        if (window.sovaCheckReports) window.sovaCheckReports();
+        if (!isHigh && navGroup) {
+          navGroup.remove();
+          $g("navSecurity").remove();
+          const view = $g("securityView");
+          if (view) view.remove();
+        }
+      }
+
+      async function logout() {
+        try { await apiFetch("/api/auth/logout", { method: "POST", body: "{}" }); } catch (_) { /* already signed out */ }
+        endSession();
+      }
+
+      function endSession(message) {
+        // Hide every page so the next person never sees what the last one had open.
+        document.querySelectorAll(".shell-main > main.page").forEach(m => m.classList.add("hidden"));
+        if (typeof gCloseModal === "function") gCloseModal();
+        if (window.sovaSwrClear) window.sovaSwrClear();
+        window.__sovaToken = "";
+        window.__sovaSession = null;
+        store.del("sova_token");
+        auth.session = null;
+        giveState.admin = null;
+        try { sessionStorage.removeItem("gd_admin"); } catch (_) { /* storage unavailable */ }
+        auth.user = null; auth.isStaff = false;
+        renderAuthPlayer();
+        $g("authPass").value = "";
+        authError(message || "");
+        validate();
+        wrap.classList.remove("hidden");
+        if ($g("authRbx").value.trim().length >= 3) verifyRoblox();
+      }
+
+      window.sovaRequireLogin = function (message) {
+        if (wrap.classList.contains("hidden")) endSession(message);
+      };
+
+      /* ── Security page (HighRank) ── */
+      const sec = { data: null, tab: "staff", reveal: false, mode: "auto", confirmTimer: null, pos: null, log: { page: 1, q: "", result: "All", perPage: 25, data: null } };
+
+      function buildSecurityView() {
+        const view = document.createElement("main");
+        view.className = "page hidden";
+        view.id = "securityView";
+        view.innerHTML = `
+          <div class="gd-head">
+            <div><h1 data-i18n="secTitle"></h1><p data-i18n="secDesc"></p></div>
+            <button type="button" class="secondary-button" id="secRefresh"><i class="ti ti-refresh"></i><span data-i18n="gRefresh"></span></button>
+          </div>
+          <div class="gd-tabs sec-tabs" id="secTabs">
+            <button type="button" class="gd-tab active" data-st="staff"><i class="ti ti-users"></i><span>Staff</span><b class="nav-badge" id="secStaffBadge" data-zero></b></button>
+            <button type="button" class="gd-tab" data-st="passwords"><i class="ti ti-key"></i><span>Passwords</span></button>
+            <button type="button" class="gd-tab" data-st="perms"><i class="ti ti-user-shield"></i><span>Permissions</span></button>
+            <button type="button" class="gd-tab" data-st="strikes"><i class="ti ti-alert-octagon"></i><span>Strikes</span></button>
+            <button type="button" class="gd-tab" data-st="log"><i class="ti ti-history"></i><span>Access log</span></button>
+          </div>
+          <div class="sec-panel" data-panel="staff">
+            <section class="gd-card hidden" id="rqCard">
+              <div class="gd-card-head"><div class="gd-step" style="background:rgba(255,176,32,.16);color:#ffc154"><i class="ti ti-user-plus"></i></div>
+                <div><div class="gd-card-title">Registration requests <span class="pass-badge" id="rqCount" style="margin-left:6px;background:rgba(255,176,32,.16);color:#ffc154"></span></div>
+                <div class="gd-card-desc">New staff who signed up from the sign-in screen. Check the Roblox account and Discord ID, then approve or reject. Approved staff sign in with the password they chose.</div></div></div>
+              <div class="rq-list" id="rqList"></div>
+            </section>
+            <section class="gd-card">
+              <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-users"></i></div>
+                <div><div class="gd-card-title">Staff</div><div class="gd-card-desc">Everyone who has signed in, plus anyone you created a password for. Manage each person's password, access and devices here.</div></div></div>
+              <div class="sd-stats" id="sdStats"></div>
+              <div class="sd-tools">
+                <div class="gd-icon-input" style="flex:1;min-width:200px"><i class="ti ti-search"></i><input id="sdSearch" placeholder="Search name, Roblox ID or Discord ID"></div>
+                <div class="pr-chips" id="sdFilter"></div>
+                <button type="button" class="primary-button" id="sdAdd"><i class="ti ti-user-plus"></i><span>Add staff</span></button>
+              </div>
+              <div class="sd-bulk hidden" id="sdBulk"><span id="sdBulkText"></span><button type="button" class="primary-button" id="sdBulkPw"><i class="ti ti-key"></i><span>Create new passwords</span></button><button type="button" class="secondary-button" id="sdBulkClear">Clear</button></div>
+              <div class="table-wrap sd-table"><table><thead><tr>
+                <th style="width:34px"><input type="checkbox" id="sdAll" aria-label="Select all"></th><th>Staff member</th><th>Rank and position</th><th>Password</th><th>Last sign-in</th><th style="text-align:right">Actions</th>
+              </tr></thead><tbody id="secAccounts"></tbody></table></div>
+            </section>
+            <section class="gd-card hidden" id="blCard">
+              <div class="gd-card-head"><div class="gd-step" style="background:rgba(247,75,82,.14);color:#ff8a8f"><i class="ti ti-ban"></i></div>
+                <div><div class="gd-card-title">Removed and blocked</div><div class="gd-card-desc">These accounts cannot sign in or register again until you unblock them.</div></div></div>
+              <div class="bl-list" id="blList"></div>
+            </section>
+          </div>
+          <div class="sec-panel hidden" data-panel="passwords">
+          <div class="sec-grid">
+            <section class="gd-card">
+              <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-key"></i></div>
+                <div><div class="gd-card-title" data-i18n="secStaffTitle"></div><div class="gd-card-desc" data-i18n="secStaffDesc"></div></div></div>
+              <div class="sec-pass">
+                <span class="gd-mono" id="secPass">••••••••••</span>
+                <button type="button" class="gd-icon-btn neutral" id="secReveal"><i class="ti ti-eye"></i></button>
+                <button type="button" class="gd-icon-btn neutral" id="secCopy"><i class="ti ti-copy"></i></button>
+              </div>
+              <div class="sec-meta" id="secMeta"></div>
+              <div class="gd-field">
+                <div class="gd-seg auth-seg" id="secMode">
+                  <button type="button" class="active" data-v="auto"><i class="ti ti-wand"></i><span data-i18n="secModeAuto"></span></button>
+                  <button type="button" data-v="custom"><i class="ti ti-pencil"></i><span data-i18n="secModeCustom"></span></button>
+                </div>
+              </div>
+              <div class="gd-field hidden" id="secCustomWrap">
+                <input id="secCustom" maxlength="64" data-i18n-placeholder="secCustomPh">
+              </div>
+              <div class="gd-field">
+                <span class="gd-label"><span data-i18n="secValidity"></span></span>
+                <input id="secDays" type="number" min="1" max="30" value="30">
+              </div>
+              <button type="button" class="primary-button gd-submit" id="secIssue"><i class="ti ti-key"></i><span data-i18n="secIssue"></span></button>
+              <div class="sec-hint" id="secDiscordHint"></div>
+            </section>
+            <section class="gd-card">
+              <div class="gd-card-head"><div class="gd-step done" style="background:#ff7a1a"><i class="ti ti-crown"></i></div>
+                <div><div class="gd-card-title" data-i18n="secHighTitle"></div><div class="gd-card-desc" data-i18n="secHighDesc"></div></div></div>
+              <div class="gd-field"><span class="gd-label"><span data-i18n="secCurrent"></span></span><input id="secHighCur" type="password" maxlength="64"></div>
+              <div class="gd-field"><span class="gd-label"><span data-i18n="secNew"></span></span><input id="secHighNew" type="password" maxlength="64"></div>
+              <div class="gd-field"><span class="gd-label"><span data-i18n="secConfirmNew"></span></span><input id="secHighNew2" type="password" maxlength="64"></div>
+              <button type="button" class="secondary-button gd-submit" id="secHighChange"><i class="ti ti-lock"></i><span data-i18n="secChange"></span></button>
+            </section>
+          </div>
+          <section class="gd-card" id="ppCard">
+            <div class="gd-card-head"><div class="gd-step done" style="background:#2f9e5f"><i class="ti ti-key"></i></div>
+              <div><div class="gd-card-title">Personal passwords</div><div class="gd-card-desc">Choose how Staff sign in and create passwords for many people at once. Passwords are shown once, then stored encrypted; nobody can read them again, only replace them. To change one person's password, use the Staff tab.</div></div></div>
+            <div class="pp-mode" id="ppMode">
+              <button type="button" data-m="mixed"><b>Personal or shared</b><span>Staff can sign in with their own password or the shared Staff password.</span></button>
+              <button type="button" data-m="personal"><b>Personal only</b><span>The shared Staff password stops working. Everyone needs their own.</span></button>
+            </div>
+            <div class="pp-grid">
+              <div>
+                <span class="gd-label">Roblox usernames or IDs, one per line</span>
+                <textarea id="ppTargets" placeholder="PixelFox_22&#10;NightRunner&#10;4128830021"></textarea>
+                <div class="pp-chips" id="ppChips"></div>
+              </div>
+              <div class="pp-opts">
+                <div class="gd-field"><span class="gd-label">Password</span>
+                  <div class="gd-seg auth-seg" id="ppKind"><button type="button" class="active" data-v="auto"><i class="ti ti-wand"></i><span>Generate</span></button><button type="button" data-v="custom"><i class="ti ti-pencil"></i><span>Set my own</span></button></div></div>
+                <div class="gd-field hidden" id="ppCustomWrap"><input id="ppCustom" maxlength="64" placeholder="8+ characters, one person only"></div>
+                <div class="gd-field"><span class="gd-label">Valid for</span><select id="ppDays"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="7">7 days</option><option value="0">No expiry</option></select></div>
+                <label class="perm-item"><input type="checkbox" id="ppMust" checked><span>Ask them to choose their own password at first sign-in</span></label>
+                <button type="button" class="primary-button" id="ppIssue"><i class="ti ti-key"></i><span>Create passwords</span></button>
+              </div>
+            </div>
+          </section>
+          </div>
+          <div class="sec-panel hidden" data-panel="perms">
+          <section class="gd-card">
+            <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-user-shield"></i></div>
+              <div><div class="gd-card-title" data-i18n="secPermTitle"></div><div class="gd-card-desc" data-i18n="secPermDesc"></div></div></div>
+            <div class="perm-grid" id="secPermDefaults"></div>
+            <button type="button" class="secondary-button" id="secPermSave" style="margin-top:14px"><i class="ti ti-device-floppy"></i><span data-i18n="secPermSave"></span></button>
+          </section>
+          <section class="gd-card">
+            <div class="gd-card-head"><div class="gd-step done" style="background:#c98f00"><i class="ti ti-briefcase"></i></div>
+              <div><div class="gd-card-title" data-i18n="secPosTitle"></div><div class="gd-card-desc" data-i18n="secPosDesc"></div></div></div>
+            <div class="pos-list" id="secPosList"></div>
+            <div style="display:flex;gap:8px;margin-bottom:16px;max-width:420px"><input id="secPosNew" maxlength="40" data-i18n-placeholder="secPosAddPh"><button type="button" class="secondary-button" id="secPosAddBtn"><i class="ti ti-plus"></i><span data-i18n="secPosAdd"></span></button></div>
+            <div id="secPosEditor"></div>
+          </section>
+          </div>
+          <div class="sec-panel hidden" data-panel="strikes">
+            <section class="gd-card">
+              <div class="gd-card-head"><div class="gd-step" style="background:rgba(247,75,82,.14);color:#ff8a8f"><i class="ti ti-alert-octagon"></i></div>
+                <div><div class="gd-card-title">Staff strikes</div><div class="gd-card-desc">Give a Warning or a Strike. The staff member gets a private DM from the Discord bot with the reason (your name is not shown). Strikes expire after the days you set.</div></div>
+                <button type="button" class="primary-button" id="skNew" style="margin-left:auto;white-space:nowrap;flex:none"><i class="ti ti-plus"></i><span>New strike</span></button></div>
+              <div class="sk-tools"><div class="gd-icon-input" style="flex:1;min-width:180px"><i class="ti ti-search"></i><input id="skSearch" placeholder="Search staff"></div>
+                <label class="sk-limit">Strike limit <input type="number" id="skLimit" min="1" max="10"></label></div>
+              <div class="sk-staff" id="skStaff"></div>
+            </section>
+            <section class="gd-card">
+              <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-list"></i></div><div><div class="gd-card-title">History</div><div class="gd-card-desc">Every warning and strike. Remove one if it was a mistake; the person is told by DM.</div></div></div>
+              <div class="pr-chips" id="skFilter" style="margin-bottom:10px"></div>
+              <div class="sk-list" id="skList"></div>
+            </section>
+          </div>
+          <div class="sec-panel hidden" data-panel="log">
+          <section class="gd-card" id="mtCard">
+            <div class="gd-card-head"><div class="gd-step" style="background:rgba(56,189,248,.14);color:#7dd3fc"><i class="ti ti-archive"></i></div>
+              <div><div class="gd-card-title">Data cleanup</div><div class="gd-card-desc">Runs every night at 03:00 (GMT+7) to keep SOVA fast. Old access log rows (90+ days) and old posts (180+ days) move to a separate archive spreadsheet; nothing is lost. Images no story or worklog uses any more go to the Drive trash (restorable for 30 days).</div></div></div>
+            <div class="mt-grid" id="mtStats"></div>
+            <div class="mt-foot"><span class="gd-hint" id="mtLast"></span><span style="flex:1"></span>
+              <a class="secondary-button hidden" id="mtArchive" target="_blank" rel="noopener" style="text-decoration:none"><i class="ti ti-external-link"></i><span>Open archive</span></a>
+              <button type="button" class="primary-button" id="mtRun"><i class="ti ti-archive"></i><span>Run cleanup now</span></button></div>
+          </section>
+          <section class="gd-card">
+            <div class="gd-card-head"><div class="gd-step done"><i class="ti ti-history"></i></div>
+              <div><div class="gd-card-title" data-i18n="secLog"></div><div class="gd-card-desc" data-i18n="secLogDesc"></div></div></div>
+            <div class="log-tools">
+              <div class="gd-icon-input" style="flex:1;min-width:220px"><i class="ti ti-search"></i><input id="secLogQ" data-i18n-placeholder="secLogSearch"></div>
+              <select id="secLogResult"></select>
+              <select id="secLogPer"><option value="25">25 / page</option><option value="50">50 / page</option><option value="100">100 / page</option></select>
+            </div>
+            <div class="table-wrap"><table><thead><tr>
+              <th data-i18n="secColTime"></th><th data-i18n="secColRoblox"></th><th data-i18n="secColDiscord"></th><th data-i18n="secColRank"></th><th data-i18n="secColResult"></th><th data-i18n="secColDetail"></th>
+            </tr></thead><tbody id="secLog" class="log-tbody"></tbody></table></div>
+            <div class="log-pager"><span class="gd-hint" id="secLogInfo"></span><div class="log-pages" id="secLogPages"></div></div>
+          </section>
+          </div>`;
+        document.querySelector(".shell-main").appendChild(view);
+
+        $g("secRefresh").addEventListener("click", loadSecurity);
+        $g("secReveal").addEventListener("click", () => { sec.reveal = !sec.reveal; renderSecurity(); });
+        $g("secCopy").addEventListener("click", () => { if (sec.data) gCopy(sec.data.staff.password); });
+        $g("secMode").addEventListener("click", e => {
+          const b = e.target.closest("button"); if (!b) return;
+          sec.mode = b.dataset.v;
+          $g("secMode").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+          $g("secCustomWrap").classList.toggle("hidden", sec.mode !== "custom");
+          if (sec.mode === "custom") $g("secCustom").focus();
+        });
+        $g("secIssue").addEventListener("click", issueStaffPassword);
+        $g("secHighChange").addEventListener("click", changeHighRankPassword);
+        $g("secPermSave").addEventListener("click", async () => {
+          const btn = $g("secPermSave");
+          gLoading(btn, true);
+          try {
+            sec.data = await secCall("/api/security/perm-defaults", { perms: readPermBoxes($g("secPermDefaults")) });
+            renderSecurity(); gToast(t("secPermSaved"));
+          } catch (err) { gToast(err.message, "error"); } finally { gLoading(btn, false); }
+        });
+        let logTimer = null;
+        $g("secLogQ").addEventListener("input", () => { clearTimeout(logTimer); logTimer = setTimeout(() => { sec.log.q = $g("secLogQ").value.trim(); sec.log.page = 1; loadLog(); }, 250); });
+        $g("secLogResult").addEventListener("change", () => { sec.log.result = $g("secLogResult").value; sec.log.page = 1; loadLog(); });
+        $g("secLogPer").addEventListener("change", () => { sec.log.perPage = Number($g("secLogPer").value); sec.log.page = 1; loadLog(); });
+        $g("secLogPages").addEventListener("click", e => { const b = e.target.closest("[data-pg]"); if (b && !b.disabled) { sec.log.page = Number(b.dataset.pg); loadLog(); } });
+        $g("secPosList").addEventListener("click", async e => {
+          const x = e.target.closest("[data-pos-del]");
+          if (x) {
+            e.stopPropagation();
+            const name = x.dataset.posDel;
+            if (!await sovaConfirm(gt("secPosRemoveConfirm", { name }))) return;
+            try {
+              sec.data = await secCall("/api/security/position-list", { positions: sec.data.positions.list.filter(p => p !== name) });
+              if (sec.pos === name) sec.pos = null;
+              renderSecurity();
+            } catch (err) { gToast(err.message, "error"); }
+            return;
+          }
+          const c = e.target.closest("[data-pos]");
+          if (c) { sec.pos = sec.pos === c.dataset.pos ? null : c.dataset.pos; renderPositions(); }
+        });
+        const addPos = async () => {
+          const name = $g("secPosNew").value.trim();
+          if (!name) return;
+          try {
+            sec.data = await secCall("/api/security/position-list", { positions: sec.data.positions.list.concat([name]) });
+            $g("secPosNew").value = ""; sec.pos = name; renderSecurity();
+          } catch (err) { gToast(err.message, "error"); }
+        };
+        $g("secPosAddBtn").addEventListener("click", addPos);
+        $g("secPosNew").addEventListener("keydown", e => { if (e.key === "Enter") addPos(); });
+        $g("ppKind").addEventListener("click", e => {
+          const b = e.target.closest("button"); if (!b) return;
+          $g("ppKind").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+          $g("ppCustomWrap").classList.toggle("hidden", b.dataset.v !== "custom");
+        });
+        $g("ppChips").addEventListener("click", e => {
+          const b = e.target.closest("[data-add]"); if (!b) return;
+          const cur = $g("ppTargets").value.split(/\n/).map(x => x.trim()).filter(Boolean);
+          const add = b.dataset.add.split(",").filter(x => !cur.includes(x));
+          $g("ppTargets").value = cur.concat(add).join("\n");
+        });
+        $g("ppMode").addEventListener("click", async e => {
+          const b = e.target.closest("[data-m]"); if (!b || b.classList.contains("active")) return;
+          const call = async force => {
+            const res = await apiFetch("/api/security/personal-mode", { method: "POST", body: JSON.stringify({ mode: b.dataset.m, force }) });
+            const data = await res.json();
+            if (res.status === 409 && data.missing) {
+              if (await sovaConfirm(`${data.error}\n\n${data.missing.map(m => m.name).join(", ")}\n\nThey will not be able to sign in until you create their password. Switch anyway?`)) return call(true);
+              return null;
+            }
+            if (!res.ok) throw new Error(data.error || "Request failed");
+            return data;
+          };
+          try { const d = await call(false); if (d) { sec.data = d; renderSecurity(); gToast(b.dataset.m === "personal" ? "Staff must now use personal passwords." : "Staff can use a personal or the shared password."); } }
+          catch (err) { gToast(err.message, "error"); }
+        });
+        $g("ppIssue").addEventListener("click", () => {
+          const targets = $g("ppTargets").value.split(/[\n,]/).map(x => x.trim()).filter(Boolean);
+          const custom = !$g("ppCustomWrap").classList.contains("hidden") ? $g("ppCustom").value.trim() : "";
+          issuePersonal(targets, custom, $g("ppIssue"));
+        });
+        $g("rqList").addEventListener("click", e => { const b = e.target.closest("[data-rq-act]"); if (b) requestAction(b); });
+        $g("mtRun").addEventListener("click", async e => {
+          const b = e.currentTarget;
+          gLoading(b, true);
+          try {
+            const r = await secCall("/api/maintenance/cleanup", {});
+            renderMaintenance(r);
+            gToast(`Cleanup done: ${r.result.archivedLog} log rows and ${r.result.archivedPosts} posts archived, ${r.result.trashedFiles} files trashed.`);
+          } catch (err) { gToast(err.message, "error"); } finally { gLoading(b, false); }
+        });
+        $g("secTabs").addEventListener("click", e => {
+          const b = e.target.closest("[data-st]"); if (!b) return;
+          sec.tab = b.dataset.st;
+          if (sec.tab === "log") loadMaintenance();
+          if (sec.tab === "strikes") loadStrikes();
+          $g("secTabs").querySelectorAll("[data-st]").forEach(x => x.classList.toggle("active", x === b));
+          document.querySelectorAll("#securityView .sec-panel").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== sec.tab));
+          try { localStorage.setItem("sec_tab", sec.tab); } catch (_) { /* storage unavailable */ }
+        });
+        bindStrikes();
+        $g("sdSearch").addEventListener("input", e => { sd.q = e.target.value.trim(); renderDirectory(); });
+        const pickFilter = e => { const b = e.target.closest("[data-f]"); if (b) { sd.filter = b.dataset.f; renderDirectory(); } };
+        $g("sdFilter").addEventListener("click", pickFilter);
+        $g("sdStats").addEventListener("click", pickFilter);
+        $g("sdAdd").addEventListener("click", openAddStaff);
+        $g("sdAll").addEventListener("change", e => {
+          document.querySelectorAll("#secAccounts [data-sel]").forEach(c => { if (e.target.checked) sd.sel.add(c.dataset.sel); else sd.sel.delete(c.dataset.sel); });
+          renderDirectory();
+        });
+        $g("sdBulkClear").addEventListener("click", () => { sd.sel.clear(); renderDirectory(); });
+        $g("sdBulkPw").addEventListener("click", async e => {
+          const ids = [...sd.sel];
+          if (!await sovaConfirm(`Create new passwords for ${ids.length} staff member(s)? Their old passwords stop working and they are signed out.`)) return;
+          $g("ppDays").value = "30"; $g("ppMust").checked = true;
+          issuePersonal(ids, "", e.currentTarget).then(() => { sd.sel.clear(); renderDirectory(); });
+        });
+        $g("blList").addEventListener("click", async e => {
+          const b = e.target.closest("[data-unblock]"); if (!b) return;
+          gLoading(b, true);
+          try { sec.data = await secCall("/api/security/unblock", { robloxId: b.dataset.unblock }); renderSecurity(); gToast("Unblocked. They can sign in or register again."); }
+          catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+        });
+        $g("secAccounts").addEventListener("change", async e => {
+          const ps = e.target.closest("[data-sd-pos]");
+          if (ps) {
+            const id = ps.dataset.sdPos;
+            const prev = sec.data.positions.users[id] || "";
+            let pos = ps.value;
+            ps.disabled = true;
+            try {
+              if (pos === "__new") {
+                const name = (await sovaPrompt("Name of the new position (for example: Event Team)") || "").trim().replace(/\s+/g, " ").slice(0, 40);
+                if (!name) { ps.value = prev; ps.disabled = false; return; }
+                const exists = sec.data.positions.list.find(p => p.toLowerCase() === name.toLowerCase());
+                if (!exists) sec.data = await secCall("/api/security/position-list", { positions: sec.data.positions.list.concat([name]) });
+                pos = exists || name;
+              }
+              sec.data = await secCall("/api/security/position-user", { robloxId: id, position: pos });
+              renderSecurity();
+              const r = staffRows().find(x => x.id === id);
+              gToast(pos ? `${r ? r.name : "Staff"} is now ${pos}.` : `Position removed from ${r ? r.name : "staff"}.`);
+            } catch (err) { gToast(err.message, "error"); ps.value = prev; ps.disabled = false; }
+            return;
+          }
+          const c = e.target.closest("[data-sel]"); if (!c) return;
+          if (c.checked) sd.sel.add(c.dataset.sel); else sd.sel.delete(c.dataset.sel);
+          renderDirectory();
+        });
+        $g("secAccounts").addEventListener("click", async e => {
+          const rm = e.target.closest("[data-sd-remove]");
+          if (rm) { openRemoveStaff(rm.dataset.sdRemove); return; }
+          const p = e.target.closest("[data-sd-pass]");
+          if (p) { openPasswordModal(p.dataset.sdPass); return; }
+          const so = e.target.closest("[data-sd-signout]");
+          if (so) {
+            const r = staffRows().find(x => x.id === so.dataset.sdSignout);
+            if (!await sovaConfirm(`Sign ${r ? r.name : "this person"} out on every device now?`)) return;
+            try { sec.data = await secCall("/api/security/personal-signout", { robloxId: so.dataset.sdSignout }); renderSecurity(); gToast("Signed out on every device."); }
+            catch (err) { gToast(err.message, "error"); }
+          }
+        });
+        try { const st = localStorage.getItem("sec_tab"); if (st) { const b = $g("secTabs").querySelector(`[data-st="${st}"]`); if (b) b.click(); } } catch (_) { /* storage unavailable */ }
+        $g("secPosEditor").addEventListener("click", async e => {
+          const b = e.target.closest("[data-pos-act]"); if (!b) return;
+          gLoading(b, true);
+          try {
+            sec.data = await secCall("/api/security/position-template", { position: sec.pos, perms: b.dataset.posAct === "save" ? readPermBoxes($g("secPosBoxes")) : null });
+            renderSecurity(); gToast(t("secPosSaved"));
+          } catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+        });
+        $g("secAccounts").addEventListener("click", async e => {
+          const pe = e.target.closest("[data-perm-edit]");
+          if (pe) { openPermEditor(pe.dataset.permEdit); return; }
+          const b = e.target.closest("[data-unlink]"); if (!b) return;
+          if (b.dataset.armed !== "1") {
+            b.dataset.armed = "1";
+            b.querySelector("span").textContent = t("secConfirm");
+            setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.querySelector("span").textContent = t("secUnlink"); } }, 4000);
+            return;
+          }
+          gLoading(b, true);
+          try {
+            sec.data = await secCall("/api/security/unlink", { robloxId: b.dataset.unlink });
+            renderSecurity();
+            gToast(t("secUnlinked"));
+          } catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+        });
+      }
+
+      async function secCall(path, body) {
+        const res = await apiFetch(path, body ? { method: "POST", body: JSON.stringify(body) } : {});
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+        return data;
+      }
+
+      async function loadSecurity() {
+        if (!$g("securityView")) return;
+        gLoading($g("secRefresh"), true);
+        try {
+          sec.data = await secCall("/api/security/state");
+          renderSecurity();
+          loadLog();
+        } catch (err) {
+          gToast(err.message, "error");
+        } finally {
+          gLoading($g("secRefresh"), false);
+        }
+      }
+      window.sovaLoadSecurity = loadSecurity;
+
+      /* ── Permissions ── */
+      function permBoxes(list, values) {
+        return list.map(p => `<label class="perm-item"><input type="checkbox" data-perm="${gEsc(p.key)}" ${values[p.key] ? "checked" : ""}><span>${gEsc(t("perm_" + p.key))}</span></label>`).join("");
+      }
+      function readPermBoxes(root) {
+        const out = {};
+        root.querySelectorAll("[data-perm]").forEach(i => { out[i.dataset.perm] = i.checked; });
+        return out;
+      }
+      function openPermEditor(robloxId) {
+        const d = sec.data;
+        const acc = d.accounts.find(a => a.robloxId === robloxId);
+        const pos = d.positions.users[robloxId] || "";
+        const own = d.permissions.users[robloxId];
+        const base = p => Object.assign({}, d.permissions.defaults, (p && d.positions.templates[p]) || {});
+        const m = gOpenModal(`
+          <div class="gd-modal-icon" style="background:rgba(245,179,1,.14);color:#f5c542"><i class="ti ti-id-badge"></i></div>
+          <h3>${gEsc(gt("secPersonTitle", { name: acc ? acc.robloxName : ((d.personal.users[robloxId] || {}).name || robloxId) }))}</h3>
+          <p>${gEsc(t("secPersonDesc"))}</p>
+          <div class="gd-field"><span class="gd-label">${gEsc(t("secColPos"))}</span>
+            <select id="permEditPos"><option value="">${gEsc(t("secPosNone"))}</option>${d.positions.list.map(p => `<option value="${gEsc(p)}" ${p === pos ? "selected" : ""}>${gEsc(p)}${d.positions.templates[p] ? " *" : ""}</option>`).join("")}</select></div>
+          <label class="perm-item" style="margin:6px 0 10px"><input type="checkbox" id="permEditOwn" ${own ? "checked" : ""}><span>${gEsc(t("secPersonalOverride"))}</span></label>
+          <div class="perm-grid" style="grid-template-columns:1fr" id="permEditBoxes"></div>
+          <div class="gd-hint" style="margin-top:8px;font-size:12px">${gEsc(t("secLayers"))}</div>
+          <div class="gd-modal-actions" style="margin-top:16px;flex-wrap:wrap">
+            <button class="secondary-button" data-act="cancel">${gEsc(t("hbCancel") || "Cancel")}</button>
+            <button class="primary-button" data-act="save"><i class="ti ti-device-floppy"></i><span>${gEsc(t("secPermApply"))}</span></button>
+          </div>`);
+        m.querySelector(".gd-modal").style.width = "min(480px, 100%)";
+        m.querySelector(".gd-modal").style.maxHeight = "calc(92vh / var(--z, 1))";
+        m.querySelector(".gd-modal").style.overflowY = "auto";
+        const draw = () => {
+          const useOwn = $g("permEditOwn").checked;
+          const values = useOwn ? Object.assign(base($g("permEditPos").value), own || {}) : base($g("permEditPos").value);
+          $g("permEditBoxes").innerHTML = permBoxes(d.permissions.list, values);
+          $g("permEditBoxes").querySelectorAll("input").forEach(i => { i.disabled = !useOwn; });
+          $g("permEditBoxes").style.opacity = useOwn ? "1" : ".6";
+        };
+        draw();
+        $g("permEditPos").addEventListener("change", draw);
+        $g("permEditOwn").addEventListener("change", draw);
+        m.addEventListener("click", async e => {
+          const b = e.target.closest("[data-act]"); if (!b) return;
+          if (b.dataset.act === "cancel") { gCloseModal(); return; }
+          gLoading(b, true);
+          try {
+            const newPos = $g("permEditPos").value;
+            if (newPos !== pos) sec.data = await secCall("/api/security/position-user", { robloxId, position: newPos });
+            const perms = $g("permEditOwn").checked ? readPermBoxes($g("permEditBoxes")) : null;
+            if (perms || own) sec.data = await secCall("/api/security/perm-user", { robloxId, perms });
+            gCloseModal(); renderSecurity(); loadLog(); gToast(t("secPersonSaved"));
+          } catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+        });
+      }
+
+      /* ── Personal passwords ── */
+      function renderPersonal() {
+        const d = sec.data;
+        if (!d.personal || !$g("ppMode")) return;
+        const P = d.personal;
+        $g("ppMode").querySelectorAll("[data-m]").forEach(b => b.classList.toggle("active", b.dataset.m === P.mode));
+        const without = d.accounts.filter(a => a.lastRank !== "HighRank" && !P.users[a.robloxId]);
+        $g("ppChips").innerHTML = without.length
+          ? `<button type="button" data-add="${gEsc(without.map(a => a.robloxName).join(","))}"><i class="ti ti-plus" style="width:12px;height:12px"></i> All ${without.length} linked Staff without a password</button>` +
+            without.slice(0, 12).map(a => `<button type="button" data-add="${gEsc(a.robloxName)}">+ ${gEsc(a.robloxName)}</button>`).join("")
+          : `<span class="gd-hint">Every linked Staff account has a personal password.</span>`;
+      }
+
+      /* ── Staff directory ── */
+      const sd = { q: "", filter: "all", sel: new Set() };
+      function staffRows() {
+        const d = sec.data;
+        const P = d.personal.users;
+        const rows = d.accounts.map(a => ({ id: a.robloxId, name: a.robloxName, discordId: a.discordId, discordName: a.discordName, rank: a.lastRank, groupRole: a.groupRole || "", last: a.lastLogin, linked: true }));
+        Object.keys(P).forEach(id => { if (!rows.some(r => r.id === id)) rows.push({ id, name: P[id].name, discordId: "", discordName: "", rank: "Staff", last: "", linked: false }); });
+        rows.forEach(r => {
+          const pw = P[r.id];
+          r.pw = pw || null;
+          r.pwState = r.rank === "HighRank" ? "high" : !pw ? "shared" : pw.expired ? "expired" : pw.mustChange ? "must" : "own";
+          r.position = d.positions.users[r.id] || "";
+        });
+        return rows.sort((a, b) => (a.rank === "HighRank") - (b.rank === "HighRank") || String(a.name).localeCompare(String(b.name)));
+      }
+      const PW_LABEL = { own: ["personal", "Own password"], must: ["wait", "Not changed yet"], expired: ["bad", "Expired"], shared: ["shared", "Shared password"], high: ["shared", "HighRank password"] };
+      function renderDirectory() {
+        const d = sec.data;
+        const all = staffRows();
+        const count = k => all.filter(r => r.pwState === k).length;
+        const stats = [["all", all.length, "Staff members", "#fff"], ["own", count("own"), "Own password", "#5fdc94"], ["shared", count("shared"), "No own password", "#9fb5ff"],
+          ["must", count("must"), "Not changed yet", "#ffc154"], ["expired", count("expired"), "Expired", "#ff8a8f"]];
+        $g("sdStats").innerHTML = stats.map(x => `<button type="button" class="sd-stat" data-f="${x[0]}" style="${sd.filter === x[0] ? "border-color:" + x[3] : ""}"><b style="color:${x[3]}">${x[1]}</b><span>${x[2]}</span></button>`).join("");
+        const attention = count("shared") + count("expired");
+        const badge = $g("secStaffBadge"); void attention; const pendingReq = (d.requests || []).filter(r => r.status === "pending").length;
+        badge.textContent = pendingReq || ""; badge.style.display = pendingReq ? "" : "none"; badge.title = pendingReq ? pendingReq + " registration request(s) waiting" : "";
+        setRequestBadge(pendingReq);
+        renderRequests();
+        const chips = [["all", "All"], ["own", "Own password"], ["shared", "No own password"], ["must", "Not changed yet"], ["expired", "Expired"], ["high", "HighRank"]];
+        $g("sdFilter").innerHTML = chips.map(c => `<button type="button" class="pr-chip${sd.filter === c[0] ? " active" : ""}" data-f="${c[0]}" style="--pc:#8fa8ff">${c[1]}</button>`).join("");
+        const q = sd.q.toLowerCase();
+        const rows = all.filter(r => (sd.filter === "all" || r.pwState === sd.filter) && (!q || [r.name, r.id, r.discordId, r.discordName, r.position].join(" ").toLowerCase().includes(q)));
+        [...sd.sel].forEach(id => { if (!all.some(r => r.id === id && r.rank !== "HighRank")) sd.sel.delete(id); });
+        $g("secAccounts").innerHTML = rows.length ? rows.map(r => {
+          const lab = PW_LABEL[r.pwState];
+          const high = r.rank === "HighRank";
+          return `<tr class="${r.linked ? "" : "sd-row-new"}">
+            <td>${high ? "" : `<input type="checkbox" data-sel="${gEsc(r.id)}" ${sd.sel.has(r.id) ? "checked" : ""} aria-label="Select ${gEsc(r.name)}">`}</td>
+            <td><div class="sd-person">${gAvatar("", r.name, "", r.id)}<div><b>${gEsc(r.name)}</b><small>ID ${gEsc(r.id)}${r.discordId ? ` · Discord ${gEsc(r.discordId)}` : ""}</small>${r.linked ? "" : `<small style="color:#ffc154">Has a password, has not signed in yet</small>`}</div></div></td>
+            <td><span class="uc-rank" style="font-weight:800;font-size:12px;color:${high ? "#ffad70" : "#9fb5ff"}" title="SOVA access: ${gEsc(r.rank)}">${gEsc(r.groupRole || r.rank)}</span>${r.groupRole ? `<small style="display:block;font-size:11.5px;opacity:.7">${gEsc(r.rank)} access</small>` : ""}
+              <div style="margin-top:6px">${high ? `<span class="pos-badge none">All access</span>` : `<div class="sd-role${r.position ? " set" : ""}"><i class="ti ti-briefcase"></i><select data-sd-pos="${gEsc(r.id)}" aria-label="Position of ${gEsc(r.name)}">
+                <option value="">No position</option>${d.positions.list.map(p => `<option value="${gEsc(p)}" ${p === r.position ? "selected" : ""}>${gEsc(p)}</option>`).join("")}
+                <option value="__new">+ New position...</option></select></div>`}
+              ${!high && d.permissions.users[r.id] ? `<span class="perm-badge custom" style="margin-top:4px;display:inline-block">Custom access</span>` : ""}</div></td>
+            <td><div class="sd-pw"><span class="pass-badge ${lab[0] === "personal" ? "personal" : "shared"}" style="${lab[0] === "wait" ? "background:rgba(255,176,32,.15);color:#ffc154" : lab[0] === "bad" ? "background:rgba(247,75,82,.15);color:#ff8a8f" : ""}">${high ? "" : `<i class="ti ti-key" style="width:11px;height:11px"></i>`}${lab[1]}</span>
+              ${r.pw ? `<small>${r.pw.expiresAt ? (r.pw.expired ? "Expired " : "Expires ") + gEsc(gFullDate(r.pw.expiresAt)) : "No expiry"} · by ${gEsc(r.pw.setBy)}</small>` : ""}</div></td>
+            <td>${r.last ? `<span title="${gEsc(gFullDate(r.last))}">${gEsc(gTimeAgo(r.last))}</span>` : `<span class="muted">Never</span>`}</td>
+            <td><div class="sd-acts">
+              ${high ? "" : `<button type="button" class="secondary-button" data-sd-pass="${gEsc(r.id)}" title="${r.pw ? "Change password" : "Create password"}" style="padding:7px 12px;font-size:12.5px"><i class="ti ti-key"></i><span>Password</span></button>`}
+              ${high ? "" : `<button type="button" class="sd-ico" data-sd-letter="${gEsc(r.id)}" data-name="${gEsc(r.name)}" title="Write their rank letter message" aria-label="Write their rank letter message"><i class="ti ti-mail"></i></button>`}
+              ${high ? "" : `<button type="button" class="sd-ico" data-perm-edit="${gEsc(r.id)}" title="Position and permissions" aria-label="Position and permissions"><i class="ti ti-user-shield"></i></button>`}
+              ${high || r.id === (window.__sovaSession || {}).robloxId ? "" : `<button type="button" class="sd-ico" data-sd-signout="${gEsc(r.id)}" title="Sign out on every device" aria-label="Sign out on every device"><i class="ti ti-logout"></i></button>`}
+              ${high || r.id === (window.__sovaSession || {}).robloxId ? "" : `<button type="button" class="remove-button" data-sd-remove="${gEsc(r.id)}" title="Remove this staff member"><i class="ti ti-user-minus"></i><span>Remove</span></button>`}
+            </div></td>
+          </tr>`;
+        }).join("") : `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">${all.length ? "No staff member matches this filter." : gEsc(t("secNoData"))}</td></tr>`;
+        const bl = d.blocked || {};
+        const blIds = Object.keys(bl);
+        $g("blCard").classList.toggle("hidden", !blIds.length);
+        $g("blList").innerHTML = blIds.map(id => `<div class="bl-row"><div><b>${gEsc(bl[id].name)}</b> <span class="muted gd-mono" style="font-size:12px">${gEsc(id)}</span>
+            <small>Removed by ${gEsc(bl[id].by)} · ${gEsc(gTimeAgo(bl[id].at))}${bl[id].reason ? " · " + gEsc(bl[id].reason) : ""}</small></div>
+            <button type="button" class="secondary-button" data-unblock="${gEsc(id)}" style="padding:7px 12px;font-size:12.5px"><i class="ti ti-lock-open"></i><span>Unblock</span></button></div>`).join("");
+        const n = sd.sel.size;
+        $g("sdBulk").classList.toggle("hidden", !n);
+        $g("sdBulkText").textContent = `${n} staff member${n === 1 ? "" : "s"} selected`;
+        const selectable = rows.filter(r => r.rank !== "HighRank");
+        $g("sdAll").checked = selectable.length > 0 && selectable.every(r => sd.sel.has(r.id));
+      }
+
+      /* ── Registration requests ── */
+      function setRequestBadge(n) {
+        const nav = $g("navSecurity"); if (!nav) return;
+        let b = nav.querySelector(".nav-badge");
+        if (!b) { b = document.createElement("b"); b.className = "nav-badge"; nav.appendChild(b); }
+        b.textContent = n || "";
+        b.toggleAttribute("data-zero", !n);
+      }
+      window.sovaSetRequestBadge = setRequestBadge;
+      function renderRequests() {
+        const d = sec.data; if (!d || !$g("rqList")) return;
+        const list = d.requests || [];
+        const pending = list.filter(r => r.status === "pending");
+        const rejected = list.filter(r => r.status === "rejected");
+        $g("rqCard").classList.toggle("hidden", !list.length);
+        $g("rqCount").textContent = pending.length ? pending.length + " waiting" : "None waiting";
+        const posOpts = `<option value="">No position</option>` + d.positions.list.map(p => `<option>${gEsc(p)}</option>`).join("");
+        const item = r => {
+          const pend = r.status === "pending";
+          return `<div class="rq-item ${pend ? "pending" : "rq-done"}" data-rq="${gEsc(r.robloxId)}">
+            ${gAvatar(r.avatarUrl, r.name, "", r.id)}
+            <div class="rq-main">
+              <b>${gEsc(r.displayName || r.name)}</b>
+              <small>@${gEsc(r.name)} · Roblox ID ${gEsc(r.robloxId)}${r.groupRole ? " · " + gEsc(r.groupRole) : ""}</small>
+              <div class="rq-tags">
+                <span class="rq-tag"><i class="ti ti-brand-discord"></i>${gEsc(r.discordId)}${r.discordName ? " · " + gEsc(r.discordName) : ""}</span>
+                ${r.discordVerified ? `<span class="rq-tag" style="color:#5fdc94"><i class="ti ti-circle-check"></i>Discord verified</span>` : `<span class="rq-tag" title="Add DISCORD_BOT_TOKEN in Script Properties to verify Discord IDs">Discord not verified</span>`}
+                <span class="rq-tag" title="${gEsc(gFullDate(r.at))}"><i class="ti ti-clock"></i>${gEsc(gTimeAgo(r.at))}</span>
+                ${r.updates ? `<span class="rq-tag" style="color:#ffc154">Sent ${r.updates + 1} times</span>` : ""}
+                ${pend ? "" : `<span class="rq-tag" style="color:#ff8a8f"><i class="ti ti-ban"></i>Rejected by ${gEsc(r.decidedBy)}${r.reason ? ": " + gEsc(r.reason) : ""}</span>`}
+              </div>
+              ${r.note ? `<div class="rq-note">${gEsc(r.note)}</div>` : ""}
+            </div>
+            ${pend ? `<div class="rq-acts">
+              <select data-rq-pos aria-label="Position">${posOpts}</select>
+              <select data-rq-days aria-label="Password valid for"><option value="0">Password never expires</option><option value="90">Password valid 90 days</option><option value="30">Password valid 30 days</option></select>
+              <div class="row"><button type="button" class="remove-button" data-rq-act="reject"><i class="ti ti-x"></i><span>Reject</span></button>
+              <button type="button" class="primary-button rq-approve" data-rq-act="approve"><i class="ti ti-check"></i><span>Approve</span></button></div>
+            </div>` : `<div class="rq-acts" style="min-width:0"><button type="button" class="secondary-button" data-rq-act="delete" style="padding:7px 12px;font-size:12.5px"><i class="ti ti-trash"></i><span>Remove</span></button></div>`}
+          </div>`;
+        };
+        $g("rqList").innerHTML = (pending.length ? pending.map(item).join("") : `<div class="gd-hint" style="padding:6px 2px">No requests waiting right now.</div>`)
+          + (rejected.length ? `<div class="rq-sub">Recently rejected (kept 14 days)</div>` + rejected.map(item).join("") : "");
+      }
+      async function requestAction(btn) {
+        const box = btn.closest("[data-rq]"); const id = box.dataset.rq;
+        const r = (sec.data.requests || []).find(x => x.robloxId === id); if (!r) return;
+        const act = btn.dataset.rqAct;
+        if (act === "reject" && !box.querySelector(".rq-reject")) {
+          const f = document.createElement("div"); f.className = "rq-reject";
+          f.innerHTML = `<input maxlength="200" placeholder="Reason (shown to ${gEsc(r.name)} when they try to sign in)"><button type="button" class="secondary-button" data-rq-act="cancel">Cancel</button><button type="button" class="remove-button" data-rq-act="reject-go"><i class="ti ti-x"></i><span>Confirm reject</span></button>`;
+          box.appendChild(f); f.querySelector("input").focus(); return;
+        }
+        if (act === "cancel") { btn.closest(".rq-reject").remove(); return; }
+        const path = act === "approve" ? "/api/security/request-approve" : act === "reject-go" ? "/api/security/request-reject" : "/api/security/request-delete";
+        const body = { robloxId: id };
+        if (act === "approve") { body.position = box.querySelector("[data-rq-pos]").value; body.validDays = Number(box.querySelector("[data-rq-days]").value); }
+        if (act === "reject-go") body.reason = box.querySelector(".rq-reject input").value.trim();
+        gLoading(btn, true);
+        try {
+          sec.data = await secCall(path, body); renderSecurity();
+          gToast(act === "approve" ? `${r.name} is approved and can sign in now.` : act === "reject-go" ? `Registration of ${r.name} rejected.` : "Removed.");
+        } catch (err) { gToast(err.message, "error"); gLoading(btn, false); }
+      }
+
+      /* ── Password strength (same rules as the server) ── */
+      const COMMON_PW = ["password", "password1", "12345678", "123456789", "1234567890", "qwerty123", "qwertyuiop", "11111111", "00000000", "abc12345", "iloveyou", "admin123", "welcome1", "hopestar", "hopestar1", "roblox123", "roblox12", "letmein1", "1234567a", "a1234567", "passw0rd", "sova2026"];
+      function pwCheck(pw, username) {
+        const p = String(pw || "");
+        let problem = "";
+        if (p.length < 8) problem = "Use at least 8 characters.";
+        else if (!/[A-Za-z]/.test(p) || !/\d/.test(p)) problem = "Use both letters and numbers.";
+        else if (/^(.)\1+$/.test(p)) problem = "Do not repeat one character.";
+        else if (COMMON_PW.includes(p.toLowerCase())) problem = "This password is too common.";
+        else if (username && p.toLowerCase().includes(String(username).toLowerCase())) problem = "Do not put the username in the password.";
+        let score = Math.min(4, Math.floor(p.length / 4)) + (/[a-z]/.test(p) && /[A-Z]/.test(p) ? 1 : 0) + (/\d/.test(p) ? 1 : 0) + (/[^A-Za-z0-9]/.test(p) ? 1 : 0);
+        if (problem) score = Math.min(score, 2);
+        const level = score >= 7 ? ["Strong", "#3fc679", 100] : score >= 5 ? ["Good", "#8fd16a", 75] : score >= 3 ? ["Fair", "#ffb020", 50] : ["Weak", "#f74b52", 25];
+        return { problem, level };
+      }
+      function meterHtml(id) { return `<div class="pw-meter"><i id="${id}Bar"></i></div><div class="pw-hint"><span id="${id}Msg">At least 8 characters with letters and numbers.</span><b id="${id}Lvl"></b></div>`; }
+      function bindMeter(input, id, username) {
+        const upd = () => {
+          const v = input.value;
+          const c = pwCheck(v, username);
+          $g(id + "Bar").style.width = v ? c.level[2] + "%" : "0";
+          $g(id + "Bar").style.background = c.level[1];
+          $g(id + "Lvl").textContent = v ? c.level[0] : "";
+          $g(id + "Lvl").style.color = c.level[1];
+          $g(id + "Msg").textContent = v && c.problem ? c.problem : "At least 8 characters with letters and numbers.";
+          $g(id + "Msg").style.color = v && c.problem ? "#ff9ca0" : "";
+        };
+        input.addEventListener("input", upd); upd();
+      }
+
+      /* ── Change one staff member's password ── */
+      function openPasswordModal(id) {
+        const r = staffRows().find(x => x.id === id);
+        if (!r) return;
+        const m = gOpenModal(`<div id="pwBox"></div>`);
+        m.querySelector(".gd-modal").style.width = "min(500px, 100%)";
+        m.querySelector(".gd-modal").style.maxHeight = "calc(92vh / var(--z, 1))";
+        m.querySelector(".gd-modal").style.overflowY = "auto";
+        let kind = "auto";
+        const draw = () => {
+          const lab = PW_LABEL[r.pwState];
+          $g("pwBox").innerHTML = `
+            <h3 style="margin-bottom:12px">${r.pw ? "Change password" : "Create password"}</h3>
+            <div class="pw-who">${gAvatar("", r.name, "", r.id)}<div style="flex:1"><b>${gEsc(r.name)}</b><small>ID ${gEsc(r.id)} · ${lab[1]}${r.pw && r.pw.expiresAt ? " · " + (r.pw.expired ? "expired " : "expires ") + gEsc(gFullDate(r.pw.expiresAt)) : ""}</small></div></div>
+            <div class="gd-field"><div class="gd-seg auth-seg" id="pwKind"><button type="button" data-v="auto" class="${kind === "auto" ? "active" : ""}"><i class="ti ti-wand"></i><span>Generate</span></button><button type="button" data-v="custom" class="${kind === "custom" ? "active" : ""}"><i class="ti ti-pencil"></i><span>Type a password</span></button></div></div>
+            ${kind === "custom" ? `<div class="gd-field"><span class="gd-label">New password</span><input id="pwCustom" type="text" maxlength="64" autocomplete="off" spellcheck="false">${meterHtml("pwm")}</div>` : `<div class="gd-hint" style="margin-bottom:10px">A readable password like <b>Star-4827-Moon</b> is created for you.</div>`}
+            <div class="wl-row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="gd-field"><span class="gd-label">Valid for</span><select id="pwDays"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="7">7 days</option><option value="0">No expiry</option></select></div>
+              <div class="gd-field"><span class="gd-label">&nbsp;</span><label class="perm-item" style="padding:9px 12px"><input type="checkbox" id="pwMust" checked><span>Must change at sign-in</span></label></div>
+            </div>
+            <div class="gd-hint" style="font-size:12.5px;margin-bottom:6px"><i class="ti ti-logout" style="width:13px;height:13px;vertical-align:-2px"></i> Saving signs ${gEsc(r.name)} out on every device. The old password stops working at once.</div>
+            <div id="pwOut"></div>
+            <div class="gd-modal-actions" style="margin-top:14px;flex-wrap:wrap">
+              ${r.pw ? `<button type="button" class="remove-button" data-pw="remove" style="flex:0 0 auto"><i class="ti ti-trash"></i><span>Remove own password</span></button>` : ""}
+              <button type="button" class="secondary-button" data-pw="close">Close</button>
+              <button type="button" class="primary-button" data-pw="save"><i class="ti ti-key"></i><span>${r.pw ? "Save new password" : "Create password"}</span></button>
+            </div>`;
+          if ($g("pwCustom")) { bindMeter($g("pwCustom"), "pwm", r.name); $g("pwCustom").focus(); }
+        };
+        draw();
+        m.addEventListener("click", async e => {
+          const k = e.target.closest("#pwKind [data-v]");
+          if (k) { kind = k.dataset.v; draw(); return; }
+          const b = e.target.closest("[data-pw]"); if (!b) return;
+          if (b.dataset.pw === "close") { gCloseModal(); return; }
+          if (b.dataset.pw === "remove") {
+            if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.querySelector("span").textContent = "Confirm remove"; return; }
+            try { sec.data = await secCall("/api/security/personal-revoke", { robloxId: r.id }); gCloseModal(); renderSecurity(); gToast(`${r.name} now uses the shared Staff password.`); }
+            catch (err) { gToast(err.message, "error"); }
+            return;
+          }
+          if (b.dataset.pw === "save") {
+            const custom = kind === "custom" ? $g("pwCustom").value.trim() : "";
+            if (kind === "custom") { const c = pwCheck(custom, r.name); if (c.problem) { gToast(c.problem, "error"); $g("pwCustom").focus(); return; } }
+            gLoading(b, true);
+            try {
+              const out = await secCall("/api/security/personal-issue", { targets: [r.id], password: custom, validDays: Number($g("pwDays").value), mustChange: $g("pwMust").checked });
+              if (out.failed.length) throw new Error(out.failed[0].error);
+              sec.data = out.state; renderSecurity();
+              const x = out.issued[0];
+              $g("pwOut").innerHTML = `<div class="pp-warn" style="margin-bottom:6px"><i class="ti ti-alert-triangle" style="width:18px;height:18px;flex:none"></i><span>Send this to ${gEsc(x.name)} privately (DM). It is shown only now.</span></div>
+                <div class="pw-result"><code>${gEsc(x.password)}</code><button type="button" class="secondary-button" id="pwCopy"><i class="ti ti-copy"></i><span>Copy</span></button></div>`;
+              $g("pwCopy").onclick = () => { gCopy(`${x.name}: ${x.password}`); gToast("Copied."); };
+              b.remove();
+              m.querySelectorAll("#pwKind, #pwCustom, #pwDays, #pwMust, [data-pw=remove]").forEach(el => { el.disabled = true; });
+              gToast(`New password saved for ${x.name}.`);
+            } catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+          }
+        });
+      }
+
+      function openRemoveStaff(id) {
+        const r = staffRows().find(x => x.id === id);
+        if (!r) return;
+        const m = gOpenModal(`
+          <div class="gd-modal-icon" style="background:rgba(247,75,82,.14);color:#ff8a8f"><i class="ti ti-user-minus"></i></div>
+          <h3>Remove ${gEsc(r.name)}?</h3>
+          <div class="pw-who" style="margin-top:10px">${gAvatar("", r.name, "", r.id)}<div style="flex:1"><b>${gEsc(r.name)}</b><small>ID ${gEsc(r.id)}${r.position ? " · " + gEsc(r.position) : ""}${r.discordId ? " · Discord " + gEsc(r.discordId) : ""}</small></div></div>
+          <ul class="rm-list">
+            <li><i class="ti ti-logout"></i>Signed out on every device right now</li>
+            <li><i class="ti ti-key"></i>Personal password deleted${r.pw ? "" : " (none set)"}</li>
+            <li><i class="ti ti-briefcase"></i>Position and custom permissions cleared</li>
+            <li><i class="ti ti-link-off"></i>Removed from the staff list and the Discord link reset</li>
+          </ul>
+          <div class="gd-field"><span class="gd-label">Reason <span class="muted" style="font-weight:600">(optional, saved in the access log)</span></span><input id="rmReason" maxlength="200" placeholder="e.g. Left the team"></div>
+          <label class="perm-item" style="padding:10px 12px;margin-bottom:4px"><input type="checkbox" id="rmBlock" checked><span><b>Block this account</b><br><small class="muted">They cannot sign in, even with the shared Staff password, or register again until you unblock them.</small></span></label>
+          <div class="gd-modal-actions" style="margin-top:14px;flex-wrap:wrap">
+            ${r.linked ? `<button type="button" class="secondary-button" data-rm="unlink" style="margin-right:auto" title="Keep everything, only reset the Discord link"><i class="ti ti-link-off"></i><span>Only reset Discord link</span></button>` : ""}
+            <button type="button" class="secondary-button" data-rm="cancel">Cancel</button>
+            <button type="button" class="remove-button" data-rm="go" style="padding:10px 16px;font-size:13.5px"><i class="ti ti-user-minus"></i><span>Remove staff</span></button>
+          </div>`);
+        m.querySelector(".gd-modal").style.width = "min(580px, 100%)";
+        m.querySelectorAll(".gd-modal-actions button").forEach(b => { b.style.whiteSpace = "nowrap"; });
+        m.querySelector('[data-rm="cancel"]').onclick = gCloseModal;
+        const un = m.querySelector('[data-rm="unlink"]');
+        if (un) un.onclick = async () => {
+          gLoading(un, true);
+          try { sec.data = await secCall("/api/security/unlink", { robloxId: id }); gCloseModal(); renderSecurity(); gToast(t("secUnlinked")); }
+          catch (err) { gToast(err.message, "error"); gLoading(un, false); }
+        };
+        m.querySelector('[data-rm="go"]').onclick = async ev => {
+          const btn = ev.currentTarget;
+          gLoading(btn, true);
+          try {
+            const block = $g("rmBlock").checked;
+            sec.data = await secCall("/api/security/remove-staff", { robloxId: id, name: r.name, reason: $g("rmReason").value, block });
+            sd.sel.delete(id);
+            gCloseModal(); renderSecurity();
+            gToast(block ? `${r.name} was removed and blocked.` : `${r.name} was removed.`);
+          } catch (err) { gToast(err.message, "error"); gLoading(btn, false); }
+        };
+      }
+
+      function openAddStaff() {
+        const m = gOpenModal(`
+          <div class="gd-modal-icon" style="background:rgba(63,198,121,.14);color:#5fdc94"><i class="ti ti-user-plus"></i></div>
+          <h3>Add staff</h3>
+          <p>Create a personal password for people who have not signed in yet. One Roblox username or ID per line.</p>
+          <div class="gd-field"><textarea id="asTargets" style="min-height:120px;font-family:'JetBrains Mono',Consolas,monospace" placeholder="PixelFox_22&#10;4128830021"></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="gd-field"><span class="gd-label">Valid for</span><select id="asDays"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="7">7 days</option><option value="0">No expiry</option></select></div>
+            <div class="gd-field"><span class="gd-label">&nbsp;</span><label class="perm-item" style="padding:9px 12px"><input type="checkbox" id="asMust" checked><span>Must change at sign-in</span></label></div>
+          </div>
+          <div class="gd-modal-actions" style="margin-top:12px"><button type="button" class="secondary-button" data-as="close">Cancel</button><button type="button" class="primary-button" data-as="go"><i class="ti ti-key"></i><span>Create passwords</span></button></div>`);
+        m.querySelector(".gd-modal").style.width = "min(480px, 100%)";
+        setTimeout(() => $g("asTargets").focus(), 50);
+        m.querySelector('[data-as="close"]').onclick = gCloseModal;
+        m.querySelector('[data-as="go"]').onclick = async ev => {
+          const targets = $g("asTargets").value.split(/[\n,]/).map(x => x.trim()).filter(Boolean);
+          if (!targets.length) { gToast("Add at least one Roblox username or ID.", "error"); return; }
+          gLoading(ev.currentTarget, true);
+          try {
+            const d = await secCall("/api/security/personal-issue", { targets, password: "", validDays: Number($g("asDays").value), mustChange: $g("asMust").checked });
+            sec.data = d.state; renderSecurity(); gCloseModal(); showIssued(d.issued, d.failed);
+          } catch (err) { gToast(err.message, "error"); gLoading(ev.currentTarget, false); }
+        };
+      }
+
+      async function issuePersonal(targets, custom, btn) {
+        if (!targets.length) { gToast("Add at least one Roblox username or ID.", "error"); return; }
+        if (custom && targets.length > 1) { gToast("A custom password can only be set for one person at a time.", "error"); return; }
+        gLoading(btn, true);
+        try {
+          const d = await secCall("/api/security/personal-issue", { targets, password: custom, validDays: Number($g("ppDays").value), mustChange: $g("ppMust").checked });
+          sec.data = d.state; renderSecurity();
+          $g("ppTargets").value = d.failed.map(f => f.input).join("\n");
+          $g("ppCustom").value = "";
+          showIssued(d.issued, d.failed);
+        } catch (err) { gToast(err.message, "error"); }
+        finally { if (btn.isConnected) gLoading(btn, false); }
+      }
+
+      function showIssued(issued, failed) {
+        const lines = issued.map(x => `${x.name}: ${x.password}`).join("\n");
+        const m = gOpenModal(`
+          <div class="gd-modal-icon" style="background:rgba(63,198,121,.14);color:#5fdc94"><i class="ti ti-key"></i></div>
+          <h3>${issued.length} password${issued.length === 1 ? "" : "s"} created</h3>
+          <div class="pp-warn"><i class="ti ti-alert-triangle" style="width:18px;height:18px;flex:none"></i><span>Copy them now and send each person their own password privately (DM). They are shown only this once.</span></div>
+          <div class="pp-out">${issued.map((x, i) => `<div><div><b>${gEsc(x.name)}</b>${x.inGroup ? "" : ` <span class="pp-st bad">Not in the group</span>`}<div class="muted" style="font-size:12px">${x.expiresAt ? "Expires " + gEsc(gFullDate(x.expiresAt)) : "No expiry"}${x.mustChange ? " · must change at first sign-in" : ""}</div></div>
+            <code>${gEsc(x.password)}</code><button type="button" class="secondary-button" data-copy="${i}" style="padding:6px 10px"><i class="ti ti-copy"></i></button></div>`).join("")}
+            ${failed.map(f => `<div style="border-color:rgba(247,75,82,.4)"><div><b>${gEsc(f.input)}</b><div style="font-size:12px;color:#ff8a8f">${gEsc(f.error)}</div></div><span></span><span></span></div>`).join("")}</div>
+          <div class="gd-modal-actions" style="flex-wrap:wrap">
+            <button type="button" class="secondary-button" data-x="txt"><i class="ti ti-download"></i><span>Download .txt</span></button>
+            <button type="button" class="secondary-button" data-x="all"><i class="ti ti-copy"></i><span>Copy all</span></button>
+            <button type="button" class="primary-button" data-x="done">Done</button>
+          </div>`);
+        m.querySelector(".gd-modal").style.width = "min(560px, 100%)";
+        m.querySelector(".gd-modal").style.maxHeight = "calc(92vh / var(--z, 1))";
+        m.querySelector(".gd-modal").style.overflowY = "auto";
+        m.addEventListener("click", e => {
+          const c = e.target.closest("[data-copy]");
+          if (c) { const x = issued[Number(c.dataset.copy)]; gCopy(`${x.name}: ${x.password}`); gToast(`Copied ${x.name}'s password.`); return; }
+          const b = e.target.closest("[data-x]"); if (!b) return;
+          if (b.dataset.x === "all") { gCopy(lines); gToast("All passwords copied."); }
+          if (b.dataset.x === "txt") {
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([`SYSTEM SOVA 2.0 personal passwords (${new Date().toLocaleString("en-GB")})\nSend each person only their own line.\n\n${lines}\n`], { type: "text/plain" }));
+            a.download = "sova-personal-passwords.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          }
+          if (b.dataset.x === "done") gCloseModal();
+        });
+      }
+
+      function renderPositions() {
+        const d = sec.data;
+        const counts = {};
+        Object.values(d.positions.users).forEach(p => { counts[p] = (counts[p] || 0) + 1; });
+        $g("secPosList").innerHTML = d.positions.list.map(p => `
+          <span class="pos-chip${sec.pos === p ? " active" : ""}" data-pos="${gEsc(p)}"><i class="ti ti-briefcase" style="width:14px;height:14px"></i>${gEsc(p)}
+            <span class="cnt">${counts[p] || 0}</span>${d.positions.templates[p] ? `<span class="pos-tag">${gEsc(t("secPosCustom"))}</span>` : ""}
+            <button type="button" class="x" data-pos-del="${gEsc(p)}" title="Remove"><i class="ti ti-x"></i></button></span>`).join("");
+        if (!sec.pos || !d.positions.list.includes(sec.pos)) { $g("secPosEditor").innerHTML = ""; return; }
+        const tpl = d.positions.templates[sec.pos];
+        $g("secPosEditor").innerHTML = `
+          <div class="gd-section-title" style="margin-bottom:10px"><i class="ti ti-user-shield"></i> ${gEsc(t("secPosPerms"))}: <span style="color:#f5c542">${gEsc(sec.pos)}</span>
+            <span class="gd-hint" style="margin-left:8px;text-transform:none;letter-spacing:0">${gEsc(tpl ? t("secPosCustom") : t("secPosInherit"))}</span></div>
+          <div class="perm-grid" id="secPosBoxes">${permBoxes(d.permissions.list, Object.assign({}, d.permissions.defaults, tpl || {}))}</div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button type="button" class="primary-button" data-pos-act="save"><i class="ti ti-device-floppy"></i><span>${gEsc(t("secPosSave"))}</span></button>
+            ${tpl ? `<button type="button" class="secondary-button" data-pos-act="clear"><i class="ti ti-arrow-back-up"></i><span>${gEsc(t("secPosClear"))}</span></button>` : ""}
+          </div>`;
+      }
+
+      /* ── Access log: server-side search, filter and pages ── */
+      /* ── Strikes (HighRank) ── */
+      const sk = { data: null, q: "", filter: "Active", focus: "" };
+      async function loadStrikes() {
+        try { sk.data = await secCall("/api/strikes/state"); renderStrikes(); }
+        catch (err) { $g("skList").innerHTML = `<div class="gd-hint">${gEsc(err.message)}</div>`; }
+      }
+      function skBadge(x) { return x.status === "Active" ? (x.type === "Strike" ? "bad" : "warn") : x.status === "Revoked" ? "off" : "muted"; }
+      function renderStrikes() {
+        const d = sk.data; if (!d) return;
+        if (document.activeElement !== $g("skLimit")) $g("skLimit").value = d.limit;
+        const q = sk.q.toLowerCase();
+        const staff = d.staff.filter(x => !q || x.name.toLowerCase().includes(q)).sort((a, b) => (b.strikes * 10 + b.warnings) - (a.strikes * 10 + a.warnings) || a.name.localeCompare(b.name));
+        $g("skStaff").innerHTML = staff.length ? staff.map(x => {
+          const pct = Math.min(100, x.strikes / d.limit * 100);
+          return `<div class="sk-person${sk.focus === x.robloxId ? " on" : ""}" data-sk-person="${gEsc(x.robloxId)}">
+            <div class="sk-pn"><b>${gEsc(x.name)}</b><small>${gEsc(x.rank || "Staff")}${x.verified ? "" : " · DM not verified"}</small></div>
+            <div class="sk-meter"><div class="sk-bar"><span style="width:${pct}%" class="${x.strikes >= d.limit ? "full" : ""}"></span></div>
+              <small><b>${x.strikes}</b> / ${d.limit} strikes${x.warnings ? ` · ${x.warnings} warning${x.warnings === 1 ? "" : "s"}` : ""}</small></div>
+            <button type="button" class="secondary-button sk-give" data-sk-give="${gEsc(x.robloxId)}"><i class="ti ti-alert-octagon"></i><span>Strike</span></button></div>`;
+        }).join("") : `<div class="gd-hint">No staff found.</div>`;
+        const filters = ["Active", "All", "Revoked", "Expired"];
+        $g("skFilter").innerHTML = filters.map(f => `<button type="button" class="pr-chip${sk.filter === f ? " active" : ""}" data-skf="${f}">${f}</button>`).join("") +
+          (sk.focus ? `<button type="button" class="pr-chip active" data-skf-clear>${gEsc((d.staff.find(x => x.robloxId === sk.focus) || {}).name || "")} <i class="ti ti-x"></i></button>` : "");
+        const list = d.strikes.filter(x => (sk.filter === "All" || x.status === sk.filter) && (!sk.focus || x.robloxId === sk.focus));
+        $g("skList").innerHTML = list.length ? list.map(x => `<div class="sk-item">
+            <span class="sk-tag ${skBadge(x)}">${gEsc(x.status === "Active" ? x.type : x.status)}</span>
+            <div class="sk-body"><div><b>${gEsc(x.name)}</b> <span class="gd-hint">· ${gEsc(x.id)} · ${gEsc(gTimeAgo(x.issuedAt))} by ${gEsc(x.issuedBy)}</span></div>
+              <div class="sk-reason">${gEsc(x.reason)}</div>
+              <div class="gd-hint" style="font-size:12px">${x.status === "Revoked" ? `Removed by ${gEsc(x.revokedBy)} ${gEsc(gTimeAgo(x.revokedAt))}${x.revokeReason ? ": " + gEsc(x.revokeReason) : ""}` : x.expiresAt ? `${x.status === "Expired" ? "Expired" : "Expires"} ${gEsc(gFullDate(x.expiresAt))}` : "Never expires"}${x.evidence ? ` · <a href="${gEsc(x.evidence)}" target="_blank" rel="noopener">Evidence</a>` : ""}</div></div>
+            ${x.status === "Active" ? `<button type="button" class="secondary-button sk-rm" data-sk-rm="${gEsc(x.id)}"><i class="ti ti-arrow-back-up"></i><span>Remove</span></button>` : ""}</div>`).join("")
+          : `<div class="gd-hint">Nothing here.</div>`;
+      }
+      function openStrike(robloxId) {
+        const d = sk.data; if (!d) return;
+        const opts = d.staff.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${gEsc(x.robloxId)}" ${x.robloxId === robloxId ? "selected" : ""}>${gEsc(x.name)}</option>`).join("");
+        const m = gOpenModal(`
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="gd-modal-icon" style="margin:0;background:rgba(247,75,82,.14);color:#ff8a8f"><i class="ti ti-alert-octagon"></i></div>
+            <div><h3 style="margin:0">New strike</h3><div class="gd-hint">The person gets a private DM. Your name is not shown to them.</div></div></div>
+          <div class="gd-field"><span class="gd-label">Staff member</span><select id="skWho">${opts}</select></div>
+          <div class="gd-field"><span class="gd-label">Type</span><div class="pj-seg" id="skType">${d.types.map(t => `<button type="button" data-v="${t}" class="${t === "Strike" ? "active" : ""}">${t}</button>`).join("")}</div></div>
+          <div class="gd-field"><span class="gd-label">Reason</span><textarea id="skReason" rows="4" maxlength="1000" placeholder="What happened"></textarea></div>
+          <div class="gd-row2">
+            <div class="gd-field"><span class="gd-label">Evidence link (optional)</span><input id="skEvidence" maxlength="500" placeholder="https://"></div>
+            <div class="gd-field"><span class="gd-label">Expires after (days, 0 = never)</span><input id="skDays" type="number" min="0" max="365" value="${d.defaultDays}"></div>
+          </div>
+          ${d.botConnected ? `<label class="dm-opt" style="margin-bottom:12px"><input type="checkbox" id="skDm" checked><i class="ti ti-brand-discord"></i><span>Tell them by private DM</span></label>` : `<div class="pr-note warn" style="margin-bottom:10px"><i class="ti ti-alert-triangle"></i><span>The Discord bot is not connected, so no DM will be sent.</span></div>`}
+          <div class="gd-modal-actions"><button type="button" class="secondary-button" data-m="close">Cancel</button>
+            <button type="button" class="primary-button" data-m="ok" style="flex:1;background:#e5484d"><i class="ti ti-alert-octagon"></i><span>Give strike</span></button></div>`);
+        let type = "Strike";
+        m.querySelector("#skType").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; type = b.dataset.v;
+          m.querySelectorAll("#skType [data-v]").forEach(x => x.classList.toggle("active", x === b));
+          m.querySelector('[data-m="ok"] span').textContent = type === "Warning" ? "Give warning" : "Give strike"; });
+        m.querySelector('[data-m="close"]').onclick = gCloseModal;
+        m.querySelector('[data-m="ok"]').onclick = async e => {
+          const b = e.currentTarget; gLoading(b, true);
+          try {
+            sk.data = await secCall("/api/strikes/issue", { robloxId: m.querySelector("#skWho").value, type, reason: m.querySelector("#skReason").value,
+              evidence: m.querySelector("#skEvidence").value.trim(), days: m.querySelector("#skDays").value, dm: Boolean(m.querySelector("#skDm") && m.querySelector("#skDm").checked) });
+            const r = sk.data.result; gCloseModal(); renderStrikes();
+            gToast(`${type} given to ${r.name} (${r.summary.strikes}/${r.summary.limit} strikes). ${r.dm === "queued" ? "DM on its way." : r.dm === "off" ? "No DM sent." : "No DM: they have not run /verify."}`, r.atLimit ? "error" : "ok");
+          } catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+        };
+      }
+      function bindStrikes() {
+      $g("skNew").addEventListener("click", () => openStrike(sk.focus));
+      $g("skSearch").addEventListener("input", e => { sk.q = e.target.value.trim(); renderStrikes(); });
+      $g("skLimit").addEventListener("change", async e => {
+        try { sk.data = await secCall("/api/strikes/settings", { limit: e.target.value }); renderStrikes(); gToast("Strike limit saved.", "ok"); } catch (err) { gToast(err.message, "error"); }
+      });
+      $g("skStaff").addEventListener("click", e => {
+        const g = e.target.closest("[data-sk-give]"); if (g) { openStrike(g.dataset.skGive); return; }
+        const p = e.target.closest("[data-sk-person]"); if (p) { sk.focus = sk.focus === p.dataset.skPerson ? "" : p.dataset.skPerson; sk.filter = "All"; renderStrikes(); }
+      });
+      $g("skFilter").addEventListener("click", e => {
+        if (e.target.closest("[data-skf-clear]")) { sk.focus = ""; renderStrikes(); return; }
+        const b = e.target.closest("[data-skf]"); if (b) { sk.filter = b.dataset.skf; renderStrikes(); }
+      });
+      $g("skList").addEventListener("click", async e => {
+        const b = e.target.closest("[data-sk-rm]"); if (!b) return;
+        const reason = await sovaPrompt("Remove " + b.dataset.skRm + "? Optional note for the staff member:", "");
+        if (reason === null) return;
+        const dm = await sovaConfirm("Tell the staff member by private DM that it was removed?");
+        gLoading(b, true);
+        try { sk.data = await secCall("/api/strikes/revoke", { id: b.dataset.skRm, reason, dm }); renderStrikes(); gToast(dm ? "Removed. The staff member is told by DM." : "Removed.", "ok"); }
+        catch (err) { gToast(err.message, "error"); gLoading(b, false); }
+      });
+      }
+
+      async function loadMaintenance() {
+        try { renderMaintenance(await secCall("/api/maintenance/state")); } catch (_) { /* shown on next try */ }
+      }
+      function renderMaintenance(d) {
+        if (!$g("mtStats")) return;
+        $g("mtStats").innerHTML = [[d.sizes.accessLog, "Access log rows"], [d.sizes.posts, "Posts in the feed"], [d.sizes.gameErrors, "Game error groups"]]
+          .map(x => `<div class="mt-stat"><b>${formatNumber(x[0])}</b><span>${x[1]}</span></div>`).join("");
+        const l = d.last;
+        $g("mtLast").textContent = l ? `Last run ${gTimeAgo(l.at)} by ${l.by}: ${l.archivedLog} log rows, ${l.archivedPosts} posts archived, ${l.trashedFiles} files trashed.` : "Not run yet.";
+        const a = $g("mtArchive");
+        a.classList.toggle("hidden", !d.archiveUrl);
+        if (d.archiveUrl) a.href = d.archiveUrl;
+      }
+
+      async function loadLog() {
+        if (!$g("secLog")) return;
+        try {
+          sec.log.data = await secCall("/api/security/log", { page: sec.log.page, q: sec.log.q, result: sec.log.result, perPage: sec.log.perPage });
+          sec.log.page = sec.log.data.page;
+          renderLog();
+        } catch (err) { gToast(err.message, "error"); }
+      }
+      function renderLog() {
+        const L = sec.log.data;
+        if (!L) return;
+        const opts = ["All"].concat(L.results);
+        if (!opts.includes(sec.log.result)) opts.push(sec.log.result);
+        $g("secLogResult").innerHTML = opts.map(r => `<option value="${gEsc(r)}" ${r === sec.log.result ? "selected" : ""}>${gEsc(r === "All" ? t("secLogAll") : r)}</option>`).join("");
+        const q = sec.log.q;
+        const hl = v => {
+          const e = gEsc(v);
+          if (!q) return e;
+          const re = new RegExp("(" + gEsc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+          return e.replace(re, "<mark>$1</mark>");
+        };
+        $g("secLog").innerHTML = L.items.length ? L.items.map(l => `
+          <tr>
+            <td title="${gEsc(gFullDate(l.time))}">${gEsc(gTimeAgo(l.time))}<div class="muted" style="font-size:11.5px">${gEsc(gFullDate(l.time))}</div></td>
+            <td>${hl(l.robloxName)}${l.robloxId ? `<div class="muted" style="font-size:11.5px">ID ${hl(l.robloxId)}</div>` : ""}</td>
+            <td class="gd-mono">${hl(l.discordId)}</td>
+            <td>${hl(l.rank)}</td>
+            <td><span class="sec-result ${gEsc(l.result)}">${hl(l.result)}</span></td>
+            <td class="muted">${hl(l.detail)}</td>
+          </tr>`).join("") : `<tr><td colspan="6" class="muted">${gEsc(t("secNoData"))}</td></tr>`;
+        const a = L.total ? (L.page - 1) * L.perPage + 1 : 0;
+        const b = Math.min(L.total, L.page * L.perPage);
+        $g("secLogInfo").textContent = gt("secLogShowing", { a, b, n: L.total }) + (L.total !== L.all ? " " + gt("secLogFiltered", { n: L.all }) : "");
+        const pages = [];
+        const add = n => pages.push(n);
+        const around = [1, L.pages, L.page - 1, L.page, L.page + 1].filter(n => n >= 1 && n <= L.pages);
+        if (L.page <= 4) for (let i = 1; i <= Math.min(5, L.pages); i++) around.push(i);
+        if (L.page >= L.pages - 3) for (let i = Math.max(1, L.pages - 4); i <= L.pages; i++) around.push(i);
+        [...new Set(around)].sort((x, y) => x - y).forEach((n, i, arr) => { if (i && n - arr[i - 1] > 1) add("…"); add(n); });
+        $g("secLogPages").innerHTML = L.pages <= 1 ? "" :
+          `<button type="button" data-pg="${L.page - 1}" ${L.page <= 1 ? "disabled" : ""}><i class="ti ti-chevron-left"></i>${gEsc(t("secPrev"))}</button>` +
+          pages.map(n => n === "…" ? `<span class="gap">…</span>` : `<button type="button" data-pg="${n}" class="${n === L.page ? "active" : ""}">${n}</button>`).join("") +
+          `<button type="button" data-pg="${L.page + 1}" ${L.page >= L.pages ? "disabled" : ""}>${gEsc(t("secNext"))}<i class="ti ti-chevron-right"></i></button>`;
+      }
+
+      // Hides features the signed-in person is not allowed to use. The server enforces the same rules.
+      window.sovaApplyPerms = perms => applyPermissions(perms);
+      function applyPermissions(perms) {
+        const p = perms || {};
+        const show = (el, on) => { if (el) el.classList.toggle("hidden", !on); };
+        const fin = { payoutSection: "finance.payouts", salarySection: "finance.salary", fileManagerSection: "finance.files", reportSection: "finance.report" };
+        let anyFin = false;
+        Object.keys(fin).forEach(id => {
+          const on = !!p[fin[id]];
+          anyFin = anyFin || on;
+          show(document.getElementById(id), on);
+          show(document.querySelector(`.nav-item[data-target="${id}"]`), on);
+        });
+        // Payouts also opens Developer pay, so the Lead Developer sees it with only that permission.
+        if (p["devpay.manage"]) { anyFin = true; show(document.querySelector('.nav-item[data-target="payoutSection"]'), true); }
+        show(document.querySelector('.nav-group[data-i18n="navGroupFinance"]'), anyFin);
+        show(document.querySelector("#financeView .hero"), anyFin);
+        const canCreate = !!p["give.create"];
+        show(document.querySelector('.nav-item[data-give-tab="new"]'), canCreate);
+        show(document.querySelector('.gd-tab[data-gtab="new"]'), canCreate);
+        if (!canCreate && giveState.tab === "new") giveState.tab = "list";
+        show(document.getElementById("navRevenue"), !!p["revenue.view"]);
+        show(document.getElementById("navWorklog"), !!(p["worklog.manage"] || p["worklog.staff"] || p["worklog.staff.view"] || p["worklog.dev"] || p["worklog.dev.view"]));
+        if (typeof window.sovaWorklogPerms === "function") window.sovaWorklogPerms();
+        if (typeof window.sovaPayrollPerms === "function") window.sovaPayrollPerms();
+        if (typeof window.sovaHomePerms === "function") window.sovaHomePerms(p);
+        if (typeof window.sovaMediaPerms === "function") window.sovaMediaPerms(p);
+      }
+
+      function renderSecurity() {
+        const d = sec.data;
+        if (!d || !$g("securityView")) return;
+        const s = d.staff;
+        $g("secPass").textContent = sec.reveal ? s.password : "•".repeat(Math.max(8, s.password.length));
+        $g("secReveal").innerHTML = `<i class="ti ${sec.reveal ? "ti-eye-off" : "ti-eye"}"></i>`;
+        $g("secReveal").title = t(sec.reveal ? "secHide" : "secShow");
+        const pct = s.noExpiry ? 100 : Math.max(0, Math.min(100, (s.daysLeft / s.validDays) * 100));
+        const tone = s.noExpiry ? "" : s.daysLeft <= 3 ? "bad" : s.daysLeft <= 7 ? "warn" : "";
+        const by = s.setBy === "auto" ? t("secAuto") : s.setBy === "setup" ? t("secSetup") : s.setBy;
+        $g("secMeta").innerHTML = `
+          <div class="gd-kv"><div class="k">${gEsc(t("secSetBy"))}</div><div class="v">${gEsc(by)}</div></div>
+          <div class="gd-kv"><div class="k">${gEsc(t("secSetAt"))}</div><div class="v">${gEsc(gFullDate(s.setAt))}</div></div>
+          <div class="gd-kv"><div class="k">${gEsc(t("secExpires"))}</div><div class="v">${s.noExpiry ? "No expiry" : gEsc(gFullDate(s.expiresAt))}</div></div>
+          <div class="gd-kv"><div class="k">&nbsp;</div><div class="v" style="color:${tone === "bad" ? "var(--bad)" : tone === "warn" ? "var(--warn)" : "var(--good)"}">${s.noExpiry ? "Automatic reset is off. It changes only when you issue a new one." : gEsc(gt("secDaysLeft", { n: s.daysLeft }))}</div></div>
+          <div class="sec-bar"><span class="${tone}" style="width:${pct}%"></span></div>`;
+        $g("secDays").max = d.maxDays;
+        const daysField = $g("secDays").closest(".gd-field"); if (daysField) daysField.classList.toggle("hidden", Boolean(s.noExpiry));
+        $g("secDiscordHint").innerHTML = `<i class="ti ${d.discordCheck ? "ti-shield-check" : "ti-alert-triangle"}" style="color:${d.discordCheck ? "var(--good)" : "var(--warn)"}"></i><span>${gEsc(t(d.discordCheck ? "secDiscordOn" : "secDiscordOff"))}</span>`;
+
+        renderDirectory();
+
+        $g("secPermDefaults").innerHTML = permBoxes(d.permissions.list, d.permissions.defaults);
+
+        renderPositions();
+        renderPersonal();
+      }
+
+      async function issueStaffPassword() {
+        const btn = $g("secIssue");
+        if (btn.dataset.armed !== "1") {
+          btn.dataset.armed = "1";
+          btn.querySelector("span").textContent = t("secConfirm");
+          clearTimeout(sec.confirmTimer);
+          sec.confirmTimer = setTimeout(() => { btn.dataset.armed = ""; btn.querySelector("span").textContent = t("secIssue"); }, 4000);
+          return;
+        }
+        clearTimeout(sec.confirmTimer);
+        btn.dataset.armed = "";
+        btn.querySelector("span").textContent = t("secIssue");
+        gLoading(btn, true);
+        try {
+          sec.data = await secCall("/api/security/staff-password", {
+            mode: sec.mode, password: $g("secCustom").value, validDays: Number($g("secDays").value)
+          });
+          sec.reveal = true;
+          $g("secCustom").value = "";
+          renderSecurity();
+          gToast(t("secIssued"));
+        } catch (err) {
+          gToast(err.message, "error");
+        } finally {
+          gLoading(btn, false);
+        }
+      }
+
+      async function changeHighRankPassword() {
+        const next = $g("secHighNew").value;
+        if (next !== $g("secHighNew2").value) { gToast(t("secMismatch"), "error"); return; }
+        const btn = $g("secHighChange");
+        gLoading(btn, true);
+        try {
+          await secCall("/api/security/highrank-password", { current: $g("secHighCur").value, next });
+          ["secHighCur", "secHighNew", "secHighNew2"].forEach(id => { $g(id).value = ""; });
+          gToast(t("secChanged"));
+          loadSecurity();
+        } catch (err) {
+          gToast(err.message, "error");
+        } finally {
+          gLoading(btn, false);
+        }
+      }
+
+      // Re-render translated dynamic parts when the language changes.
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => {
+        renderAuthPlayer();
+        if (auth.session) applySessionUi(auth.session);
+        renderSecurity();
+      }));
+
+      /* ── Start: resume this tab's session or ask to sign in ── */
+      (async function resume() {
+        const token = store.get("sova_token");
+        if (token) {
+          window.__sovaToken = token;
+          try {
+            const res = await apiFetch("/api/auth/me");
+            const data = await res.json();
+            if (res.ok) { startSession(token, data.session, data.staffPassword, data.perms); return; }
+          } catch (_) { /* fall through to the sign-in screen */ }
+          window.__sovaToken = "";
+          store.del("sova_token");
+        }
+        validate();
+        if ($g("authRbx").value.trim().length >= 3) verifyRoblox();
+        else $g("authRbx").focus();
+      })();
+    })();
+</script>
